@@ -1,0 +1,58 @@
+use crate::{state, lang, event, ui, APP_NAME};
+use crate::event::input;
+use crate::ui::{setting, modal};
+
+/// 設定ウィンドウを描画
+/// * `ctx` - コンテキスト
+pub(crate) fn view(
+    ctx: &egui::Context,
+    state: &mut state::State,
+    pending_actions: &mut Vec<event::EventAction>,
+) {
+    let window_id = egui::ViewportId::from_hash_of(ui::SETTING_WINDOW_ID);
+
+    // 設定ウィンドウのオプションを設定
+    let mut options = egui::ViewportBuilder::default()
+        .with_title(format!("{} - {}", APP_NAME, lang::current().setting.heading))
+        .with_inner_size([ui::SETTING_WIDTH, ui::SETTING_HEIGHT])
+        .with_maximize_button(false)
+        .with_resizable(false);
+
+    // ウィンドウの表示位置を指定
+    // take()で、取り出して None にする（ボタン押下時だけ位置更新と前面化）
+    if let Some(pos) = state.setting_token.pos.take() {
+        // ウィンドウの位置を指定
+        options = options.with_position(pos);
+
+        // 表示していたら、ウィンドウの位置を更新して前面に出す
+        ctx.send_viewport_cmd_to(window_id, egui::ViewportCommand::OuterPosition(pos));
+        ctx.send_viewport_cmd_to(window_id, egui::ViewportCommand::Focus);
+    }
+
+    // 設定ウィンドウを表示
+    ctx.show_viewport_immediate(window_id, options, |ui, _class| {
+        // 設定ウィンドウの上部パネルを描画
+        setting::top::view(ui, &state.config, &mut state.setting_token);
+
+        // 設定ウィンドウの中央パネルを描画
+        egui::CentralPanel::default().show(ui, |ui| {
+            match state.setting_token.tab {
+                state::SettingTab::General => setting::general::view(ui, &mut state.config),
+                state::SettingTab::About => setting::about::view(ui, pending_actions),
+            }
+        });
+
+        // Command + W キーが押されたら閉じる
+        input::command_w(ui, pending_actions);
+
+        // ウィンドウの閉じるボタンが押されたら閉じる
+        if ui.input(|input| input.viewport().close_requested()) {
+            pending_actions.push(event::EventAction::SettingClose);
+        }
+
+        // 更新モーダルを表示
+        if state.update_token.open {
+            modal::update(ui, &mut state.update_token);
+        }
+    });
+}

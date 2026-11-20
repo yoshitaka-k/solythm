@@ -1,0 +1,38 @@
+{
+  "code": "ja",
+  "name": "日本語",
+  "labels": {
+    "main_top": {
+      "settings": "設定"
+    },
+    "setting": {
+      "heading": "設定",
+      "general": "一般",
+      "about": "情報"
+    },
+    "setting_general": {
+      "language": "言語",
+      "theme": "テーマ",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "setting_about": {
+      "about": "情報",
+      "check_for_updates": "アップデートを確認"
+    },
+    "modal_error": {
+      "heading": "エラーが発生しました"
+    },
+    "modal_update": {
+      "available": "新しいバージョンがあります。",
+      "latest": "アプリケーションは最新です。",
+      "failed": "アップデートの確認に失敗しました。",
+      "new_version": "新しいバージョン",
+      "current_version": "現在のバージョン",
+      "download": "ダウンロード"
+    },
+    "file_dialog": {
+      "image_files": "画像ファイル"
+    }
+  }
+}

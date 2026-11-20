@@ -1,0 +1,163 @@
+mod assets;
+mod main;
+mod setting;
+mod modal;
+
+/// メイン描画関数を公開
+pub(crate) use main::view as draw;
+
+use serde::{Deserialize, Serialize};
+use crate::lang;
+use crate::ui::assets::{color, font, svg};
+
+// UI ID
+
+/// トップメニューバーの名前
+const TOP_PANEL_NAME: &str = "top_menubar";
+/// 下部メニューバーの名前
+const BOTTOM_PANEL_NAME: &str = "bottom_menubar";
+/// 設定ウィンドウのID
+const SETTING_WINDOW_ID: &str = "setting_window";
+/// タブパネルの名前
+const TAB_PANEL_NAME: &str = "tab_panel";
+/// エラーモーダルのID
+const ERROR_MODAL_ID: &str = "error_modal";
+/// 更新モーダルのID
+const UPDATE_MODAL_ID: &str = "update_modal";
+
+// 設定ウィンドウの const
+
+/// 設定ウィンドウの幅
+const SETTING_WIDTH: f32 = 380.0;
+/// 設定ウィンドウの高さ
+const SETTING_HEIGHT: f32 = 260.0;
+/// 追加のスペース
+const ADD_SPACING: f32 = 4.0;
+/// ヘッダーアイコンのスペース
+const HEADER_ICON_SPACING: f32 = 4.0;
+/// 設定インデントのスペース
+const SETTING_INDENT_SPACING: f32 = 10.0;
+
+// モーダルの const
+
+/// モーダルウィンドウの幅
+const MODAL_WIDTH: f32 = 300.0;
+/// モーダルウィンドウのスペース
+const MODAL_SPACING: f32 = 8.0;
+/// モーダルラベルの幅
+const MODAL_LABEL_WIDTH: f32 = 130.0;
+
+// パネルの内側のマージン
+
+/// トップメニューバーの内側のマージン
+const TOP_PANEL_INNER_MARGIN: egui::Margin = egui::Margin {
+    left: 10, right: 10, top: 4, bottom: 4,
+};
+/// 下部メニューバーの内側のマージン
+const BOTTOM_PANEL_INNER_MARGIN: egui::Margin = egui::Margin {
+    left: 10, right: 10, top: 4, bottom: 6,
+};
+/// パネルの内側のマージン
+const PANEL_INNER_MARGIN: egui::Margin = egui::Margin {
+    left: 8, right: 8, top: 0, bottom: 0,
+};
+
+/// フォントと SVG ローダーを追加
+/// * `ctx` - コンテキスト
+pub(crate) fn install(ctx: &egui::Context) {
+    font::install(ctx);
+    svg::install(ctx);
+}
+
+/// テーマ
+#[derive(Clone, Copy, PartialEq, Deserialize, Serialize)]
+pub(crate) enum Theme {
+    Dark,
+    Light,
+}
+impl Theme {
+    /// テーマの視覚スタイルを取得
+    /// * `return` - テーマの視覚スタイル
+    pub(crate) fn visuals(&self) -> egui::Visuals {
+        match self {
+            Theme::Dark => egui::Visuals::dark(),
+            Theme::Light => egui::Visuals::light(),
+        }
+    }
+}
+impl std::fmt::Display for Theme {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", match self {
+            Theme::Dark => lang::current().setting_general.dark.to_string(),
+            Theme::Light => lang::current().setting_general.light.to_string(),
+        })
+    }
+}
+
+/// アイコンを追加
+/// * `ui` - UI
+/// * `icon` - アイコンのパス
+/// * `size` - アイコンのサイズ
+/// * `color` - アイコンの色
+/// * `return` - アイコンのUI
+fn add_icon(
+    ui: &mut egui::Ui,
+    icon: egui::ImageSource<'static>,
+    size: f32,
+    color: egui::Color32,
+) -> egui::Response {
+    ui.add(
+        egui::Image::new(icon)
+            .max_height(size)
+            .tint(color)
+    )
+}
+
+/// ラベルを追加
+/// * `ui` - UI
+/// * `label` - ラベルのテキスト
+/// * `width` - ラベルの幅
+/// * `return` - ラベルのレスポンス
+fn layout_label(
+    ui: &mut egui::Ui,
+    label: &str,
+    width: f32
+) -> egui::Response {
+    ui.allocate_ui_with_layout(
+        egui::vec2(width, ui.spacing().interact_size.y),
+        egui::Layout::right_to_left(egui::Align::Center),
+        |ui| {
+            ui.set_min_width(width);
+            ui.label(label)
+        }
+    ).inner
+}
+
+/// ラベルと同じ色を返す
+/// * `ui` - UI
+/// * `return` - アイコンの色
+fn icon_color(ui: &egui::Ui) -> egui::Color32 {
+    ui.visuals().text_color()
+}
+
+/// パネルのスタイルを設定
+/// * `ui` - UI
+/// * `inner_margin` - パネルの内側のマージン
+/// * `return` - パネルのスタイル
+fn panel_style(ui: &mut egui::Ui, inner_margin: egui::Margin) -> egui::Frame {
+    let panel_fill_color = panel_fill_color(ui);
+    egui::Frame::default()
+        .fill(panel_fill_color)
+        .inner_margin(inner_margin)
+}
+
+/// パネルの背景色
+/// * `ui` - UI
+/// * `return` - パネルの背景色
+fn panel_fill_color(ui: &egui::Ui) -> egui::Color32 {
+    if ui.ctx().global_style().visuals.dark_mode {
+        color::DARK_MODE_PANEL_COLOR
+    } else {
+        color::LIGHT_MODE_PANEL_COLOR
+    }
+}

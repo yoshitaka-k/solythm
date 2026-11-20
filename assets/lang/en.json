@@ -1,0 +1,38 @@
+{
+  "code": "en",
+  "name": "English",
+  "labels": {
+    "main_top": {
+      "settings": "Settings"
+    },
+    "setting": {
+      "heading": "Settings",
+      "general": "General",
+      "about": "About"
+    },
+    "setting_general": {
+      "language": "Language",
+      "theme": "Theme",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "setting_about": {
+      "about": "About",
+      "check_for_updates": "Check for updates"
+    },
+    "modal_error": {
+      "heading": "An error occurred"
+    },
+    "modal_update": {
+      "available": "Update available",
+      "latest": "Update not available",
+      "failed": "Couldn't check for updates.",
+      "new_version": "New version",
+      "current_version": "Current version",
+      "download": "Download"
+    },
+    "file_dialog": {
+      "image_files": "Image files"
+    }
+  }
+}
