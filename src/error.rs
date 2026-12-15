@@ -4,6 +4,7 @@ pub type Result<T> = std::result::Result<T, SolythmError>;
 
 #[derive(Debug)]
 pub enum SolythmError {
+    DatabaseError(String, String, u32),
     InvalidVersion(String, u32),
     Io(io::Error, String, u32),
 }
@@ -13,6 +14,7 @@ impl fmt::Display for SolythmError {
     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
         let code = self.code();
         match self {
+            SolythmError::DatabaseError(e, _, _) => write!(fmt, "[{}] Database error: {}", code, e),
             SolythmError::InvalidVersion(_, _) => write!(fmt, "[{}] Invalid version", code),
             SolythmError::Io(e, _, _) => write!(fmt, "[{}] IO error: {}", code, e),
         }
@@ -23,8 +25,9 @@ impl fmt::Display for SolythmError {
 impl error::Error for SolythmError {
     fn source(&self) -> Option<&(dyn error::Error + 'static)> {
         match *self {
+            SolythmError::DatabaseError(_, _, _) => None,
             SolythmError::InvalidVersion(_, _) => None,
-            SolythmError::Io(ref e, _, _) => Some(e),
+            SolythmError::Io(_, _, _) => None,
         }
     }
 }
@@ -46,6 +49,15 @@ impl SolythmError {
         (location.file().to_string(), location.line())
     }
 
+    /// データベースエラー
+    /// * `message` - エラーメッセージ
+    /// * `return` - データベースエラー
+    #[track_caller]
+    pub fn database_error(message: impl Into<String>) -> Self {
+        let (file, line) = Self::caller();
+        Self::DatabaseError(message.into(), file, line)
+    }
+
     /// バージョンが不正
     /// * `return` - バージョンが不正
     #[track_caller]
@@ -65,10 +77,13 @@ impl SolythmError {
 
     /// 発生箇所のファイル名と行番号
     /// * `return` - ファイル名と行番号
+    #[cfg(test)]
     pub fn location(&self) -> (&str, u32) {
         match self {
-            Self::InvalidVersion(file, line)
-            | Self::Io(_, file, line) => (file, *line),
+            Self::DatabaseError(_, file, line)
+            | Self::InvalidVersion(file, line)
+            | Self::Io(_, file, line)
+            => (file, *line),
         }
     }
 
@@ -77,6 +92,7 @@ impl SolythmError {
     /// * `return` - エラーコード
     pub fn code(&self) -> String {
         match self {
+            Self::DatabaseError(_, f, l) => format!("DB_{}_{}", Self::file_to_code(f), l),
             Self::InvalidVersion(f, l) => format!("IVE_{}_{}", Self::file_to_code(f), l),
             Self::Io(_, f, l) => format!("IO_{}_{}", Self::file_to_code(f), l),
         }

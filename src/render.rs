@@ -1,4 +1,4 @@
-use crate::{config, lang, state, ui, event, update};
+use crate::{config, lang, state, ui, event, update, model};
 use crate::event::input;
 
 /// レンダーを管理する構造体
@@ -11,6 +11,9 @@ pub struct Render {
 
     // 処理予約されたアクション
     pending_actions: Vec<event::EventAction>,
+
+    /// データベース
+    solythm: model::Solythm,
 }
 
 /// Render の実装
@@ -58,6 +61,7 @@ impl Render {
             state,
             jobs,
             pending_actions: Vec::new(),
+            solythm: model::Solythm::new(),
         }
     }
 }

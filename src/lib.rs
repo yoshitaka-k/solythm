@@ -8,6 +8,7 @@ mod ui;
 mod event;
 mod update;
 mod error;
+mod model;
 
 pub use config::Config;
 pub use render::Render;
