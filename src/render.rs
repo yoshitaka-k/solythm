@@ -47,6 +47,7 @@ impl Render {
             error_token: state::ErrorToken::new(),
             update_token: update::UpdateToken::new(),
             solythm: solythm::Solythm::new(),
+            date: jiff::Zoned::now().date(),
             score: 0,
         };
 

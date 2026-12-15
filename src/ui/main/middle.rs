@@ -1,4 +1,4 @@
-use crate::event;
+use crate::{event, solythm};
 
 /// 中央パネルを表示
 /// * `ui` - UI
@@ -6,12 +6,16 @@ use crate::event;
 pub(crate) fn view(
     ui: &mut egui::Ui,
     pending_actions: &mut Vec<event::EventAction>,
+    solythm: &solythm::Solythm,
+    date: &mut jiff::civil::Date,
     score: &mut u32,
 ) {
     egui::CentralPanel::default().show(ui, |ui| {
+        ui.add(egui_extras::DatePickerButton::new(date));
+
         if ui.button("Now").clicked() {
             pending_actions.push(event::EventAction::Now {
-                date: chrono::Local::now().to_string(),
+                date: date.to_string(),
                 score: *score,
             });
         }
@@ -23,5 +27,11 @@ pub(crate) fn view(
         }));
 
         ui.add(egui::Slider::new(score, 0..=5).show_value(false));
+
+        let lythm = match solythm.lythm() {
+            Ok(lythm) => format!("{} days", lythm),
+            Err(_) => "--".to_string(),
+        };
+        ui.label(format!("Lythm: {}", lythm));
     });
 }

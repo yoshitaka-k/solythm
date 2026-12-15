@@ -27,6 +27,8 @@ pub(crate) fn view(
     middle::view(
         ui,
         pending_actions,
+        &state.solythm,
+        &mut state.date,
         &mut state.score,
     );
 

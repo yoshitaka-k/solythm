@@ -1,4 +1,4 @@
-use rusqlite::{Connection, OptionalExtension};
+use rusqlite::{Connection};
 use crate::{error, model};
 
 /// Solythm のモデル
@@ -39,8 +39,8 @@ impl Solythm {
 
     /// レコード一覧を取得
     /// * `return`: Solythm のリセット日と気持ちよさ指数
-    pub fn get_all(&self) -> error::Result<Vec<(String, u32)>> {
-        self.get_records()
+    pub fn get_lastdate(&self) -> error::Result<Vec<(String, u32)>> {
+        self.get_record()
     }
 }
 
@@ -48,10 +48,13 @@ impl Solythm {
 impl Solythm {
     /// Solythm 一覧を取得
     /// * `return`: Solythm のリセット日と気持ちよさ指数
-    fn get_records(&self) -> error::Result<Vec<(String, u32)>> {
-        let mut stmt = self.conn
-            .prepare("SELECT `reset_date`, `score` FROM `solythm`")
-            .map_err(|e| error::SolythmError::database_error(e.to_string()))?;
+    fn get_record(&self) -> error::Result<Vec<(String, u32)>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT `reset_date`, `score`
+                FROM `solythm`
+                ORDER BY `reset_date` DESC, `id` DESC
+                LIMIT 1"
+            ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
 
         let rows = stmt.query_map([], |row| {
             let reset_date: String = row.get(0)?;
@@ -68,28 +71,6 @@ impl Solythm {
         Ok(results)
     }
 
-    /// クエリを実行して結果を取得
-    /// * `stmt`: ステートメント
-    /// * `reset_date`: Solythm のリセット日
-    /// * `return`: 結果
-    fn query_row(&self,
-        stmt: &mut rusqlite::Statement<'_>,
-        reset_date: &String,
-    ) -> error::Result<Option<u32>> {
-        let reset_date = reset_date.to_string();
-        if reset_date.is_empty() { return Ok(None); }
-
-        // 該当行がなければ None にする
-        let result: Option<i64> = stmt
-            .query_row([&reset_date], |row| row.get(0))
-            .optional()
-            .map_err(|e| error::SolythmError::database_error(e.to_string()))?;
-
-        // println!("{}", stmt.expanded_sql().unwrap_or_default());
-
-        Ok(result.map(|result| result as u32))
-    }
-
     /// Solythm を保存
     /// * `reset_date`: Solythm のリセット日
     /// * `score`: Solythm の気持ちよさ指数
@@ -99,8 +80,8 @@ impl Solythm {
         score: &String,
     ) -> error::Result<bool> {
         // パラメータを準備
-        let created_at = chrono::Local::now().to_string();
-        let updated_at = chrono::Local::now().to_string();
+        let created_at = jiff::Zoned::now().to_string();
+        let updated_at = jiff::Zoned::now().to_string();
 
         // ステートメントを準備
         let mut stmt = self.conn.prepare(
@@ -119,39 +100,6 @@ impl Solythm {
             &score,
             &created_at,
             &updated_at
-        ]).map_err(|e| {
-            error::SolythmError::database_error(e.to_string())
-        })?;
-
-        // println!("{}", stmt.expanded_sql().unwrap_or_default());
-
-        Ok(true)
-    }
-
-    /// Solythm を更新
-    /// * `id`: Solythm のID
-    /// * `score`: Solythm の気持ちよさ指数
-    /// * `return`: 成功したかどうか
-    fn update_score(&mut self,
-        id: usize,
-        score: u32,
-    ) -> error::Result<bool> {
-        // パラメータを準備
-        let updated_at = chrono::Local::now().to_string();
-
-        // SQL を準備
-        let mut stmt = self.conn.prepare(
-            "UPDATE `solythm` SET
-                `score` = ?,
-                `updated_at` = ?
-                WHERE `id` = ?"
-        ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
-
-        // ステートメントを実行
-        stmt.execute([
-            &score.to_string(),
-            &updated_at,
-            &id.to_string()
         ]).map_err(|e| {
             error::SolythmError::database_error(e.to_string())
         })?;

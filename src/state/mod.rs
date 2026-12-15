@@ -12,6 +12,7 @@ pub(crate) struct State {
     pub update_token: update::UpdateToken,
     pub error_token: ErrorToken,
     pub solythm: solythm::Solythm,
+    pub date: jiff::civil::Date,
     pub score: u32,
 }
 
