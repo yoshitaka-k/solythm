@@ -63,5 +63,5 @@ ehttp = { version = "0.7.1", features = ["json"] }
 serde_json = "1.0.151"
 rodio = "0.22.2"
 chrono = "0.4.46"
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.43.0", features = ["bundled", "chrono"] }
 rusqlite_migration = "2.9.0"

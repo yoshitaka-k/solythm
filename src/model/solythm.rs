@@ -2,6 +2,13 @@ use rusqlite::{Connection, OptionalExtension};
 use crate::{error, model};
 
 /// Solythm のモデル
+///
+/// Solythm テーブルの構造
+/// * id: 主キー
+/// * reset_date: リセット日
+/// * score: 気持ちよさ指数（0が未設定、1~5が気持ちよさ指数の値）
+/// * created_at: 作成日時
+/// * updated_at: 更新日時
 pub(crate) struct Solythm {
     conn: Connection,
 }
@@ -13,6 +20,21 @@ impl Solythm {
         Self {
             conn: model::Model::connection(),
         }
+    }
+
+    /// リセット日と気持ちよさ指数を追加
+    /// * `date` - リセット日
+    /// * `score` - 気持ちよさ指数
+    /// * `return` - 成功したかどうか
+    pub fn save(&mut self,
+        date: &String,
+        score: u32,
+    ) -> error::Result<bool> {
+        // パラメータを準備
+        let date = date.to_string();
+        if date.is_empty() { return Ok(false); }
+
+        self.insert_score(&date, &score.to_string())
     }
 
     /// レコード一覧を取得
@@ -74,14 +96,9 @@ impl Solythm {
     /// * `return`: 成功したかどうか
     fn insert_score(&mut self,
         reset_date: &String,
-        score: Option<u32>,
+        score: &String,
     ) -> error::Result<bool> {
         // パラメータを準備
-        let reset_date = reset_date.to_string();
-        if reset_date.is_empty() { return Ok(false); }
-
-        let score = score.map(|score| score.to_string()).unwrap_or_default();
-
         let created_at = chrono::Local::now().to_string();
         let updated_at = chrono::Local::now().to_string();
 

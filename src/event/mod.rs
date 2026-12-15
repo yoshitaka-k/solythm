@@ -9,4 +9,5 @@ pub(crate) enum EventAction {
     SettingOpen(Option<egui::Pos2>),
     SettingClose,
     CheckForUpdate,
+    Now { date: String, score: u32 },
 }

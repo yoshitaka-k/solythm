@@ -9,6 +9,7 @@ mod event;
 mod update;
 mod error;
 mod model;
+mod solythm;
 
 pub use config::Config;
 pub use render::Render;

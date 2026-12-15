@@ -26,6 +26,8 @@ pub(crate) fn view(
     // 中央パネルを描画
     middle::view(
         ui,
+        pending_actions,
+        &mut state.score,
     );
 
     // 設定ウィンドウを描画している場合は描画しない

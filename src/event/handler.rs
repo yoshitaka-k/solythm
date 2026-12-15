@@ -27,5 +27,15 @@ pub(crate) fn handle(
             jobs.update_job.run();
             Ok(())
         }
+        // 現在の気持ちよさ指数を取得
+        event::EventAction::Now { date, score } => {
+            log::info!("Now: {}", date);
+            log::info!("Score: {}", score);
+            if let Err(e) = state.solythm.add(&date, score) {
+                log::error!("Failed to add solythm: {}", e);
+                return Err(e);
+            }
+            Ok(())
+        }
     }
 }

@@ -3,7 +3,7 @@ mod token;
 pub(crate) use token::ErrorToken;
 pub(crate) use token::SettingToken;
 
-use crate::{config, lang, update};
+use crate::{config, lang, solythm, update};
 
 /// アプリケーションの状態
 pub(crate) struct State {
@@ -11,6 +11,8 @@ pub(crate) struct State {
     pub setting_token: SettingToken,
     pub update_token: update::UpdateToken,
     pub error_token: ErrorToken,
+    pub solythm: solythm::Solythm,
+    pub score: u32,
 }
 
 /// ジョブ
