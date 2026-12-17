@@ -18,7 +18,6 @@ pub(crate) fn view(
     egui::Panel::top(ui::TOP_PANEL_NAME).frame(style).show(ui, |ui| {
         egui::Sides::new().shrink_left().truncate().show(ui,
             |ui| {
-                ui.label("left");
             },
             |ui| {
                 // 設定ボタン
