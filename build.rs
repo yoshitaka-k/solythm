@@ -24,11 +24,6 @@ fn main() {
     println!("cargo:rerun-if-changed={}", lang_dir.display());
     build::lang::generate_lang_generated(&lang_dir, &out_dir);
 
-    // 効果音のディレクトリを取得
-    let sounds_dir = manifest_path.join("assets/sounds");
-    println!("cargo:rerun-if-changed={}", sounds_dir.display());
-    build::sounds::generate_sounds_generated(&sounds_dir, &out_dir);
-
     // バンドル用アイコンと Windows の実行ファイルアイコンを生成する
     println!("cargo:rerun-if-changed={}", manifest_path.display());
     build::appicon::generate_icons(manifest_path, &out_dir);

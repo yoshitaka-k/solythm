@@ -1,7 +1,6 @@
 pub(crate) mod appicon;
 pub(crate) mod fonts;
 pub(crate) mod lang;
-pub(crate) mod sounds;
 pub(crate) mod svg;
 
 use std::{fs, path::Path};
