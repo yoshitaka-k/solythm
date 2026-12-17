@@ -13,6 +13,7 @@ use crate::date_picker::{
 pub struct DatePicker<'a> {
     id: &'a str,
     date: &'a mut jiff::civil::Date,
+    selected_color: Option<egui::Color32>,
 }
 
 impl<'a> DatePicker<'a> {
@@ -23,7 +24,17 @@ impl<'a> DatePicker<'a> {
         Self {
             id,
             date,
+            selected_color: None,
         }
+    }
+
+    /// 選択された日付の色を設定する
+    /// * `color` - 選択された日付の色
+    /// * `return` - 日付ピッカー
+    #[inline]
+    pub fn selected_color(mut self, color: egui::Color32) -> Self{
+        self.selected_color = Some(color);
+        self
     }
 }
 
@@ -74,10 +85,17 @@ impl egui::Widget for DatePicker<'_> {
                         ui.set_min_width(width);
                         ui.set_max_width(width);
 
+                        let selected_color = if let Some(selected_color) = self.selected_color {
+                            selected_color
+                        } else {
+                            ui.visuals().selection.bg_fill
+                        };
+
                         // 日付ピッカーを描画する
                         Calendar{
                             date: self.date,
                             button_id: id,
+                            selected_color,
                         }.draw(ui)
                     }).inner
                 });

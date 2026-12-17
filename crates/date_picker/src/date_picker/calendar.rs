@@ -15,6 +15,7 @@ use crate::date_picker::{
 pub(crate) struct Calendar<'a> {
     pub date: &'a mut jiff::civil::Date,
     pub button_id: egui::Id,
+    pub selected_color: egui::Color32,
 }
 
 /// カレンダーを描画する
@@ -117,8 +118,6 @@ impl Calendar<'_> {
                 for (index, day) in days.iter().enumerate() {
                     let day_str = if day.number == NONE_DAY {
                         "".to_string()
-                    } else if self.is_selected(state, day) {
-                        format!("[{}]", day.number)
                     } else {
                         format!("{}", day.number)
                     };
@@ -126,7 +125,13 @@ impl Calendar<'_> {
                     if day_str.is_empty() {
                         ui.add_sized(DAY_BUTTON_SIZE, egui::Label::new(day_str));
                     } else {
-                        if ui.add_sized(DAY_BUTTON_SIZE, egui::Button::new(day_str)).clicked() {
+                        let mut button = egui::Button::new(day_str);
+
+                        if self.is_selected(state, day) {
+                            button = button.fill(self.selected_color);
+                        }
+
+                        if ui.add_sized(DAY_BUTTON_SIZE, button).clicked() {
                             state.year = day.date.year();
                             state.month = day.date.month();
                             state.day = day.date.day();

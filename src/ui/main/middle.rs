@@ -1,4 +1,5 @@
 use date_picker::DatePicker;
+use crate::BASE_COLOR;
 use crate::{state, event, solythm};
 
 /// 中央パネルを表示
@@ -13,7 +14,10 @@ pub(crate) fn view(
 ) {
     egui::CentralPanel::default().show(ui, |ui| {
         // 日付ピッカーを描画する
-        ui.add(DatePicker::new(date));
+        ui.add(
+            DatePicker::new(date)
+                .selected_color(BASE_COLOR)
+        );
 
         if ui.button("Now").clicked() {
             pending_actions.push(event::EventAction::Now {
