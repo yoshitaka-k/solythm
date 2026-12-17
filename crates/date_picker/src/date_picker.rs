@@ -89,7 +89,7 @@ impl egui::Widget for DatePicker<'_> {
             let pos = response.rect.left_bottom();
 
             let egui::InnerResponse {
-                inner: saved,
+                inner: selected,
                 response: area_response,
             } = egui::Area::new(id)
                 .fixed_pos(pos)
@@ -106,10 +106,12 @@ impl egui::Widget for DatePicker<'_> {
                     }).inner
                 });
 
-            if saved {
+            // 日付が選択された場合、ボタンを変更する
+            if selected {
                 response.mark_changed();
             }
 
+            // 日付ピッカーが閉じられた場合、表示状態を更新する
             let any_popup_open = ui.any_popup_open();
             if !response.clicked()
                 && !any_popup_open
@@ -154,7 +156,7 @@ impl DatePicker<'_> {
         }
 
         // 日付ピッカーの内容を描画する
-        let (saved, closed) = self.content_draw(ui, id, &mut state);
+        let (selected, closed) = self.content_draw(ui, id, &mut state);
 
         // 日付ピッカーが閉じられた場合、表示状態を更新する
         if closed {
@@ -166,7 +168,7 @@ impl DatePicker<'_> {
             });
         }
 
-        return saved && closed;
+        return selected && closed;
     }
 
     /// 日付ピッカーの内容を描画する
