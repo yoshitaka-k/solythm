@@ -10,6 +10,18 @@ const CALENDAR_GRID_ID: &str = "calendar_grid";
 const DATE_PICKER_ID: &str = "date_picker";
 const DATE_DRAW_ID: &str = "date_draw";
 
+/// 年の範囲
+enum YearRange {
+    Min = 2000,
+    Max = 2050,
+}
+
+/// 月の移動方向
+enum MonthDirection {
+    Prev = -1,
+    Next = 1,
+}
+
 /// 日付ピッカーの表示フォーマット
 const DATE_FORMAT: &str = "%Y/%m/%d";
 

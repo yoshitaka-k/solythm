@@ -3,6 +3,7 @@ use crate::{
     DATE_PICKER_ID, DATE_DRAW_ID, CALENDAR_GRID_ID,
     PICKER_ICON_SIZE, TOPBAR_ICON_SIZE, DAY_BUTTON_SIZE, GRID_SPACING,
     NONE_DAY, WEEK_DAYS,
+    YearRange, MonthDirection,
     first_day_of_week, spacing_days, week_names, last_day_of_month,
     svg,
 };
@@ -27,12 +28,6 @@ struct DateState {
 struct SelectedResultState {
     selected: bool,
     closed: bool,
-}
-
-/// カレンダーのイベント
-enum CalendarEvent {
-    PrevMonth,
-    NextMonth,
 }
 
 /// 日付ピッカー
@@ -70,7 +65,6 @@ impl egui::Widget for DatePicker<'_> {
         // ボタンのラベルとアイコンを生成する
         let label = format!("{}", self.date.strftime(DATE_FORMAT));
         let icon = egui::Image::new(svg::CALENDAR_TODAY).max_size(PICKER_ICON_SIZE);
-
 
         // 日付ピッカーの表示ボタンを生成する
         let button = egui::Button::new((icon, label))
@@ -294,19 +288,7 @@ impl DatePicker<'_> {
 
             let button = egui::Button::new(prev_svg);
             if ui.add(button).clicked() {
-                if state.month == 1 {
-                    state.year -= 1;
-                    state.month = 12;
-                    if state.day > last_day_of_month(state.year, state.month) {
-                        state.day = last_day_of_month(state.year, state.month);
-                    }
-                } else {
-                    state.month -= 1;
-                    if state.day > last_day_of_month(state.year, state.month) {
-                        state.day = last_day_of_month(state.year, state.month);
-                    }
-                }
-                ui.data_mut(|data| data.insert_temp(id, state.clone()));
+                self.move_month(ui, id, state, MonthDirection::Prev);
             }
 
             let label = format!("{}/{}/{}", state.year, state.month, state.day);
@@ -314,19 +296,7 @@ impl DatePicker<'_> {
 
             let button = egui::Button::new(next_svg);
             if ui.add(button).clicked() {
-                if state.month == 12 {
-                    state.year += 1;
-                    state.month = 1;
-                    if state.day > last_day_of_month(state.year, state.month) {
-                        state.day = last_day_of_month(state.year, state.month);
-                    }
-                } else {
-                    state.month += 1;
-                    if state.day > last_day_of_month(state.year, state.month) {
-                        state.day = last_day_of_month(state.year, state.month);
-                    }
-                }
-                ui.data_mut(|data| data.insert_temp(id, state.clone()));
+                self.move_month(ui, id, state, MonthDirection::Next);
             }
         });
     }
@@ -358,5 +328,46 @@ impl DatePicker<'_> {
                 result_state.closed = true;
             }
         });
+    }
+
+    /// 月を移動する
+    /// * `state` - 日付の状態
+    /// * `month` - 月
+    fn move_month(&mut self,
+        ui: &mut egui::Ui,
+        id: egui::Id,
+        state: &mut DateState,
+        direction: MonthDirection,
+    ) {
+        // 年が1未満か2050より大きい場合、何もしない
+        if state.year < YearRange::Min as i16 || state.year > YearRange::Max as i16 {
+            return;
+        }
+
+        // 月を移動する
+        let month = state.month + direction as i8;
+
+        // 月が1未満の場合、年を1減らして月を12にする
+        if month < 1 {
+            state.year -= 1;
+            state.month = 12;
+
+        // 月が12より大きい場合、年を1増やして月を1にする
+        } else if month > 12 {
+            state.year += 1;
+            state.month = 1;
+
+        // 月が1から12の場合、月を更新する
+        } else {
+            state.month = month;
+        }
+
+        // 日付が月の最後の日を超えている場合、日付を月の最後の日にする
+        if state.day > last_day_of_month(state.year, state.month) {
+            state.day = last_day_of_month(state.year, state.month);
+        }
+
+        // 日付の状態を保存する
+        ui.data_mut(|data| data.insert_temp(id, state.clone()));
     }
 }
