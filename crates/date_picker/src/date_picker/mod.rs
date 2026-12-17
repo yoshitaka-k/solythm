@@ -2,6 +2,8 @@ mod date_picker;
 mod calendar;
 pub use date_picker::DatePicker;
 
+use crate::NONE_DAY;
+
 /// 日付ピッカーの状態
 #[derive(Clone, Default)]
 struct PickerState {
@@ -22,6 +24,12 @@ struct SelectedState {
 struct SelectedResultState {
     selected: bool,
     closed: bool,
+}
+
+/// カレンダーの日付
+struct Day {
+    number: i8,
+    date: jiff::civil::Date,
 }
 
 /// 月の最後の日を取得する
@@ -88,4 +96,56 @@ fn match_weekday(weekday: jiff::civil::Weekday) -> i8 {
         jiff::civil::Weekday::Friday => 5,
         jiff::civil::Weekday::Saturday => 6,
     }
+}
+
+fn make_days(year: i16, month: i8) -> Vec<Day> {
+    // カレンダーの最初の曜日を生成する
+    let first_day_of_week = first_day_of_week(year, month);
+    // カレンダーの最後の日を生成する
+    let last_day = last_day_of_month(year, month);
+    // カレンダーの空白の日数を生成する
+    let spacing_days = spacing_days(year, month);
+
+    // カレンダーの日付を生成する
+    let mut week_count = 0;
+    let mut day_count = 0;
+    let mut days = Vec::<Day>::new();
+    while day_count < last_day {
+        if week_count < first_day_of_week {
+            week_count += 1;
+            days.push(Day {
+                number: NONE_DAY,
+                date: jiff::civil::Date::new(
+                    year,
+                    month,
+                    1,
+                ).expect("Failed to create date"),
+            });
+        } else {
+            day_count += 1;
+            days.push(Day {
+                number: day_count,
+                date: jiff::civil::Date::new(
+                    year,
+                    month,
+                    day_count,
+                ).expect("Failed to create date"),
+            });
+        }
+    }
+
+    // カレンダーの最後の日を生成する
+    let max_days = day_count + spacing_days;
+    while days.len() < max_days as usize {
+        days.push(Day {
+            number: NONE_DAY,
+            date: jiff::civil::Date::new(
+                year,
+                month,
+                1,
+            ).expect("Failed to create date"),
+        });
+    }
+
+    days
 }

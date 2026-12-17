@@ -8,7 +8,7 @@ use crate::{
 };
 use crate::date_picker::{
     PickerState, SelectedState, SelectedResultState,
-    first_day_of_week, spacing_days, last_day_of_month,
+    last_day_of_month, make_days,
 };
 
 /// カレンダーの状態
@@ -75,40 +75,13 @@ impl Calendar<'_> {
             closed: false,
         };
 
-        // カレンダーの最初の曜日を生成する
-        let first_day_of_week = first_day_of_week(state.year, state.month);
-        // カレンダーの最後の日を生成する
-        let last_day = last_day_of_month(state.year, state.month);
-        // カレンダーの空白の日数を生成する
-        let spacing_days = spacing_days(state.year, state.month);
-
-        // カレンダーの日付を生成する
-        let mut week_count = 0;
-        let mut day_count = 0;
-        let mut days = Vec::new();
-        while day_count < last_day {
-            if week_count < first_day_of_week {
-                week_count += 1;
-                days.push(NONE_DAY);
-            } else {
-                day_count += 1;
-                days.push(day_count);
-            }
-        }
-
-        // カレンダーの最後の日を生成する
-        let max_days = day_count + spacing_days;
-        while days.len() < max_days as usize {
-            days.push(NONE_DAY);
-        }
-
         // 上部バーを描画する
         self.top_bar(ui, id, state);
 
         ui.separator();
 
         // カレンダーを描画する
-        self.calendar_draw(ui, id, state, days);
+        self.calendar_draw(ui, id, state);
 
         ui.separator();
 
@@ -127,8 +100,10 @@ impl Calendar<'_> {
         ui: &mut egui::Ui,
         id: egui::Id,
         state: &mut SelectedState,
-        days: Vec<i8>,
     ) {
+        // カレンダーの日付を作成する
+        let days = make_days(state.year, state.month);
+
         egui::Grid::new(CALENDAR_GRID_ID)
             .num_columns(WEEK_DAYS)
             .spacing(GRID_SPACING)
@@ -140,19 +115,21 @@ impl Calendar<'_> {
                 ui.end_row();
 
                 for (index, day) in days.iter().enumerate() {
-                    let day_str = if *day == NONE_DAY {
+                    let day_str = if day.number == NONE_DAY {
                         "".to_string()
-                    } else if *day == state.day {
-                        format!("[{}]", day)
+                    } else if state.day == day.number {
+                        format!("[{}]", day.number)
                     } else {
-                        format!("{}", day)
+                        format!("{}", day.number)
                     };
 
                     if day_str.is_empty() {
                         ui.add_sized(DAY_BUTTON_SIZE, egui::Label::new(day_str));
                     } else {
                         if ui.add_sized(DAY_BUTTON_SIZE, egui::Button::new(day_str)).clicked() {
-                            state.day = *day;
+                            state.year = day.date.year();
+                            state.month = day.date.month();
+                            state.day = day.date.day();
                             ui.data_mut(|data| data.insert_temp(id, state.clone()));
                         }
                     }
