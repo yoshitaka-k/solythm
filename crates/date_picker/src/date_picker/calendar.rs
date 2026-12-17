@@ -7,7 +7,7 @@ use crate::{
     svg,
 };
 use crate::date_picker::{
-    PickerState, SelectedState, SelectedResultState,
+    PickerState, SelectedState, SelectedResultState, Day,
     last_day_of_month, make_days,
 };
 
@@ -117,7 +117,7 @@ impl Calendar<'_> {
                 for (index, day) in days.iter().enumerate() {
                     let day_str = if day.number == NONE_DAY {
                         "".to_string()
-                    } else if state.day == day.number {
+                    } else if self.is_selected(state, day) {
                         format!("[{}]", day.number)
                     } else {
                         format!("{}", day.number)
@@ -200,6 +200,19 @@ impl Calendar<'_> {
                 result_state.closed = true;
             }
         });
+    }
+
+    /// 日付が選択されているかどうかを判断する
+    /// * `state` - 選択している日付の状態
+    /// * `day` - カレンダーの日付
+    /// * `return` - 選択されているかどうか
+    fn is_selected(&self,
+        state: &SelectedState,
+        day: &Day,
+    ) -> bool {
+        state.year == day.date.year()
+            && state.month == day.date.month()
+            && state.day == day.date.day()
     }
 
     /// 月を移動する
