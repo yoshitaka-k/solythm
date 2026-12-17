@@ -1,134 +1,29 @@
 use crate::{
-    DRAW_WIDTH, DATE_FORMAT,
-    DATE_PICKER_ID, DATE_DRAW_ID, CALENDAR_GRID_ID,
-    PICKER_ICON_SIZE, TOPBAR_ICON_SIZE, DAY_BUTTON_SIZE, GRID_SPACING,
-    NONE_DAY, WEEK_DAYS,
+    DATE_DRAW_ID, CALENDAR_GRID_ID,
+    TOPBAR_ICON_SIZE, DAY_BUTTON_SIZE, GRID_SPACING,
+    NONE_DAY,
+    WEEK_DAYS, WEEK_NAMES,
     YearRange, MonthDirection,
-    first_day_of_week, spacing_days, week_names, last_day_of_month,
     svg,
 };
+use crate::date_picker::{
+    PickerState, DateState, SelectedResultState,
+    first_day_of_week, spacing_days, last_day_of_month,
+};
 
-/// 日付ピッカーの状態
-#[derive(Clone, Default)]
-struct PickerState {
-    visible: bool,
+/// カレンダーの状態
+pub(crate) struct Calendar<'a> {
+    pub date: &'a mut jiff::civil::Date,
+    pub button_id: egui::Id,
 }
 
-/// 日付の状態
-#[derive(Clone, Default)]
-struct DateState {
-    year: i16,
-    month: i8,
-    day: i8,
-    setup: bool,
-}
-
-/// 選択の状態
-#[derive(Clone)]
-struct SelectedResultState {
-    selected: bool,
-    closed: bool,
-}
-
-/// 日付ピッカー
-pub struct DatePicker<'a> {
-    id: &'a str,
-    date: &'a mut jiff::civil::Date,
-}
-
-impl<'a> DatePicker<'a> {
-    /// 日付ピッカーを初期化する
-    /// * `return` - 日付ピッカー
-    pub fn new(date: &'a mut jiff::civil::Date) -> Self {
-        let id = DATE_PICKER_ID;
-        Self {
-            id,
-            date,
-        }
-    }
-}
-
-/// 日付ピッカーを描画する
-impl egui::Widget for DatePicker<'_> {
-    fn ui(mut self, ui: &mut egui::Ui) -> egui::Response {
-        // SVG ローダーをインストールする
-        egui_extras::install_image_loaders(ui.ctx());
-
-        // 日付ピッカーの状態を保存するIDを生成する
-        let id = ui.make_persistent_id(self.id);
-
-        // 日付ピッカーの状態を取得する
-        let mut state = ui.data_mut(|data| {
-            data.get_temp::<PickerState>(id)
-        }).unwrap_or_default();
-
-        // ボタンのラベルとアイコンを生成する
-        let label = format!("{}", self.date.strftime(DATE_FORMAT));
-        let icon = egui::Image::new(svg::CALENDAR_TODAY).max_size(PICKER_ICON_SIZE);
-
-        // 日付ピッカーの表示ボタンを生成する
-        let button = egui::Button::new((icon, label))
-            .image_tint_follows_text_color(true);
-        let mut response = ui.add(button);
-
-        // ボタンがクリックされた場合、表示状態を更新する
-        if response.clicked() {
-            state.visible = true;
-            ui.data_mut(|data| data.insert_temp(id, state.clone()));
-        }
-
-        // 表示状態がtrueの場合、日付ピッカーを描画する
-        if state.visible {
-            let width = DRAW_WIDTH;
-            let pos = response.rect.left_bottom();
-
-            let egui::InnerResponse {
-                inner: selected,
-                response: area_response,
-            } = egui::Area::new(id)
-                .fixed_pos(pos)
-                .kind(egui::UiKind::Picker)
-                .order(egui::Order::Foreground)
-                .show(ui, |ui| {
-                    let frame = egui::Frame::popup(ui.style());
-                    frame.show(ui, |ui| {
-                        ui.set_min_width(width);
-                        ui.set_max_width(width);
-
-                        // 日付ピッカーを描画する
-                        self.draw(ui, id)
-                    }).inner
-                });
-
-            // 日付が選択された場合、ボタンを変更する
-            if selected {
-                response.mark_changed();
-            }
-
-            // 日付ピッカーが閉じられた場合、表示状態を更新する
-            let any_popup_open = ui.any_popup_open();
-            if !response.clicked()
-                && !any_popup_open
-                && area_response.clicked_elsewhere()
-            {
-                state.visible = false;
-                ui.data_mut(|data| data.insert_temp(id, state.clone()));
-            }
-        }
-
-        response
-    }
-}
-
-/// 日付ピッカーを描画する
-impl DatePicker<'_> {
-    /// 日付ピッカーを描画する
+/// カレンダーを描画する
+impl Calendar<'_> {
+    /// カレンダーを描画する
     /// * `ui` - ウィジェットのUI
-    /// * `button_id` - ボタンのID
     /// * `return` - 保存状態と閉じ状態
-    fn draw(&mut self,
+    pub fn draw(&mut self,
         ui: &mut egui::Ui,
-        button_id: egui::Id,
     ) -> bool {
         // 日付の状態を保存するIDを生成する
         let id = ui.make_persistent_id(DATE_DRAW_ID);
@@ -157,7 +52,7 @@ impl DatePicker<'_> {
             state.setup = false;
             ui.data_mut(|data| {
                 data.insert_temp(id, state.clone());
-                data.get_temp_mut_or_default::<PickerState>(button_id)
+                data.get_temp_mut_or_default::<PickerState>(self.button_id)
                     .visible = false;
             });
         }
@@ -239,8 +134,8 @@ impl DatePicker<'_> {
             .spacing(GRID_SPACING)
             .striped(true)
             .show(ui, |ui| {
-                for week in week_names() {
-                    ui.add_sized(DAY_BUTTON_SIZE, egui::Label::new(week));
+                for week in WEEK_NAMES.iter() {
+                    ui.add_sized(DAY_BUTTON_SIZE, egui::Label::new(*week));
                 }
                 ui.end_row();
 
