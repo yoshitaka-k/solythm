@@ -46,7 +46,7 @@ impl Calendar<'_> {
         }
 
         // 日付ピッカーの内容を描画する
-        let (selected, closed) = self.content_draw(ui, id, &mut state);
+        let (selected, closed) = self.view(ui, id, &mut state);
 
         // 日付ピッカーが閉じられた場合、表示状態を更新する
         if closed {
@@ -61,11 +61,11 @@ impl Calendar<'_> {
         return selected && closed;
     }
 
-    /// 日付ピッカーの内容を描画する
+    /// 日付ピッカーを描画する
     /// * `ui` - ウィジェットのUI
     /// * `state` - 選択している日付の状態
     /// * `return` - 保存状態と閉じ状態
-    fn content_draw(&mut self,
+    fn view(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
         state: &mut SelectedState,
@@ -77,17 +77,17 @@ impl Calendar<'_> {
         };
 
         // 上部バーを描画する
-        self.top_bar(ui, id, state);
+        self.topbar_view(ui, id, state);
 
         ui.separator();
 
         // カレンダーを描画する
-        self.calendar_draw(ui, id, state);
+        self.calendar_view(ui, id, state);
 
         ui.separator();
 
         // 下部バーを描画する
-        self.bottom_bar(ui, state, &mut result_state);
+        self.bottombar_view(ui, state, &mut result_state);
 
         // 選択状態と閉じ状態を返す
         (result_state.selected, result_state.closed)
@@ -97,7 +97,7 @@ impl Calendar<'_> {
     /// * `ui` - ウィジェットのUI
     /// * `id` - 選択している日付の状態 ID
     /// * `state` - 選択している日付の状態
-    fn calendar_draw(&mut self,
+    fn calendar_view(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
         state: &mut SelectedState,
@@ -150,7 +150,7 @@ impl Calendar<'_> {
     /// * `ui` - ウィジェットのUI
     /// * `id` - 選択している日付の状態 ID
     /// * `state` - 選択している日付の状態
-    fn top_bar(&mut self,
+    fn topbar_view(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
         state: &mut SelectedState,
@@ -182,7 +182,7 @@ impl Calendar<'_> {
     /// * `ui` - ウィジェットのUI
     /// * `state` - 選択している日付の状態
     /// * `result_state` - 選択状態と閉じ状態
-    fn bottom_bar(&mut self,
+    fn bottombar_view(&mut self,
         ui: &mut egui::Ui,
         state: &mut SelectedState,
         result_state: &mut SelectedResultState,
