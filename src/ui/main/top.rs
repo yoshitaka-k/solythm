@@ -17,7 +17,7 @@ pub(crate) fn view(
     // トップメニューバーを作成
     egui::Panel::top(ui::TOP_PANEL_NAME).frame(style).show(ui, |ui| {
         egui::Sides::new().shrink_left().truncate().show(ui,
-            |ui| {
+            |_ui| {
             },
             |ui| {
                 // 設定ボタン
