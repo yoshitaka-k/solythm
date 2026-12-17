@@ -8,16 +8,16 @@ struct PickerState {
     visible: bool,
 }
 
-/// 日付の状態
+/// 選択している日付の状態
 #[derive(Clone, Default)]
-struct DateState {
+struct SelectedState {
     year: i16,
     month: i8,
     day: i8,
     setup: bool,
 }
 
-/// 選択の状態
+/// 選択している日付を閉じる時の状態
 #[derive(Clone)]
 struct SelectedResultState {
     selected: bool,

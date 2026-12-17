@@ -7,7 +7,7 @@ use crate::{
     svg,
 };
 use crate::date_picker::{
-    PickerState, DateState, SelectedResultState,
+    PickerState, SelectedState, SelectedResultState,
     first_day_of_week, spacing_days, last_day_of_month,
 };
 
@@ -30,7 +30,7 @@ impl Calendar<'_> {
 
         // 日付の状態を取得する
         let mut state = ui.data_mut(|data| {
-            data.get_temp::<DateState>(id)
+            data.get_temp::<SelectedState>(id)
         }).unwrap_or_default();
 
         // 日付の状態を初期化する
@@ -62,12 +62,12 @@ impl Calendar<'_> {
 
     /// 日付ピッカーの内容を描画する
     /// * `ui` - ウィジェットのUI
-    /// * `state` - 日付の状態
+    /// * `state` - 選択している日付の状態
     /// * `return` - 保存状態と閉じ状態
     fn content_draw(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
-        state: &mut DateState,
+        state: &mut SelectedState,
     ) -> (bool, bool) {
         // 選択状態と閉じ状態を初期化する
         let mut result_state = SelectedResultState {
@@ -121,12 +121,12 @@ impl Calendar<'_> {
 
     /// カレンダーを描画する
     /// * `ui` - ウィジェットのUI
-    /// * `id` - 日付の状態 ID
-    /// * `state` - 日付の状態
+    /// * `id` - 選択している日付の状態 ID
+    /// * `state` - 選択している日付の状態
     fn calendar_draw(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
-        state: &mut DateState,
+        state: &mut SelectedState,
         days: Vec<i8>,
     ) {
         egui::Grid::new(CALENDAR_GRID_ID)
@@ -166,12 +166,12 @@ impl Calendar<'_> {
 
     /// 上部バーを描画する
     /// * `ui` - ウィジェットのUI
-    /// * `id` - 日付の状態 ID
-    /// * `state` - 日付の状態
+    /// * `id` - 選択している日付の状態 ID
+    /// * `state` - 選択している日付の状態
     fn top_bar(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
-        state: &mut DateState,
+        state: &mut SelectedState,
     ) {
         let prev_svg = egui::Image::new(svg::ARROW_LEFT).max_size(TOPBAR_ICON_SIZE);
         let next_svg = egui::Image::new(svg::ARROW_RIGHT).max_size(TOPBAR_ICON_SIZE);
@@ -198,11 +198,11 @@ impl Calendar<'_> {
 
     /// 下部バーを描画する
     /// * `ui` - ウィジェットのUI
-    /// * `state` - 日付の状態
+    /// * `state` - 選択している日付の状態
     /// * `result_state` - 選択状態と閉じ状態
     fn bottom_bar(&mut self,
         ui: &mut egui::Ui,
-        state: &mut DateState,
+        state: &mut SelectedState,
         result_state: &mut SelectedResultState,
     ) {
         ui.horizontal(|ui| {
@@ -226,12 +226,12 @@ impl Calendar<'_> {
     }
 
     /// 月を移動する
-    /// * `state` - 日付の状態
+    /// * `state` - 選択している日付の状態
     /// * `month` - 月
     fn move_month(&mut self,
         ui: &mut egui::Ui,
         id: egui::Id,
-        state: &mut DateState,
+        state: &mut SelectedState,
         direction: MonthDirection,
     ) {
         // 年が1未満か2050より大きい場合、何もしない
