@@ -1,4 +1,4 @@
-use crate::{config, lang, state, ui, event, update, solythm};
+use crate::{state, config, lang, ui, event, update, solythm};
 use crate::event::input;
 
 /// レンダーを管理する構造体
@@ -48,7 +48,7 @@ impl Render {
             update_token: update::UpdateToken::new(),
             solythm: solythm::Solythm::new(),
             date: jiff::Zoned::now().date(),
-            score: 0,
+            score: state::DEFAULT_SCORE,
         };
 
         // ジョブを作成

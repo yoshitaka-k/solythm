@@ -930,6 +930,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 
 [[package]]
+name = "date_picker"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui_extras",
+ "jiff",
+]
+
+[[package]]
 name = "dispatch"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1112,12 +1121,10 @@ dependencies = [
  "enum-map",
  "image",
  "itertools",
- "jiff",
  "log",
  "mime_guess2",
  "profiling",
  "resvg",
- "serde",
 ]
 
 [[package]]
@@ -1193,7 +1200,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6866f3bfdf8207509a033af1a75a7b08abda06bbaaeae6669323fd5a097df2e9"
 dependencies = [
  "enum-map-derive",
- "serde",
 ]
 
 [[package]]
@@ -1959,12 +1965,10 @@ dependencies = [
  "jiff-core",
  "jiff-static",
  "jiff-tzdb-platform",
- "js-sys",
  "log",
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
- "wasm-bindgen",
  "windows-link",
 ]
 
@@ -3886,6 +3890,7 @@ dependencies = [
 name = "solythm"
 version = "0.1.0"
 dependencies = [
+ "date_picker",
  "eframe",
  "egui",
  "egui_extras",

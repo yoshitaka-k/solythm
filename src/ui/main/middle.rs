@@ -1,4 +1,5 @@
-use crate::{event, solythm};
+use date_picker::DatePicker;
+use crate::{state, event, solythm};
 
 /// 中央パネルを表示
 /// * `ui` - UI
@@ -11,7 +12,8 @@ pub(crate) fn view(
     score: &mut u32,
 ) {
     egui::CentralPanel::default().show(ui, |ui| {
-        ui.add(egui_extras::DatePickerButton::new(date));
+        // 日付ピッカーを描画する
+        ui.add(DatePicker::new(date));
 
         if ui.button("Now").clicked() {
             pending_actions.push(event::EventAction::Now {
@@ -26,7 +28,7 @@ pub(crate) fn view(
             score.to_string()
         }));
 
-        ui.add(egui::Slider::new(score, 0..=5).show_value(false));
+        ui.add(egui::Slider::new(score, state::SCORE_RANGE).show_value(false));
 
         let lythm = match solythm.lythm() {
             Ok(lythm) => format!("{} days", lythm),

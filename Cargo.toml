@@ -54,7 +54,7 @@ env_logger = "0.11.11"
 log = "0.4.33"
 getset = "0.1.7"
 egui = "0.36.1"
-egui_extras = { version = "0.36.1", features = ["svg", "image", "datepicker", "serde"] }
+egui_extras = { version = "0.36.1", features = ["svg", "image"] }
 eframe = { version = "0.36.1", features = ["persistence"] }
 rfd = "0.17.2"
 serde = { version = "1.0.229", features = ["derive"] }
@@ -65,3 +65,5 @@ rodio = "0.22.2"
 jiff = "0.2"
 rusqlite = { version = "0.43.0", features = ["bundled"] }
 rusqlite_migration = "2.9.0"
+
+date_picker = { path = "./crates/date_picker" }
