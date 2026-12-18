@@ -1,6 +1,7 @@
 use crate::{
     DATE_DRAW_ID, CALENDAR_GRID_ID,
-    TOPBAR_ICON_SIZE, DAY_BUTTON_SIZE, GRID_SPACING,
+    TOPBAR_ICON_SIZE, TOPBAR_TEXT_SIZE,
+    DAY_BUTTON_SIZE, GRID_SPACING,
     WEEK_DAYS, WEEK_NAMES,
     YearRange, MonthDirection,
     svg,
@@ -150,16 +151,18 @@ impl Calendar<'_> {
             let content_width = 130.0;
             ui.add_space(((available_width - content_width) / 2.0).max(0.0));
 
-            let button = egui::Button::new(prev_svg);
-            if ui.add(button).clicked() {
+            let response = ui.add(egui::Button::new(prev_svg))
+                .on_hover_text("Previous month");
+            if response.clicked() {
                 self.move_month(ui, id, state, MonthDirection::Prev);
             }
 
             let label = format!("{}/{}/{}", state.year, state.month, state.day);
-            ui.label(label);
+            ui.label(egui::RichText::new(label).size(TOPBAR_TEXT_SIZE));
 
-            let button = egui::Button::new(next_svg);
-            if ui.add(button).clicked() {
+            let response = ui.add(egui::Button::new(next_svg))
+                .on_hover_text("Next month");
+            if response.clicked() {
                 self.move_month(ui, id, state, MonthDirection::Next);
             }
         });

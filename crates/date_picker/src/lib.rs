@@ -21,6 +21,9 @@ const PICKER_ICON_SIZE: Vec2 = Vec2::new(
     16.0, // アイコンの高さ
 );
 
+/// ボタンのテキストサイズ
+const TOPBAR_TEXT_SIZE: f32 = 14.0;
+
 /// カレンダーアイコンのサイズ
 const TOPBAR_ICON_SIZE: Vec2 = Vec2::new(
     14.0, // アイコンの幅
