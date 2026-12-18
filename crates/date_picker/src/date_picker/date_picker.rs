@@ -14,6 +14,7 @@ pub struct DatePicker<'a> {
     id: &'a str,
     date: &'a mut jiff::civil::Date,
     selected_color: Option<egui::Color32>,
+    button_font_size: Option<f32>,
 }
 
 impl<'a> DatePicker<'a> {
@@ -25,6 +26,7 @@ impl<'a> DatePicker<'a> {
             id,
             date,
             selected_color: None,
+            button_font_size: None,
         }
     }
 
@@ -34,6 +36,15 @@ impl<'a> DatePicker<'a> {
     #[inline]
     pub fn selected_color(mut self, color: egui::Color32) -> Self{
         self.selected_color = Some(color);
+        self
+    }
+
+    /// ボタンのフォントサイズを設定する
+    /// * `font_size` - フォントサイズ
+    /// * `return` - 日付ピッカー
+    #[inline]
+    pub fn button_font_size(mut self, font_size: f32) -> Self {
+        self.button_font_size = Some(font_size);
         self
     }
 }
@@ -53,7 +64,8 @@ impl egui::Widget for DatePicker<'_> {
         }).unwrap_or_default();
 
         // ボタンのラベルとアイコンを生成する
-        let label = format!("{}", self.date.strftime(DATE_FORMAT));
+        let label = egui::RichText::new(format!("{}", self.date.strftime(DATE_FORMAT)))
+            .size(button_font_size(ui, self.button_font_size));
         let icon = egui::Image::new(svg::CALENDAR_TODAY).max_size(PICKER_ICON_SIZE);
 
         // 日付ピッカーの表示ボタンを生成する
@@ -85,17 +97,11 @@ impl egui::Widget for DatePicker<'_> {
                         ui.set_min_width(width);
                         ui.set_max_width(width);
 
-                        let selected_color = if let Some(selected_color) = self.selected_color {
-                            selected_color
-                        } else {
-                            ui.visuals().selection.bg_fill
-                        };
-
                         // 日付ピッカーを描画する
                         Calendar{
                             date: self.date,
                             button_id: id,
-                            selected_color,
+                            selected_color: selected_color(ui, self.selected_color),
                         }.draw(ui)
                     }).inner
                 });
@@ -117,5 +123,33 @@ impl egui::Widget for DatePicker<'_> {
         }
 
         response
+    }
+}
+
+/// 選択された日付の色を取得する
+/// * `ui` - UI
+/// * `return` - 選択された日付の色
+fn selected_color(
+    ui: &egui::Ui,
+    selected_color: Option<egui::Color32>,
+) -> egui::Color32 {
+    if let Some(selected_color) = selected_color {
+        selected_color
+    } else {
+        ui.visuals().selection.bg_fill
+    }
+}
+
+/// ボタンのフォントサイズを取得する
+/// * `ui` - UI
+/// * `return` - フォントサイズ
+fn button_font_size(
+    ui: &egui::Ui,
+    button_font_size: Option<f32>,
+) -> f32 {
+    if let Some(font_size) = button_font_size {
+        font_size
+    } else {
+        egui::TextStyle::Button.resolve(ui.style()).size
     }
 }

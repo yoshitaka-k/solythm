@@ -29,6 +29,8 @@ const UPDATE_MODAL_ID: &str = "update_modal";
 
 /// リズム日数のサイズ
 const MAIN_LYTHM_DAY_SIZE: f32 = 32.0;
+/// 日付ピッカーボタンのサイズ
+const MAIN_DATE_PICKER_SIZE: f32 = 16.0;
 /// スコアラベルのサイズ
 const MAIN_SCORE_SIZE: f32 = 16.0;
 /// リズム保存ボタンのサイズ
