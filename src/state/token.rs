@@ -1,5 +1,9 @@
 use crate::error;
-use crate::state::{DEFAULT_SCORE, MainTab, SettingTab};
+use crate::state::{
+    MainTab, SettingTab,
+    DEFAULT_SCORE,
+    SelectedState,
+};
 
 /// エラーモーダルを表示するためのトークン
 pub(crate) struct ErrorToken {
@@ -43,6 +47,22 @@ impl LythmToken {
         Self {
             score: DEFAULT_SCORE,
             date: jiff::Zoned::now().date(),
+        }
+    }
+}
+
+pub(crate) struct HistoryToken {
+    pub selected_state: SelectedState,
+}
+impl HistoryToken {
+    pub fn new() -> Self {
+        Self {
+            selected_state: SelectedState {
+                year: 0,
+                month: 0,
+                day: 0,
+                setup: false,
+            },
         }
     }
 }

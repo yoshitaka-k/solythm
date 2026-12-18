@@ -24,6 +24,8 @@ const TAB_PANEL_NAME: &str = "tab_panel";
 const ERROR_MODAL_ID: &str = "error_modal";
 /// 更新モーダルのID
 const UPDATE_MODAL_ID: &str = "update_modal";
+/// メイン履歴のID
+const MAIN_HISTORY_ID: &str = "main_history";
 
 // メインウィンドウの const
 
@@ -35,6 +37,39 @@ const MAIN_DATE_PICKER_SIZE: f32 = 16.0;
 const MAIN_SCORE_SIZE: f32 = 16.0;
 /// リズム保存ボタンのサイズ
 const MAIN_SAVE_SIZE: f32 = 16.0;
+
+// 履歴画面の const
+
+/// ユニークIDを生成する
+const CALENDAR_GRID_ID: &str = "calendar_grid";
+
+/// 週の日数
+const WEEK_DAYS: usize = 7;
+
+/// 曜日の名前を返す
+/// * `return` - 日曜始まりの曜日の名前ベクタ
+const WEEK_NAMES: [&str; 7] = [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+];
+
+/// カレンダーグリッドのスペーシング
+const GRID_SPACING: egui::Vec2 = egui::Vec2::new(
+    1.0, // 横のスペーシング
+    1.0, // 縦のスペーシング
+);
+
+/// 日付ボタンのサイズ
+const DAY_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
+    42.5, // ボタンの幅
+    20.0, // ボタンの高さ
+);
+
 
 // 設定ウィンドウの const
 

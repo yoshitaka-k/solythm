@@ -17,3 +17,13 @@ pub(crate) const ICON_BUTTON_SIZE: Vec2 = Vec2::new(
     24.0,
     18.0,
 );
+
+// 履歴画面のサイズ
+
+/// 履歴画面：上部バー：テキストのサイズ
+pub(crate) const HISTORY_TOPBAR_TEXT_SIZE: f32 = 16.0;
+/// 履歴画面：上部バー：アイコンのサイズ
+pub(crate) const HISTORY_TOPBAR_ICON_SIZE: egui::Vec2 = Vec2::new(
+    14.0, // アイコンの幅
+    14.0, // アイコンの高さ
+);

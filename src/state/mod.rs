@@ -3,6 +3,7 @@ mod token;
 pub(crate) use token::ErrorToken;
 pub(crate) use token::MainToken;
 pub(crate) use token::LythmToken;
+pub(crate) use token::HistoryToken;
 pub(crate) use token::SettingToken;
 
 use crate::{config, lang, solythm, update};
@@ -21,6 +22,7 @@ pub(crate) struct State {
     pub config: config::Config,
     pub main_token: MainToken,
     pub lythm_token: LythmToken,
+    pub history_token: HistoryToken,
     pub setting_token: SettingToken,
     pub update_token: update::UpdateToken,
     pub error_token: ErrorToken,
@@ -62,4 +64,13 @@ impl std::fmt::Display for SettingTab {
             SettingTab::About => write!(f, "{}", lang::current().setting.about),
         }
     }
+}
+
+/// 選択している日付の状態
+#[derive(Clone, Default)]
+pub(crate) struct SelectedState {
+    pub year: i16,
+    pub month: i8,
+    pub day: i8,
+    pub setup: bool,
 }

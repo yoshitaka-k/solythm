@@ -45,6 +45,7 @@ impl Render {
             config,
             main_token: state::MainToken::new(),
             lythm_token: state::LythmToken::new(),
+            history_token: state::HistoryToken::new(),
             setting_token: state::SettingToken::new(),
             error_token: state::ErrorToken::new(),
             update_token: update::UpdateToken::new(),

@@ -16,7 +16,10 @@ pub(crate) fn view(
                 &mut state.lythm_token.date,
                 &mut state.lythm_token.score,
             ),
-            state::MainTab::History => history::view(ui),
+            state::MainTab::History => history::view(ui,
+                &state.lythm_token.date,
+                &mut state.history_token,
+            ),
         }
     });
 }
