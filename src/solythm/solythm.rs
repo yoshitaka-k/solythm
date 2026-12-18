@@ -10,9 +10,10 @@ impl Solythm {
     /// 新しい Solythm を作成
     /// * `return` - Solythm のインスタンス
     pub fn new() -> Self {
-        let db = model::Solythm::new();
-        let today = jiff::Zoned::now().date();
-        Self { db, today }
+        Self {
+            db: model::Solythm::new(),
+            today: jiff::Zoned::now().date(),
+        }
     }
 
     /// リセット日と気持ちよさ指数を保存
