@@ -2,7 +2,7 @@ mod migration;
 mod solythm;
 
 pub(crate) use solythm::Solythm;
-
+pub(crate) use solythm::Solythms;
 
 use rusqlite::Connection;
 use crate::APP_NAME;

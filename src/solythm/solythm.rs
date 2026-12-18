@@ -2,7 +2,7 @@ use crate::{error, model};
 
 /// Solythm を管理する構造体
 pub(crate) struct Solythm {
-    db: model::Solythm,
+    db: model::Solythms,
     today: jiff::civil::Date,
 }
 
@@ -11,7 +11,7 @@ impl Solythm {
     /// * `return` - Solythm のインスタンス
     pub fn new() -> Self {
         Self {
-            db: model::Solythm::new(),
+            db: model::Solythms::new(),
             today: jiff::Zoned::now().date(),
         }
     }
@@ -31,24 +31,19 @@ impl Solythm {
 
     /// オナ禁日数を取得
     /// * `return` - オナ禁日数
-    pub fn lythm(&self) -> error::Result<u32> {
+    pub fn lythm_days(&self) -> error::Result<u32> {
         let record = self.db.get_lastdate().map_err(|e| {
             error::SolythmError::database_error(e.to_string())
-        });
+        })?;
 
-        match record {
-            Ok(record) => {
-                let (lastdate, _score) = record.first().ok_or(
-                    error::SolythmError::database_error("No record found".to_string())
-                )?;
-                let lastdate = lastdate.parse::<jiff::civil::Date>().map_err(|e| {
-                    error::SolythmError::database_error(e.to_string())
-                })?;
-                let lythm = (self.today - lastdate).get_days().max(0) as u32;
+        let solythm = record.first().ok_or(
+            error::SolythmError::database_error("No record found".to_string())
+        )?;
+        let lastdate = solythm.reset_date.parse::<jiff::civil::Date>().map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+        let lythm = (self.today - lastdate).get_days().max(0) as u32;
 
-                Ok(lythm)
-            }
-            Err(e) => Err(error::SolythmError::database_error(e.to_string())),
-        }
+        Ok(lythm)
     }
 }

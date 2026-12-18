@@ -20,7 +20,7 @@ pub(crate) fn view(
     ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
         ui.add_space(16.0);
 
-        let lythm = match solythm.lythm() {
+        let lythm = match solythm.lythm_days() {
             Ok(lythm) => format!("{} days", lythm),
             Err(_) => "--".to_string(),
         };

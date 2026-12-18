@@ -2,6 +2,13 @@ use rusqlite::{Connection};
 use crate::{error, model};
 
 /// Solythm のモデル
+pub(crate) struct Solythm {
+    pub id: u32,
+    pub reset_date: String,
+    pub score: u32,
+}
+
+/// Solythm のモデル
 ///
 /// Solythm テーブルの構造
 /// * id: 主キー
@@ -9,12 +16,12 @@ use crate::{error, model};
 /// * score: 気持ちよさ指数（0が未設定、1~5が気持ちよさ指数の値）
 /// * created_at: 作成日時
 /// * updated_at: 更新日時
-pub(crate) struct Solythm {
+pub(crate) struct Solythms {
     conn: Connection,
 }
 
 /// public methods
-impl Solythm {
+impl Solythms {
     /// 新しい Solythm のモデルを作成
     pub fn new() -> Self {
         Self {
@@ -39,33 +46,40 @@ impl Solythm {
 
     /// レコード一覧を取得
     /// * `return`: Solythm のリセット日と気持ちよさ指数
-    pub fn get_lastdate(&self) -> error::Result<Vec<(String, u32)>> {
-        self.get_record()
+    pub fn get_lastdate(&self) -> error::Result<Vec<model::Solythm>> {
+        self.get_lastdate_record()
     }
 }
 
 /// private methods
-impl Solythm {
-    /// Solythm 一覧を取得
+impl Solythms {
+    /// Solythm の最後のレコードを取得
     /// * `return`: Solythm のリセット日と気持ちよさ指数
-    fn get_record(&self) -> error::Result<Vec<(String, u32)>> {
+    fn get_lastdate_record(&self) -> error::Result<Vec<model::Solythm>> {
         let mut stmt = self.conn.prepare(
-            "SELECT `reset_date`, `score`
+            "SELECT `id`, `reset_date`, `score`
                 FROM `solythm`
                 ORDER BY `reset_date` DESC, `id` DESC
                 LIMIT 1"
             ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
 
         let rows = stmt.query_map([], |row| {
-            let reset_date: String = row.get(0)?;
-            let score: u32 = row.get(1)?;
-            Ok((reset_date, score))
+            let id: u32 = row.get(0)?;
+            let reset_date: String = row.get(1)?;
+            let score: u32 = row.get(2)?;
+            Ok(model::Solythm {
+                id: id,
+                reset_date: reset_date,
+                score: score,
+            })
         }).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
 
         let mut results = Vec::new();
         for row in rows {
-            let (reset_date, score) = row.map_err(|e| error::SolythmError::database_error(e.to_string()))?;
-            results.push((reset_date, score));
+            let solythm = row.map_err(|e| {
+                error::SolythmError::database_error(e.to_string())
+            })?;
+            results.push(solythm);
         }
 
         Ok(results)
