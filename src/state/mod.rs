@@ -1,6 +1,7 @@
 mod token;
 
 pub(crate) use token::ErrorToken;
+pub(crate) use token::MainToken;
 pub(crate) use token::SettingToken;
 
 use crate::{config, lang, solythm, update};
@@ -17,6 +18,7 @@ pub(crate) const SCORE_RANGE: std::ops::RangeInclusive<u32> = MIN_SCORE..=MAX_SC
 /// アプリケーションの状態
 pub(crate) struct State {
     pub config: config::Config,
+    pub main_token: MainToken,
     pub setting_token: SettingToken,
     pub update_token: update::UpdateToken,
     pub error_token: ErrorToken,
@@ -28,6 +30,21 @@ pub(crate) struct State {
 /// ジョブ
 pub(crate) struct Jobs {
     pub update_job: update::UpdateJob,
+}
+
+/// メインウィンドウのタブ
+#[derive(PartialEq)]
+pub(crate) enum MainTab {
+    Lythm,
+    History,
+}
+impl std::fmt::Display for MainTab {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            MainTab::Lythm => write!(f, "{}", lang::current().main.lythm),
+            MainTab::History => write!(f, "{}", lang::current().main.history),
+        }
+    }
 }
 
 /// 設定ウィンドウのタブ

@@ -2,6 +2,10 @@
   "code": "ja",
   "name": "日本語",
   "labels": {
+    "main": {
+      "lythm": "Lythm",
+      "history": "History"
+    },
     "main_top": {
       "settings": "設定"
     },

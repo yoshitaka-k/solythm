@@ -1,5 +1,5 @@
 use crate::error;
-use crate::state::SettingTab;
+use crate::state::{MainTab, SettingTab};
 
 /// エラーモーダルを表示するためのトークン
 pub(crate) struct ErrorToken {
@@ -18,6 +18,18 @@ impl ErrorToken {
     pub fn reset(&mut self) {
         self.open = false;
         self.value = None;
+    }
+}
+
+/// メインウィンドウを表示するためのデータ
+pub(crate) struct MainToken {
+    pub tab: MainTab,
+}
+impl MainToken {
+    pub fn new() -> Self {
+        Self {
+            tab: MainTab::Lythm,
+        }
     }
 }
 

@@ -43,6 +43,7 @@ impl Render {
         // アプリケーションの状態を作成
         let state = state::State {
             config,
+            main_token: state::MainToken::new(),
             setting_token: state::SettingToken::new(),
             error_token: state::ErrorToken::new(),
             update_token: update::UpdateToken::new(),

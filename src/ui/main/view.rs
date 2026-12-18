@@ -1,4 +1,4 @@
-use crate::{event, state};
+use crate::{state, event};
 use crate::ui::{modal, setting};
 use crate::ui::main::{top, bottom, middle};
 
@@ -16,6 +16,7 @@ pub(crate) fn view(
         ui,
         &state.config,
         pending_actions,
+        &mut state.main_token,
     );
 
     // 下部メニューバーを描画
@@ -26,10 +27,8 @@ pub(crate) fn view(
     // 中央パネルを描画
     middle::view(
         ui,
+        state,
         pending_actions,
-        &state.solythm,
-        &mut state.date,
-        &mut state.score,
     );
 
     // 設定ウィンドウを描画している場合は描画しない

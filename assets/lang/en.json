@@ -2,6 +2,10 @@
   "code": "en",
   "name": "English",
   "labels": {
+    "main": {
+      "lythm": "Lythm",
+      "history": "History"
+    },
     "main_top": {
       "settings": "Settings"
     },
