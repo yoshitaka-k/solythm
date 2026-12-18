@@ -25,6 +25,15 @@ const ERROR_MODAL_ID: &str = "error_modal";
 /// 更新モーダルのID
 const UPDATE_MODAL_ID: &str = "update_modal";
 
+// メインウィンドウの const
+
+/// リズム日数のサイズ
+const MAIN_LYTHM_DAY_SIZE: f32 = 32.0;
+/// スコアラベルのサイズ
+const MAIN_SCORE_SIZE: f32 = 16.0;
+/// リズム保存ボタンのサイズ
+const MAIN_SAVE_SIZE: f32 = 16.0;
+
 // 設定ウィンドウの const
 
 /// 設定ウィンドウの幅
