@@ -13,8 +13,8 @@ pub(crate) fn view(
         match state.main_token.tab {
             state::MainTab::Lythm => lythm::view(ui, pending_actions,
                 &state.solythm,
-                &mut state.date,
-                &mut state.score,
+                &mut state.lythm_token.date,
+                &mut state.lythm_token.score,
             ),
             state::MainTab::History => history::view(ui),
         }

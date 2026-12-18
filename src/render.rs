@@ -44,12 +44,11 @@ impl Render {
         let state = state::State {
             config,
             main_token: state::MainToken::new(),
+            lythm_token: state::LythmToken::new(),
             setting_token: state::SettingToken::new(),
             error_token: state::ErrorToken::new(),
             update_token: update::UpdateToken::new(),
             solythm: solythm::Solythm::new(),
-            date: jiff::Zoned::now().date(),
-            score: state::DEFAULT_SCORE,
         };
 
         // ジョブを作成

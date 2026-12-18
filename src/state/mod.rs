@@ -2,6 +2,7 @@ mod token;
 
 pub(crate) use token::ErrorToken;
 pub(crate) use token::MainToken;
+pub(crate) use token::LythmToken;
 pub(crate) use token::SettingToken;
 
 use crate::{config, lang, solythm, update};
@@ -19,12 +20,11 @@ pub(crate) const SCORE_RANGE: std::ops::RangeInclusive<u32> = MIN_SCORE..=MAX_SC
 pub(crate) struct State {
     pub config: config::Config,
     pub main_token: MainToken,
+    pub lythm_token: LythmToken,
     pub setting_token: SettingToken,
     pub update_token: update::UpdateToken,
     pub error_token: ErrorToken,
     pub solythm: solythm::Solythm,
-    pub date: jiff::civil::Date,
-    pub score: u32,
 }
 
 /// ジョブ

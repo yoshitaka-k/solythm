@@ -1,5 +1,5 @@
 use crate::error;
-use crate::state::{MainTab, SettingTab};
+use crate::state::{DEFAULT_SCORE, MainTab, SettingTab};
 
 /// エラーモーダルを表示するためのトークン
 pub(crate) struct ErrorToken {
@@ -29,6 +29,20 @@ impl MainToken {
     pub fn new() -> Self {
         Self {
             tab: MainTab::Lythm,
+        }
+    }
+}
+
+/// リズム画面を表示するためのデータ
+pub(crate) struct LythmToken {
+    pub score: u32,
+    pub date: jiff::civil::Date,
+}
+impl LythmToken {
+    pub fn new() -> Self {
+        Self {
+            score: DEFAULT_SCORE,
+            date: jiff::Zoned::now().date(),
         }
     }
 }
