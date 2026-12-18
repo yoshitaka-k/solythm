@@ -4,15 +4,20 @@ use crate::{error, model};
 pub(crate) struct Solythm {
     db: model::Solythms,
     today: jiff::civil::Date,
+    lythms: Vec<model::Solythm>,
 }
 
 impl Solythm {
     /// 新しい Solythm を作成
     /// * `return` - Solythm のインスタンス
     pub fn new() -> Self {
+        let db = model::Solythms::new();
+        let lythms = db.get_all().unwrap_or_default();
+        log::info!("lythms: {:?}", lythms);
         Self {
-            db: model::Solythms::new(),
+            db,
             today: jiff::Zoned::now().date(),
+            lythms,
         }
     }
 
@@ -35,15 +40,13 @@ impl Solythm {
         let record = self.db.get_lastdate().map_err(|e| {
             error::SolythmError::database_error(e.to_string())
         })?;
-
         let solythm = record.first().ok_or(
             error::SolythmError::database_error("No record found".to_string())
         )?;
-        let lastdate = solythm.reset_date.parse::<jiff::civil::Date>().map_err(|e| {
-            error::SolythmError::database_error(e.to_string())
-        })?;
-        let lythm = (self.today - lastdate).get_days().max(0) as u32;
 
-        Ok(lythm)
+        // オナ禁日数を計算
+        let lythm_days = (self.today - solythm.reset_date).get_days().max(0) as u32;
+
+        Ok(lythm_days)
     }
 }

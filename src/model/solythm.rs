@@ -2,9 +2,10 @@ use rusqlite::{Connection};
 use crate::{error, model};
 
 /// Solythm のモデル
+#[derive(Debug)]
 pub(crate) struct Solythm {
     pub id: u32,
-    pub reset_date: String,
+    pub reset_date: jiff::civil::Date,
     pub score: u32,
 }
 
@@ -49,6 +50,12 @@ impl Solythms {
     pub fn get_lastdate(&self) -> error::Result<Vec<model::Solythm>> {
         self.get_lastdate_record()
     }
+
+    /// レコード一覧を取得
+    /// * `return`: Solythm のリセット日と気持ちよさ指数
+    pub fn get_all(&self) -> error::Result<Vec<model::Solythm>> {
+        self.get_all_record()
+    }
 }
 
 /// private methods
@@ -65,21 +72,56 @@ impl Solythms {
 
         let rows = stmt.query_map([], |row| {
             let id: u32 = row.get(0)?;
-            let reset_date: String = row.get(1)?;
+            let date: String = row.get(1)?;
             let score: u32 = row.get(2)?;
-            Ok(model::Solythm {
-                id: id,
-                reset_date: reset_date,
-                score: score,
-            })
+            Ok((id, date, score))
         }).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
 
         let mut results = Vec::new();
         for row in rows {
-            let solythm = row.map_err(|e| {
+            let (id, date, score) = row.map_err(|e| {
                 error::SolythmError::database_error(e.to_string())
             })?;
-            results.push(solythm);
+            results.push(model::Solythm {
+                id,
+                reset_date: date.parse::<jiff::civil::Date>().map_err(|e| {
+                    error::SolythmError::database_error(e.to_string())
+                })?,
+                score,
+            });
+        }
+
+        Ok(results)
+    }
+
+    /// Solythm のレコード一覧を取得
+    /// * `return`: Solythm のリセット日と気持ちよさ指数
+    fn get_all_record(&self) -> error::Result<Vec<model::Solythm>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT `id`, `reset_date`, `score`
+                FROM `solythm`
+                ORDER BY `reset_date` DESC, `id` DESC"
+            ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
+
+        let rows = stmt.query_map([], |row| {
+            let id: u32 = row.get(0)?;
+            let date: String = row.get(1)?;
+            let score: u32 = row.get(2)?;
+            Ok((id, date, score))
+        }).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
+
+        let mut results = Vec::new();
+        for row in rows {
+            let (id, date, score) = row.map_err(|e| {
+                error::SolythmError::database_error(e.to_string())
+            })?;
+            results.push(model::Solythm {
+                id,
+                reset_date: date.parse::<jiff::civil::Date>().map_err(|e| {
+                    error::SolythmError::database_error(e.to_string())
+                })?,
+                score,
+            });
         }
 
         Ok(results)
