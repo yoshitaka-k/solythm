@@ -39,9 +39,6 @@ const DAY_BUTTON_SIZE: Vec2 = Vec2::new(
     16.0, // ボタンの高さ
 );
 
-/// 空の日付を表す
-const NONE_DAY: i8 = -1;
-
 /// 週の日数
 const WEEK_DAYS: usize = 7;
 

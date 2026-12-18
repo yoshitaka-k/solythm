@@ -1,14 +1,13 @@
 use crate::{
     DATE_DRAW_ID, CALENDAR_GRID_ID,
     TOPBAR_ICON_SIZE, DAY_BUTTON_SIZE, GRID_SPACING,
-    NONE_DAY,
     WEEK_DAYS, WEEK_NAMES,
     YearRange, MonthDirection,
     svg,
 };
 use crate::date_picker::{
     PickerState, SelectedState, SelectedResultState, Day,
-    last_day_of_month, make_days,
+    last_day_of_month, make_calendar_days,
 };
 
 /// カレンダーの状態
@@ -103,7 +102,7 @@ impl Calendar<'_> {
         state: &mut SelectedState,
     ) {
         // カレンダーの日付を作成する
-        let days = make_days(state.year, state.month);
+        let days = make_calendar_days(state.year, state.month);
 
         egui::Grid::new(CALENDAR_GRID_ID)
             .num_columns(WEEK_DAYS)
@@ -116,27 +115,15 @@ impl Calendar<'_> {
                 ui.end_row();
 
                 for (index, day) in days.iter().enumerate() {
-                    let day_str = if day.number == NONE_DAY {
-                        "".to_string()
-                    } else {
-                        format!("{}", day.number)
-                    };
+                    // 日付ボタンを描画する
+                    let response = self.day_button_style(ui, state, day);
 
-                    if day_str.is_empty() {
-                        ui.add_sized(DAY_BUTTON_SIZE, egui::Label::new(day_str));
-                    } else {
-                        let mut button = egui::Button::new(day_str);
-
-                        if self.is_selected(state, day) {
-                            button = button.fill(self.selected_color);
-                        }
-
-                        if ui.add_sized(DAY_BUTTON_SIZE, button).clicked() {
-                            state.year = day.date.year();
-                            state.month = day.date.month();
-                            state.day = day.date.day();
-                            ui.data_mut(|data| data.insert_temp(id, state.clone()));
-                        }
+                    // 日付ボタンがクリックされた場合、日付を更新する
+                    if response.clicked() {
+                        state.year = day.date.year();
+                        state.month = day.date.month();
+                        state.day = day.date.day();
+                        ui.data_mut(|data| data.insert_temp(id, state.clone()));
                     }
 
                     if (index + 1) % WEEK_DAYS == 0 {
@@ -218,6 +205,34 @@ impl Calendar<'_> {
         state.year == day.date.year()
             && state.month == day.date.month()
             && state.day == day.date.day()
+    }
+
+    /// 日付ボタンを描画する
+    /// * `ui` - ウィジェットのUI
+    /// * `state` - 選択している日付の状態
+    /// * `day` - カレンダーの日付
+    /// * `return` - 日付ボタンのレスポンス
+    fn day_button_style(&self,
+        ui: &mut egui::Ui,
+        state: &mut SelectedState,
+        day: &Day,
+    ) -> egui::Response {
+        let label = if day.current_month {
+            egui::RichText::new(format!("{}", day.number))
+        } else {
+            egui::RichText::new(format!("{}", day.number))
+                .color(ui.visuals().weak_text_color())
+        };
+
+        let button = if self.is_selected(state, day) {
+            egui::Button::new(label)
+                .fill(self.selected_color)
+        } else {
+            egui::Button::new(label)
+                .fill(egui::Color32::TRANSPARENT)
+        };
+
+        ui.add_sized(DAY_BUTTON_SIZE, button)
     }
 
     /// 月を移動する
