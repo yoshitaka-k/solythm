@@ -14,6 +14,8 @@ mod solythm;
 pub use config::Config;
 pub use render::Render;
 
+use egui::Color32;
+
 /// アプリケーション名
 pub const APP_NAME: &str = "Solythm";
 
@@ -25,10 +27,10 @@ pub(crate) const REQUEST_URL: &str = "https://api.github.com/repos/{repository}/
 
 /// 基底の色（ワインローズ色）
 #[allow(dead_code)]
-const BASE_COLOR: egui::Color32 = egui::Color32::from_rgb(166, 61, 92);
+const BASE_COLOR: Color32 = Color32::from_rgb(166, 61, 92);
 /// 基底の色（濃いめのワインローズ色）
 #[allow(dead_code)]
-const BASE_COLOR_DARK: egui::Color32 = egui::Color32::from_rgb(92, 35, 56);
+const BASE_COLOR_DARK: Color32 = Color32::from_rgb(92, 35, 56);
 /// 基底の色（薄いワインローズ色）
 #[allow(dead_code)]
-const BASE_COLOR_LIGHT: egui::Color32 = egui::Color32::from_rgb(252, 162, 180);
+const BASE_COLOR_LIGHT: Color32 = Color32::from_rgb(252, 162, 180);

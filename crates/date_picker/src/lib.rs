@@ -2,6 +2,8 @@ mod svg;
 mod date_picker;
 pub use date_picker::DatePicker;
 
+use egui::Vec2;
+
 /// 日付ピッカーの描画幅
 const DRAW_WIDTH: f32 = 270.0;
 
@@ -14,25 +16,25 @@ const DATE_DRAW_ID: &str = "date_draw";
 const DATE_FORMAT: &str = "%Y/%m/%d";
 
 /// ボタンアイコンのサイズ
-const PICKER_ICON_SIZE: egui::Vec2 = egui::Vec2::new(
+const PICKER_ICON_SIZE: Vec2 = Vec2::new(
     16.0, // アイコンの幅
     16.0, // アイコンの高さ
 );
 
 /// カレンダーアイコンのサイズ
-const TOPBAR_ICON_SIZE: egui::Vec2 = egui::Vec2::new(
+const TOPBAR_ICON_SIZE: Vec2 = Vec2::new(
     14.0, // アイコンの幅
     14.0, // アイコンの高さ
 );
 
 /// カレンダーグリッドのスペーシング
-const GRID_SPACING: egui::Vec2 = egui::Vec2::new(
+const GRID_SPACING: Vec2 = Vec2::new(
     1.0, // 横のスペーシング
     2.0, // 縦のスペーシング
 );
 
 /// 日付ボタンのサイズ
-const DAY_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
+const DAY_BUTTON_SIZE: Vec2 = Vec2::new(
     32.0, // ボタンの幅
     16.0, // ボタンの高さ
 );

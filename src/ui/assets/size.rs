@@ -1,3 +1,5 @@
+use egui::Vec2;
+
 /// アプリアイコンのサイズ
 pub(crate) const APP_ICON_SIZE: f32 = 64.0;
 
@@ -11,7 +13,7 @@ pub(crate) const MODAL_ICON_SIZE: f32 = 20.0;
 
 /// ボタンアイコンのサイズ
 /// * `ICON_BUTTON_SIZE` - ボタンアイコンのサイズ
-pub(crate) const ICON_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
+pub(crate) const ICON_BUTTON_SIZE: Vec2 = Vec2::new(
     24.0,
     18.0,
 );
