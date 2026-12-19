@@ -84,7 +84,7 @@ fn calendar_topbar_view(
 
     ui.horizontal(|ui| {
         let available_width = ui.available_width();
-        let content_width = 130.0;
+        let content_width = 141.0;
         ui.add_space(((available_width - content_width) / 2.0).max(0.0));
 
         let response = ui.add(egui::Button::new(prev_svg))
