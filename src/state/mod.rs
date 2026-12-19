@@ -4,6 +4,7 @@ pub(crate) use token::ErrorToken;
 pub(crate) use token::MainToken;
 pub(crate) use token::LythmToken;
 pub(crate) use token::HistoryToken;
+pub(crate) use token::RemoveToken;
 pub(crate) use token::SettingToken;
 
 use crate::{config, lang, solythm, update};
@@ -27,6 +28,8 @@ pub(crate) struct State {
     pub lythm_token: LythmToken,
     /// 履歴画面で選択日付を管理するためのデータ
     pub history_token: HistoryToken,
+    /// 削除確認モーダルを表示するためのトークン
+    pub remove_token: RemoveToken,
     /// 設定ウィンドウを表示するためのデータ
     pub setting_token: SettingToken,
     /// 更新モーダルを表示するためのデータ

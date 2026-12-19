@@ -1,7 +1,9 @@
 mod error;
 mod update;
+mod history;
 pub(crate) use error::error;
 pub(crate) use update::update;
+pub(crate) use history::remove;
 
 /// 見出し横のアイコン
 /// * `icon` - アイコン

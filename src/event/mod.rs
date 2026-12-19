@@ -10,4 +10,5 @@ pub(crate) enum EventAction {
     SettingClose,
     CheckForUpdate,
     Now { date: String, score: u32 },
+    RemoveRecord(u32),
 }

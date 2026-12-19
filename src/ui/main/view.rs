@@ -44,5 +44,14 @@ pub(crate) fn view(
     if state.error_token.open {
         modal::error(ui.ctx(), &mut state.error_token);
     }
+
+    // 削除確認モーダルを描画
+    if state.remove_token.open {
+        modal::remove(ui.ctx(),
+            &state.config,
+            &mut state.remove_token,
+            pending_actions,
+        );
+    }
 }
 

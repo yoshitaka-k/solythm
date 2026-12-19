@@ -17,7 +17,8 @@
       "wed": "Wed",
       "thu": "Thu",
       "fri": "Fri",
-      "sat": "Sat"
+      "sat": "Sat",
+      "remove": "Remove"
     },
     "setting": {
       "heading": "Settings",
@@ -33,6 +34,11 @@
     "setting_about": {
       "about": "About",
       "check_for_updates": "Check for updates"
+    },
+    "modal_remove": {
+      "heading": "Remove",
+      "message": "Are you sure you want to remove this date's solythm?",
+      "button": "Remove"
     },
     "modal_error": {
       "heading": "An error occurred"

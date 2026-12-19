@@ -27,3 +27,10 @@ pub(crate) const LIGHT_TAB_SELECTED_COLOR: Color32 = Color32::from_rgb(180, 180,
 pub(crate) const DARK_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(166, 61, 92);
 /// 履歴画面の日付ボタンの背景色：ライトモードの履歴画面の日付ボタンの背景色
 pub(crate) const LIGHT_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(166, 61, 92);
+
+// 削除ボタンの色
+
+/// 削除確認モーダルのボタンの色：ダークモードの削除確認モーダルのボタンの色
+pub(crate) const DARK_REMOVE_BUTTON_COLOR: Color32 = Color32::from_rgb(160, 50, 50);
+/// 削除確認モーダルのボタンの色：ライトモードの削除確認モーダルのボタンの色
+pub(crate) const LIGHT_REMOVE_BUTTON_COLOR: Color32 = Color32::from_rgb(160, 50, 50);

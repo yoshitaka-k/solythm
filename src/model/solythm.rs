@@ -2,7 +2,7 @@ use rusqlite::{Connection};
 use crate::{error, model};
 
 /// Solythm のモデル
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub(crate) struct Solythm {
     pub id: u32,
     pub reset_date: jiff::civil::Date,
@@ -45,10 +45,11 @@ impl Solythms {
         self.insert_score(&date, &score.to_string())
     }
 
-    /// レコード一覧を取得
-    /// * `return`: Solythm のリセット日と気持ちよさ指数
-    pub fn get_lastdate(&self) -> error::Result<Vec<model::Solythm>> {
-        self.get_lastdate_record()
+    /// リセット日と気持ちよさ指数を削除
+    /// * `id` - リセット日と気持ちよさ指数の ID
+    /// * `return` - 成功したかどうか
+    pub fn delete_by_id(&mut self, id: u32) -> error::Result<bool> {
+        self.delete_record_by_id(id)
     }
 
     /// レコード一覧を取得
@@ -60,40 +61,6 @@ impl Solythms {
 
 /// private methods
 impl Solythms {
-    /// Solythm の最後のレコードを取得
-    /// * `return`: Solythm のリセット日と気持ちよさ指数
-    fn get_lastdate_record(&self) -> error::Result<Vec<model::Solythm>> {
-        let mut stmt = self.conn.prepare(
-            "SELECT `id`, `reset_date`, `score`
-                FROM `solythm`
-                ORDER BY `reset_date` DESC, `id` DESC
-                LIMIT 1"
-            ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
-
-        let rows = stmt.query_map([], |row| {
-            let id: u32 = row.get(0)?;
-            let date: String = row.get(1)?;
-            let score: u32 = row.get(2)?;
-            Ok((id, date, score))
-        }).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
-
-        let mut results = Vec::new();
-        for row in rows {
-            let (id, date, score) = row.map_err(|e| {
-                error::SolythmError::database_error(e.to_string())
-            })?;
-            results.push(model::Solythm {
-                id,
-                reset_date: date.parse::<jiff::civil::Date>().map_err(|e| {
-                    error::SolythmError::database_error(e.to_string())
-                })?,
-                score,
-            });
-        }
-
-        Ok(results)
-    }
-
     /// Solythm のレコード一覧を取得
     /// * `return`: Solythm のリセット日と気持ちよさ指数
     fn get_all_record(&self) -> error::Result<Vec<model::Solythm>> {
@@ -157,6 +124,23 @@ impl Solythms {
             &created_at,
             &updated_at
         ]).map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+
+        // println!("{}", stmt.expanded_sql().unwrap_or_default());
+
+        Ok(true)
+    }
+
+    /// リセット日と気持ちよさ指数を削除
+    /// * `id` - リセット日と気持ちよさ指数の ID
+    /// * `return` - 成功したかどうか
+    fn delete_record_by_id(&mut self, id: u32) -> error::Result<bool> {
+        let mut stmt = self.conn.prepare(
+            "DELETE FROM `solythm` WHERE `id` = ?"
+        ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
+
+        stmt.execute([&id]).map_err(|e| {
             error::SolythmError::database_error(e.to_string())
         })?;
 

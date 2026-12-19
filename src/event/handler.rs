@@ -35,5 +35,13 @@ pub(crate) fn handle(
             }
             Ok(())
         }
+        // 日付のソリズムを削除
+        event::EventAction::RemoveRecord(record_id) => {
+            if let Err(e) = state.solythm.remove(record_id) {
+                log::error!("Failed to remove solythm: {}", e);
+                return Err(e);
+            }
+            Ok(())
+        }
     }
 }

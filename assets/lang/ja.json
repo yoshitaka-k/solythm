@@ -17,7 +17,8 @@
       "wed": "水",
       "thu": "木",
       "fri": "金",
-      "sat": "土"
+      "sat": "土",
+      "remove": "削除"
     },
     "setting": {
       "heading": "設定",
@@ -33,6 +34,11 @@
     "setting_about": {
       "about": "情報",
       "check_for_updates": "アップデートを確認"
+    },
+    "modal_remove": {
+      "heading": "削除",
+      "message": "この日付のソリズムを削除してもよろしいですか？",
+      "button": "削除"
     },
     "modal_error": {
       "heading": "エラーが発生しました"

@@ -21,6 +21,7 @@ pub(crate) fn view(
                 &mut state.solythm,
                 &state.lythm_token.date,
                 &mut state.history_token.selected_state,
+                &mut state.remove_token,
             ),
         }
     });

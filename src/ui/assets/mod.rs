@@ -43,3 +43,14 @@ pub(crate) fn history_day_button_color(config: &config::Config) -> egui::Color32
         color::LIGHT_HISTORY_DAY_BUTTON_COLOR
     }
 }
+
+/// 削除ボタンの色を取得
+/// * `ui` - UI
+/// * `return` - 削除ボタンの色
+pub(crate) fn remove_button_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_REMOVE_BUTTON_COLOR
+    } else {
+        color::LIGHT_REMOVE_BUTTON_COLOR
+    }
+}

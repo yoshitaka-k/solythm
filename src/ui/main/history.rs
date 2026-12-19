@@ -9,6 +9,7 @@ pub(crate) fn view(
     solythm: &mut solythm::Solythm,
     date: &jiff::civil::Date,
     selected_state: &mut state::SelectedState,
+    remove_token: &mut state::RemoveToken,
 ) {
     let id = ui.make_persistent_id(ui::MAIN_HISTORY_ID);
     *selected_state = ui.data_mut(|data| {
@@ -29,6 +30,47 @@ pub(crate) fn view(
     calendar_view(ui, &config, id, selected_state, solythm.lythms());
 
     ui.separator();
+
+    // 情報を表示
+    detail_view(
+        ui,
+        config,
+        solythm,
+        selected_state,
+        remove_token,
+    );
+}
+
+/// 情報を表示
+/// * `ui` - UI
+/// * `solythm` - ソリズム
+/// * `state` - 選択している日付の状態
+/// * `remove_token` - 削除確認モーダルを表示するためのトークン
+fn detail_view(
+    ui: &mut egui::Ui,
+    config: &config::Config,
+    solythm: &mut solythm::Solythm,
+    state: &mut state::SelectedState,
+    remove_token: &mut state::RemoveToken,
+) {
+    let lythms = solythm.lythms().clone();
+    let date = jiff::civil::Date::new(state.year, state.month, state.day)
+        .expect("Failed to create date");
+    let lythm = lythms.iter().find(|lythm| lythm.reset_date == date);
+    let Some(lythm) = lythm else {
+        return;
+    };
+
+    ui.label(format!("Id: {}", lythm.id));
+    ui.label(format!("Reset Date: {}", lythm.reset_date.strftime("%Y/%m/%d")));
+    ui.label(format!("Score: {}", lythm.score));
+
+    let button = egui::Button::new(lang::current().main_history.remove)
+        .fill(assets::remove_button_color(config));
+    if ui.add(button).clicked() {
+        remove_token.open = true;
+        remove_token.id = Some(lythm.id);
+    }
 }
 
 /// カレンダーを表示

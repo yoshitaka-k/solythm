@@ -41,6 +41,17 @@ impl Solythm {
         Ok(result)
     }
 
+    /// リセット日と気持ちよさ指数を削除
+    /// * `id` - リセット日と気持ちよさ指数の ID
+    /// * `return` - 成功したかどうか
+    pub fn remove(&mut self, id: u32) -> error::Result<bool> {
+        let result = self.db.delete_by_id(id).map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+        if result { self.reload()?; }
+        Ok(result)
+    }
+
     /// リセット日と気持ちよさ指数を再読み込み
     /// * `return` - 成功したかどうか
     pub fn reload(&mut self) -> error::Result<bool> {

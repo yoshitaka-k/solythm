@@ -26,6 +26,8 @@ const ERROR_MODAL_ID: &str = "error_modal";
 const UPDATE_MODAL_ID: &str = "update_modal";
 /// メイン履歴のID
 const MAIN_HISTORY_ID: &str = "main_history";
+/// 削除確認モーダルのID
+const REMOVE_MODAL_ID: &str = "remove_modal";
 
 // メインウィンドウの const
 
@@ -80,6 +82,10 @@ const MODAL_WIDTH: f32 = 300.0;
 const MODAL_SPACING: f32 = 8.0;
 /// モーダルラベルの幅
 const MODAL_LABEL_WIDTH: f32 = 130.0;
+
+// 削除確認モーダルの const
+/// 削除確認モーダルの幅
+const REMOVE_MODAL_WIDTH: f32 = 260.0;
 
 // パネルの内側のマージン
 

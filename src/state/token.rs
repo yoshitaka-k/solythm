@@ -68,6 +68,20 @@ impl HistoryToken {
     }
 }
 
+/// 削除確認モーダルを表示するためのトークン
+pub(crate) struct RemoveToken {
+    pub open: bool,
+    pub id: Option<u32>,
+}
+impl RemoveToken {
+    pub fn new() -> Self {
+        Self {
+            open: false,
+            id: None,
+        }
+    }
+}
+
 /// 設定ウィンドウを表示するためのデータ
 pub(crate) struct SettingToken {
     pub open: bool,
