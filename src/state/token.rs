@@ -37,7 +37,7 @@ impl MainToken {
     }
 }
 
-/// リズム画面を表示するためのデータ
+/// メイン画面で日付と指数を管理するためのデータ
 pub(crate) struct LythmToken {
     pub score: u32,
     pub date: jiff::civil::Date,
@@ -51,6 +51,7 @@ impl LythmToken {
     }
 }
 
+/// 履歴画面で選択日付を管理するためのデータ
 pub(crate) struct HistoryToken {
     pub selected_state: SelectedState,
 }

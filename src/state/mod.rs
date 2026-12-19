@@ -19,13 +19,21 @@ pub(crate) const SCORE_RANGE: std::ops::RangeInclusive<u32> = MIN_SCORE..=MAX_SC
 
 /// アプリケーションの状態
 pub(crate) struct State {
+    /// 設定
     pub config: config::Config,
+    /// メイン画面でのタブ選択を管理するトークン
     pub main_token: MainToken,
+    /// メイン画面で日付と指数を管理するためのデータ
     pub lythm_token: LythmToken,
+    /// 履歴画面で選択日付を管理するためのデータ
     pub history_token: HistoryToken,
+    /// 設定ウィンドウを表示するためのデータ
     pub setting_token: SettingToken,
+    /// 更新モーダルを表示するためのデータ
     pub update_token: update::UpdateToken,
+    /// エラーモーダルを表示するためのデータ
     pub error_token: ErrorToken,
+    /// ソリズム管理
     pub solythm: solythm::Solythm,
 }
 
