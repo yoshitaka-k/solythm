@@ -29,18 +29,26 @@ impl Solythm {
         date: &String,
         score: u32,
     ) -> error::Result<bool> {
-        self.db.save(date, score).map_err(|e| {
+        let result = self.db.save(date, score).map_err(|e| {
             error::SolythmError::database_error(e.to_string())
-        })
+        })?;
+        if result { self.reload()?; }
+        Ok(result)
+    }
+
+    /// リセット日と気持ちよさ指数を再読み込み
+    /// * `return` - 成功したかどうか
+    pub fn reload(&mut self) -> error::Result<bool> {
+        self.lythms = self.db.get_all().map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+        Ok(true)
     }
 
     /// オナ禁日数を取得
     /// * `return` - オナ禁日数
     pub fn lythm_days(&self) -> error::Result<u32> {
-        let record = self.db.get_lastdate().map_err(|e| {
-            error::SolythmError::database_error(e.to_string())
-        })?;
-        let solythm = record.first().ok_or(
+        let solythm = self.lythms.first().ok_or(
             error::SolythmError::database_error("No record found".to_string())
         )?;
 
