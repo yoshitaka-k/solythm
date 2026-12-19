@@ -78,7 +78,7 @@ impl std::fmt::Display for SettingTab {
 }
 
 /// 選択している日付の状態
-#[derive(Clone, Default)]
+#[derive(Debug,Clone, Default)]
 pub(crate) struct SelectedState {
     pub year: i16,
     pub month: i8,

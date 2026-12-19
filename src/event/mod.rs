@@ -10,5 +10,6 @@ pub(crate) enum EventAction {
     SettingClose,
     CheckForUpdate,
     Now { date: String, score: u32 },
+    MoveMonth { id: egui::Id, direction: i8 },
     RemoveRecord(u32),
 }

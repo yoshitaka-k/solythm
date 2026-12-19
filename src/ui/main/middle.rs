@@ -18,6 +18,7 @@ pub(crate) fn view(
             ),
             state::MainTab::History => history::view(ui,
                 &state.config,
+                pending_actions,
                 &mut state.solythm,
                 &state.lythm_token.date,
                 &mut state.history_token.selected_state,

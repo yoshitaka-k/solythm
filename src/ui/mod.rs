@@ -208,3 +208,13 @@ fn week_names() -> [&'static str; WEEK_DAYS] {
     let weeks = &lang::current().main_history;
     [weeks.sun, weeks.mon, weeks.tue, weeks.wed, weeks.thu, weeks.fri, weeks.sat]
 }
+
+/// 月の最後の日を取得する
+/// * `year` - 年
+/// * `month` - 月
+/// * `return` - 月の最後の日
+pub(crate) fn last_day_of_month(year: i16, month: i8) -> i8 {
+    jiff::civil::Date::new(year, month, 1)
+        .expect("Failed to create date")
+        .days_in_month()
+}
