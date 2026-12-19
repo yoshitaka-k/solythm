@@ -1,3 +1,4 @@
+use crate::BASE_COLOR;
 use crate::{state, lang, ui, model, solythm, config};
 use crate::ui::assets::{self, size, svg};
 
@@ -98,7 +99,7 @@ fn calendar_view(
             ui.end_row();
 
             for (index, day) in days.iter().enumerate() {
-                let response = day_button_style(ui, &config, day, lythms);
+                let response = day_button_style(ui, &config, day, state, lythms);
 
                 // 日付ボタンがクリックされた場合、日付を更新する
                 if response.clicked() {
@@ -221,6 +222,7 @@ fn day_button_style(
     ui: &mut egui::Ui,
     config: &config::Config,
     day: &solythm::DayState,
+    state: &mut state::SelectedState,
     lythms: &Vec<model::Solythm>,
 ) -> egui::Response {
     let label = if day.current_month {
@@ -230,7 +232,13 @@ fn day_button_style(
             .color(ui.visuals().weak_text_color())
     };
 
-    let button = if let Some(_lythm) = lythms.iter().find(|lythm| lythm.reset_date == day.date) {
+    let selected_date = jiff::civil::Date::new(state.year, state.month, state.day)
+        .expect("Failed to create date");
+
+    let button = if day.date == selected_date {
+        egui::Button::new(label)
+            .fill(BASE_COLOR)
+    } else if let Some(_lythm) = lythms.iter().find(|lythm| lythm.reset_date == day.date) {
         egui::Button::new(label)
             .fill(assets::history_day_button_color(config))
     } else {
