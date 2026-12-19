@@ -1,6 +1,11 @@
 mod solythm;
 pub(crate) use solythm::Solythm;
 
+/// カレンダーの最大日数
+///
+/// 週によって高さがブレるので、6週分の日数
+const MAX_CALENDAR_DAYS: i8 = 42;
+
 /// 日付の状態
 #[derive(Debug)]
 pub(crate) struct DayState {
@@ -29,11 +34,13 @@ pub(crate) fn make_calendar_days(
 
     // カレンダーの日付を格納する場所
     let mut days = Vec::<DayState>::new();
+    let mut count_days = 0;
 
     // カレンダーの日付を進める
     while start_day < first_day
         || start_day.month() == first_day.month()
         || start_day.weekday() != jiff::civil::Weekday::Sunday
+        || count_days < MAX_CALENDAR_DAYS
     {
         days.push(DayState {
             number: start_day.day(),
@@ -43,6 +50,8 @@ pub(crate) fn make_calendar_days(
 
         // 次の日を取得する
         start_day = start_day.tomorrow().unwrap();
+
+        count_days += 1;
     }
 
     days

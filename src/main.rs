@@ -11,11 +11,11 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// ウィンドウの幅
 const WINDOW_WIDTH: f32 = 320.0;
 /// ウィンドウの高さ
-const WINDOW_HEIGHT: f32 = 320.0;
+const WINDOW_HEIGHT: f32 = 340.0;
 /// 最大ウィンドウの幅
 const MAX_WINDOW_WIDTH: f32 = 320.0;
 /// 最大ウィンドウの高さ
-const MAX_WINDOW_HEIGHT: f32 = 320.0;
+const MAX_WINDOW_HEIGHT: f32 = 340.0;
 
 /// メイン関数
 fn main() -> eframe::Result {
