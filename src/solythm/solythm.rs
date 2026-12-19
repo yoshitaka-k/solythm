@@ -13,7 +13,6 @@ impl Solythm {
     pub fn new() -> Self {
         let db = model::Solythms::new();
         let lythms = db.get_all().unwrap_or_default();
-        log::info!("lythms: {:?}", lythms);
         Self {
             db,
             today: jiff::Zoned::now().date(),
