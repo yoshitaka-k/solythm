@@ -148,8 +148,20 @@ impl Calendar<'_> {
 
         ui.horizontal(|ui| {
             let available_width = ui.available_width();
+
+            let response = ui.add(egui::Button::new("Today"))
+                .on_hover_text("Today");
+            let today_width = response.rect.width();
+            if response.clicked() {
+                let today = jiff::Zoned::now().date();
+                state.year = today.year();
+                state.month = today.month();
+                state.day = today.day();
+                ui.data_mut(|data| data.insert_temp(id, state.clone()));
+            }
+
             let content_width = 130.0;
-            ui.add_space(((available_width - content_width) / 2.0).max(0.0));
+            ui.add_space(((available_width - content_width) / 2.0 - today_width).max(0.0));
 
             let response = ui.add(egui::Button::new(prev_svg))
                 .on_hover_text("Previous month");
