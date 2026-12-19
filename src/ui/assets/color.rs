@@ -20,3 +20,10 @@ pub(crate) const LIGHT_MODE_BUTTON_ICON_COLOR: Color32 = Color32::from_rgb(130, 
 pub(crate) const DARK_TAB_SELECTED_COLOR: Color32 = Color32::from_rgb(80, 70, 180);
 /// タブの選択時の背景色：ライトモードのタブの選択時の背景色
 pub(crate) const LIGHT_TAB_SELECTED_COLOR: Color32 = Color32::from_rgb(180, 180, 255);
+
+// 履歴画面の日付ボタンの背景色
+
+/// 履歴画面の日付ボタンの背景色：ダークモードの履歴画面の日付ボタンの背景色
+pub(crate) const DARK_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(166, 61, 92);
+/// 履歴画面の日付ボタンの背景色：ライトモードの履歴画面の日付ボタンの背景色
+pub(crate) const LIGHT_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(166, 61, 92);

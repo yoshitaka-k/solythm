@@ -21,6 +21,12 @@ impl Solythm {
         }
     }
 
+    /// リセット日と気持ちよさ指数の一覧を取得
+    /// * `return` - リセット日と気持ちよさ指数の一覧
+    pub fn lythms(&self) -> &Vec<model::Solythm> {
+        &self.lythms
+    }
+
     /// リセット日と気持ちよさ指数を保存
     /// * `date` - リセット日
     /// * `score` - 気持ちよさ指数

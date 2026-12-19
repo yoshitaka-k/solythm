@@ -32,3 +32,14 @@ pub(crate) fn tab_selected_color(config: &config::Config) -> egui::Color32 {
         color::LIGHT_TAB_SELECTED_COLOR
     }
 }
+
+/// 履歴画面の日付ボタンの背景色を取得
+/// * `ui` - UI
+/// * `return` - 履歴画面の日付ボタンの背景色
+pub(crate) fn history_day_button_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_HISTORY_DAY_BUTTON_COLOR
+    } else {
+        color::LIGHT_HISTORY_DAY_BUTTON_COLOR
+    }
+}

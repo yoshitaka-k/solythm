@@ -1,30 +1,31 @@
-use crate::{state, ui, solythm};
-use crate::ui::assets::{size, svg};
+use crate::{state, ui, model, solythm};
+use crate::ui::assets::{size, color, svg};
 
 /// 履歴画面を表示
 /// * `ui` - UI
 pub(crate) fn view(
     ui: &mut egui::Ui,
     date: &jiff::civil::Date,
-    history_token: &mut state::HistoryToken,
+    selected_state: &mut state::SelectedState,
+    lythms: &Vec<model::Solythm>,
 ) {
     let id = ui.make_persistent_id(ui::MAIN_HISTORY_ID);
-    history_token.selected_state = ui.data_mut(|data| {
+    *selected_state = ui.data_mut(|data| {
         data.get_temp::<state::SelectedState>(id)
     }).unwrap_or_default();
 
-    if !history_token.selected_state.setup {
-        history_token.selected_state.year = date.year();
-        history_token.selected_state.month = date.month();
-        history_token.selected_state.day = date.day();
-        history_token.selected_state.setup = true;
+    if !selected_state.setup {
+        selected_state.year = date.year();
+        selected_state.month = date.month();
+        selected_state.day = date.day();
+        selected_state.setup = true;
     }
 
     // 上部バーを表示
-    calendar_topbar_view(ui, id, &mut history_token.selected_state);
+    calendar_topbar_view(ui, id, selected_state);
 
     // カレンダーを表示
-    calendar_view(ui, &history_token.selected_state);
+    calendar_view(ui, id, selected_state, lythms);
 
     ui.separator();
 }
@@ -34,7 +35,9 @@ pub(crate) fn view(
 /// * `date` - 日付
 fn calendar_view(
     ui: &mut egui::Ui,
-    state: &state::SelectedState,
+    id: egui::Id,
+    state: &mut state::SelectedState,
+    lythms: &Vec<model::Solythm>,
 ) {
     let days = solythm::make_calendar_days(state.year, state.month);
 
@@ -49,17 +52,15 @@ fn calendar_view(
             ui.end_row();
 
             for (index, day) in days.iter().enumerate() {
-                let label = if day.current_month {
-                    egui::RichText::new(format!("{}", day.number))
-                } else {
-                    egui::RichText::new(format!("{}", day.number))
-                        .color(ui.visuals().weak_text_color())
-                };
+                let response = day_button_style(ui, day, lythms);
 
-                let button = egui::Button::new(label)
-                    .fill(egui::Color32::TRANSPARENT);
-
-                ui.add_sized(ui::DAY_BUTTON_SIZE, button);
+                // 日付ボタンがクリックされた場合、日付を更新する
+                if response.clicked() {
+                    state.year = day.date.year();
+                    state.month = day.date.month();
+                    state.day = day.date.day();
+                    ui.data_mut(|data| data.insert_temp(id, state.clone()));
+                }
 
                 // 週の終わりに行を終了する
                 if (index + 1) % ui::WEEK_DAYS == 0 {
@@ -152,4 +153,32 @@ fn last_day_of_month(year: i16, month: i8) -> i8 {
     jiff::civil::Date::new(year, month, 1)
         .expect("Failed to create date")
         .days_in_month()
+}
+
+/// 日付ボタンのスタイルを設定する
+/// * `ui` - UI
+/// * `state` - 選択している日付の状態
+/// * `day` - 日付
+/// * `return` - 日付ボタンのレスポンス
+fn day_button_style(
+    ui: &mut egui::Ui,
+    day: &solythm::DayState,
+    lythms: &Vec<model::Solythm>,
+) -> egui::Response {
+    let label = if day.current_month {
+        egui::RichText::new(format!("{}", day.number))
+    } else {
+        egui::RichText::new(format!("{}", day.number))
+            .color(ui.visuals().weak_text_color())
+    };
+
+    let button = if let Some(_lythm) = lythms.iter().find(|lythm| lythm.reset_date == day.date) {
+        egui::Button::new(label)
+            .fill(color::DARK_HISTORY_DAY_BUTTON_COLOR)
+    } else {
+        egui::Button::new(label)
+            .fill(egui::Color32::TRANSPARENT)
+    };
+
+    ui.add_sized(ui::DAY_BUTTON_SIZE, button)
 }

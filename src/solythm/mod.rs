@@ -2,6 +2,7 @@ mod solythm;
 pub(crate) use solythm::Solythm;
 
 /// 日付の状態
+#[derive(Debug)]
 pub(crate) struct DayState {
     pub number: i8,
     pub current_month: bool,

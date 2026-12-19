@@ -18,7 +18,8 @@ pub(crate) fn view(
             ),
             state::MainTab::History => history::view(ui,
                 &state.lythm_token.date,
-                &mut state.history_token,
+                &mut state.history_token.selected_state,
+                &state.solythm.lythms(),
             ),
         }
     });
