@@ -65,12 +65,14 @@ fn detail_view(
     ui.label(format!("Reset Date: {}", lythm.reset_date.strftime("%Y/%m/%d")));
     ui.label(format!("Score: {}", lythm.score));
 
-    let button = egui::Button::new(lang::current().main_history.remove)
-        .fill(assets::remove_button_color(config));
-    if ui.add(button).clicked() {
-        remove_token.open = true;
-        remove_token.id = Some(lythm.id);
-    }
+    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        let button = egui::Button::new(lang::current().main_history.remove)
+            .fill(assets::remove_button_color(config));
+        if ui.add(button).clicked() {
+            remove_token.open = true;
+            remove_token.id = Some(lythm.id);
+        }
+    });
 }
 
 /// カレンダーを表示
