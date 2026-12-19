@@ -37,6 +37,7 @@ pub(crate) fn view(
             DatePicker::new(date)
                 .selected_color(BASE_COLOR)
                 .button_font_size(ui::MAIN_DATE_PICKER_SIZE)
+                .pupup_position(egui::Pos2::new(14.0, 90.0))
         );
 
         ui.add_space(8.0);

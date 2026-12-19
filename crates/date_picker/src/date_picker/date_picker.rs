@@ -15,6 +15,7 @@ pub struct DatePicker<'a> {
     date: &'a mut jiff::civil::Date,
     selected_color: Option<egui::Color32>,
     button_font_size: Option<f32>,
+    pupup_position: Option<egui::Pos2>,
 }
 
 impl<'a> DatePicker<'a> {
@@ -27,6 +28,7 @@ impl<'a> DatePicker<'a> {
             date,
             selected_color: None,
             button_font_size: None,
+            pupup_position: None,
         }
     }
 
@@ -45,6 +47,15 @@ impl<'a> DatePicker<'a> {
     #[inline]
     pub fn button_font_size(mut self, font_size: f32) -> Self {
         self.button_font_size = Some(font_size);
+        self
+    }
+
+    /// ポップアップの位置を設定する
+    /// * `position` - ポップアップの位置
+    /// * `return` - 日付ピッカー
+    #[inline]
+    pub fn pupup_position(mut self, position: egui::Pos2) -> Self {
+        self.pupup_position = Some(position);
         self
     }
 }
@@ -82,7 +93,7 @@ impl egui::Widget for DatePicker<'_> {
         // 表示状態がtrueの場合、日付ピッカーを描画する
         if state.visible {
             let width = DRAW_WIDTH;
-            let pos = response.rect.left_bottom();
+            let pos = self.pupup_position.unwrap_or_else(|| response.rect.left_bottom());
 
             let egui::InnerResponse {
                 inner: selected,
