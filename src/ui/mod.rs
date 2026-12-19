@@ -46,18 +46,6 @@ const CALENDAR_GRID_ID: &str = "calendar_grid";
 /// 週の日数
 const WEEK_DAYS: usize = 7;
 
-/// 曜日の名前を返す
-/// * `return` - 日曜始まりの曜日の名前ベクタ
-const WEEK_NAMES: [&str; 7] = [
-    "Sun",
-    "Mon",
-    "Tue",
-    "Wed",
-    "Thu",
-    "Fri",
-    "Sat",
-];
-
 /// カレンダーグリッドのスペーシング
 const GRID_SPACING: egui::Vec2 = egui::Vec2::new(
     1.0, // 横のスペーシング
@@ -206,4 +194,11 @@ fn panel_fill_color(ui: &egui::Ui) -> egui::Color32 {
     } else {
         color::LIGHT_MODE_PANEL_COLOR
     }
+}
+
+/// 曜日の名前を返す
+/// * `return` - 日曜始まりの曜日の名前ベクタ
+fn week_names() -> [&'static str; WEEK_DAYS] {
+    let weeks = &lang::current().main_history;
+    [weeks.sun, weeks.mon, weeks.tue, weeks.wed, weeks.thu, weeks.fri, weeks.sat]
 }

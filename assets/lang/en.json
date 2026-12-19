@@ -9,6 +9,16 @@
     "main_top": {
       "settings": "Settings"
     },
+    "main_history": {
+      "today": "Today",
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    },
     "setting": {
       "heading": "Settings",
       "general": "General",

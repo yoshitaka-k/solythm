@@ -9,6 +9,16 @@
     "main_top": {
       "settings": "設定"
     },
+    "main_history": {
+      "today": "今日",
+      "sun": "日",
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土"
+    },
     "setting": {
       "heading": "設定",
       "general": "一般",

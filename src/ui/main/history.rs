@@ -1,4 +1,4 @@
-use crate::{state, ui, model, solythm};
+use crate::{state, lang, ui, model, solythm};
 use crate::ui::assets::{size, color, svg};
 
 /// 履歴画面を表示
@@ -46,7 +46,7 @@ fn calendar_view(
         .spacing(ui::GRID_SPACING)
         .striped(true)
         .show(ui, |ui| {
-            for week in ui::WEEK_NAMES.iter() {
+            for week in ui::week_names().iter() {
                 ui.add_sized(ui::DAY_BUTTON_SIZE, egui::Label::new(*week));
             }
             ui.end_row();
@@ -84,8 +84,19 @@ fn calendar_topbar_view(
 
     ui.horizontal(|ui| {
         let available_width = ui.available_width();
-        let content_width = 141.0;
-        ui.add_space(((available_width - content_width) / 2.0).max(0.0));
+
+        let response = ui.add(egui::Button::new(lang::current().main_history.today));
+        let today_width = response.rect.width();
+        if response.clicked() {
+            let today = jiff::Zoned::now().date();
+            state.year = today.year();
+            state.month = today.month();
+            state.day = today.day();
+            ui.data_mut(|data| data.insert_temp(id, state.clone()));
+        }
+
+        let content_width = 142.0;
+        ui.add_space(((available_width - content_width) / 2.0 - today_width).max(0.0));
 
         let response = ui.add(egui::Button::new(prev_svg))
             .on_hover_text("Previous month");
@@ -93,7 +104,7 @@ fn calendar_topbar_view(
             move_month(ui, id, state, -1);
         }
 
-        let label = format!("{}/{}/{}", state.year, state.month, state.day);
+        let label = format!("{:04}/{:02}", state.year, state.month);
         ui.label(egui::RichText::new(label).size(size::HISTORY_TOPBAR_TEXT_SIZE));
 
         let response = ui.add(egui::Button::new(next_svg))
