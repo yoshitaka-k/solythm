@@ -169,7 +169,7 @@ impl Calendar<'_> {
                 self.move_month(ui, id, state, MonthDirection::Prev);
             }
 
-            let label = format!("{}/{}/{}", state.year, state.month, state.day);
+            let label = format!("{:04}/{:02}/{:02}", state.year, state.month, state.day);
             ui.label(egui::RichText::new(label).size(TOPBAR_TEXT_SIZE));
 
             let response = ui.add(egui::Button::new(next_svg))
