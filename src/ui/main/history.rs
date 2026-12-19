@@ -1,13 +1,14 @@
-use crate::{state, lang, ui, model, solythm};
-use crate::ui::assets::{size, color, svg};
+use crate::{state, lang, ui, model, solythm, config};
+use crate::ui::assets::{self, size, svg};
 
 /// 履歴画面を表示
 /// * `ui` - UI
 pub(crate) fn view(
     ui: &mut egui::Ui,
+    config: &config::Config,
+    solythm: &mut solythm::Solythm,
     date: &jiff::civil::Date,
     selected_state: &mut state::SelectedState,
-    lythms: &Vec<model::Solythm>,
 ) {
     let id = ui.make_persistent_id(ui::MAIN_HISTORY_ID);
     *selected_state = ui.data_mut(|data| {
@@ -25,7 +26,7 @@ pub(crate) fn view(
     calendar_topbar_view(ui, id, selected_state);
 
     // カレンダーを表示
-    calendar_view(ui, id, selected_state, lythms);
+    calendar_view(ui, &config, id, selected_state, solythm.lythms());
 
     ui.separator();
 }
@@ -35,6 +36,7 @@ pub(crate) fn view(
 /// * `date` - 日付
 fn calendar_view(
     ui: &mut egui::Ui,
+    config: &config::Config,
     id: egui::Id,
     state: &mut state::SelectedState,
     lythms: &Vec<model::Solythm>,
@@ -52,7 +54,7 @@ fn calendar_view(
             ui.end_row();
 
             for (index, day) in days.iter().enumerate() {
-                let response = day_button_style(ui, day, lythms);
+                let response = day_button_style(ui, &config, day, lythms);
 
                 // 日付ボタンがクリックされた場合、日付を更新する
                 if response.clicked() {
@@ -173,6 +175,7 @@ fn last_day_of_month(year: i16, month: i8) -> i8 {
 /// * `return` - 日付ボタンのレスポンス
 fn day_button_style(
     ui: &mut egui::Ui,
+    config: &config::Config,
     day: &solythm::DayState,
     lythms: &Vec<model::Solythm>,
 ) -> egui::Response {
@@ -185,7 +188,7 @@ fn day_button_style(
 
     let button = if let Some(_lythm) = lythms.iter().find(|lythm| lythm.reset_date == day.date) {
         egui::Button::new(label)
-            .fill(color::DARK_HISTORY_DAY_BUTTON_COLOR)
+            .fill(assets::history_day_button_color(config))
     } else {
         egui::Button::new(label)
             .fill(egui::Color32::TRANSPARENT)
