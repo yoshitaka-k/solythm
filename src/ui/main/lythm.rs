@@ -1,6 +1,6 @@
 use date_picker::DatePicker;
 use crate::{BASE_COLOR};
-use crate::{state, event, solythm, ui};
+use crate::{state, lang, event, solythm, ui};
 
 /// リズム画面を表示
 /// * `ui` - UI
@@ -19,10 +19,10 @@ pub(crate) fn view(
         ui.add_space(16.0);
 
         let lythm = match solythm.lythm_days() {
-            Ok(lythm) => format!("{} days", lythm),
+            Ok(lythm) => format!("{} {}", lythm, lang::current().main_lythm.days),
             Err(_) => "--".to_string(),
         };
-        let label = egui::RichText::new(format!("Lythm\n{}", lythm))
+        let label = egui::RichText::new(format!("{}\n{}", lang::current().main_lythm.lythm, lythm))
             .size(ui::MAIN_LYTHM_DAY_SIZE);
         ui.label(label);
 
@@ -42,9 +42,9 @@ pub(crate) fn view(
 
         // スコアを描画する
         let label = egui::RichText::new(if lythm_state.score == 0 {
-            "No score".to_string()
+            lang::current().main_lythm.no_score.to_string()
         } else {
-            format!("Score: {}", lythm_state.score)
+            format!("{}: {}", lang::current().main_lythm.score, lythm_state.score)
         }).size(ui::MAIN_SCORE_SIZE);
         ui.label(label);
 
@@ -57,7 +57,7 @@ pub(crate) fn view(
         ui.add_space(16.0);
 
         // リズムを保存するボタンを描画する
-        let label = egui::RichText::new("Save Lythm")
+        let label = egui::RichText::new(lang::current().main_lythm.save)
             .size(ui::MAIN_SAVE_SIZE);
         if ui.button(label).clicked() {
             pending_actions.push(event::EventAction::Now {

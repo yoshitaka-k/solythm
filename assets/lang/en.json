@@ -9,6 +9,13 @@
     "main_top": {
       "settings": "Settings"
     },
+    "main_lythm": {
+      "lythm": "Lythm",
+      "days": "days",
+      "score": "Score",
+      "no_score": "No score",
+      "save": "Add Lythm"
+    },
     "main_history": {
       "today": "Today",
       "sun": "Sun",

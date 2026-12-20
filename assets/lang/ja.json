@@ -9,6 +9,13 @@
     "main_top": {
       "settings": "設定"
     },
+    "main_lythm": {
+      "lythm": "今日で",
+      "days": "日目",
+      "score": "気持ちよかった指数",
+      "no_score": "未設定",
+      "save": "登録する"
+    },
     "main_history": {
       "today": "今日",
       "sun": "日",
