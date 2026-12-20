@@ -27,3 +27,5 @@ pub(crate) const HISTORY_TOPBAR_ICON_SIZE: egui::Vec2 = Vec2::new(
     14.0, // アイコンの幅
     14.0, // アイコンの高さ
 );
+/// 履歴画面：詳細：アイコンのサイズ
+pub(crate) const HISTORY_DETAIL_ICON_SIZE: f32 = 14.0;

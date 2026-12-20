@@ -26,6 +26,8 @@ const ERROR_MODAL_ID: &str = "error_modal";
 const UPDATE_MODAL_ID: &str = "update_modal";
 /// メイン履歴のID
 const MAIN_HISTORY_ID: &str = "main_history";
+/// 履歴画面：詳細のID
+const HISTORY_DETAIL_ID: &str = "history_detail";
 /// 削除確認モーダルのID
 const REMOVE_MODAL_ID: &str = "remove_modal";
 
@@ -63,6 +65,9 @@ const DAY_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
     20.0, // ボタンの高さ
 );
 
+/// 履歴画面：詳細の高さ
+const HISTORY_DETAIL_HEIGHT: f32 = 100.0;
+
 
 // 設定ウィンドウの const
 
@@ -87,6 +92,7 @@ const MODAL_SPACING: f32 = 8.0;
 const MODAL_LABEL_WIDTH: f32 = 130.0;
 
 // 削除確認モーダルの const
+
 /// 削除確認モーダルの幅
 const REMOVE_MODAL_WIDTH: f32 = 260.0;
 

@@ -76,6 +76,15 @@ impl eframe::App for Render {
         eframe::set_value(storage, eframe::APP_KEY, &self.state.config);
     }
 
+    /// メモリを永続化するかどうか
+    ///
+    /// egui の内部メモリ（ウィンドウ位置、サイズ、開閉状態など）を永続化するかどうかを返す
+    ///
+    /// * `return` - 永続化するかどうか
+    fn persist_egui_memory(&self) -> bool {
+        false
+    }
+
     /// ユーザーインターフェースを描画
     /// * `ui` - ユーザーインターフェース
     /// * `frame` - フレーム
