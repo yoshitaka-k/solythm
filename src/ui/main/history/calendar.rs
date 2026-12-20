@@ -9,7 +9,7 @@ pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
     id: egui::Id,
-    state: &mut state::SelectedState,
+    state: &mut state::HistoryState,
     lythms: &Vec<model::Solythm>,
 ) {
     let days = solythm::make_calendar_days(state.year, state.month);
@@ -52,7 +52,7 @@ fn day_button_style(
     ui: &mut egui::Ui,
     config: &config::Config,
     day: &solythm::DayState,
-    state: &mut state::SelectedState,
+    state: &mut state::HistoryState,
     lythms: &Vec<model::Solythm>,
 ) -> egui::Response {
     let label = if day.current_month {

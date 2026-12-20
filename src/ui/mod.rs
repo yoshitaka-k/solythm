@@ -31,6 +31,9 @@ const REMOVE_MODAL_ID: &str = "remove_modal";
 
 // メインウィンドウの const
 
+/// メインウィンドウの中央のスペーシング
+const MAIN_WINDOW_CENTER_SPACING: f32 = 16.0;
+
 /// リズム日数のサイズ
 const MAIN_LYTHM_DAY_SIZE: f32 = 32.0;
 /// 日付ピッカーボタンのサイズ

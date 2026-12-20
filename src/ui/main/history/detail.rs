@@ -10,7 +10,7 @@ pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
     solythm: &mut solythm::Solythm,
-    state: &mut state::SelectedState,
+    state: &mut state::HistoryState,
     remove_token: &mut state::RemoveToken,
 ) {
     let lythms = solythm.lythms().clone();

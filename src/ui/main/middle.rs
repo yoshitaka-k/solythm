@@ -1,4 +1,4 @@
-use crate::{state, event};
+use crate::{state, event, ui};
 use crate::ui::main::{lythm, history};
 
 /// 中央パネルを表示
@@ -10,20 +10,32 @@ pub(crate) fn view(
     pending_actions: &mut Vec<event::EventAction>,
 ) {
     egui::CentralPanel::default().show(ui, |ui| {
-        match state.main_token.tab {
-            state::MainTab::Lythm => lythm::view(ui, pending_actions,
+        ui.spacing_mut().item_spacing.x = ui::MAIN_WINDOW_CENTER_SPACING;
+
+        ui.columns(2, |column| {
+            lythm::view(
+                &mut column[0],
+                pending_actions,
                 &state.solythm,
-                &mut state.lythm_token.date,
-                &mut state.lythm_token.score,
-            ),
-            state::MainTab::History => history::view(ui,
+                &mut state.main.lythm,
+            );
+
+            history::view(
+                &mut column[1],
                 &state.config,
                 pending_actions,
                 &mut state.solythm,
-                &state.lythm_token.date,
-                &mut state.history_token.selected_state,
+                &state.main.lythm.date,
+                &mut state.main.history,
                 &mut state.remove_token,
-            ),
-        }
+            );
+        });
+
+        let rect = ui.max_rect();
+        ui.painter().vline(
+            rect.center().x,
+            rect.y_range(),
+            ui.visuals().widgets.noninteractive.bg_stroke,
+        );
     });
 }

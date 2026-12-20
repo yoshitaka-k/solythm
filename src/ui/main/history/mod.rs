@@ -18,7 +18,7 @@ fn calendar_topbar_view(
     ui: &mut egui::Ui,
     pending_actions: &mut Vec<event::EventAction>,
     id: egui::Id,
-    state: &mut state::SelectedState,
+    state: &mut state::HistoryState,
 ) {
     let prev_svg = egui::Image::new(svg::KEYBOARD_ARROW_LEFT).max_size(size::HISTORY_TOPBAR_ICON_SIZE);
     let next_svg = egui::Image::new(svg::KEYBOARD_ARROW_RIGHT).max_size(size::HISTORY_TOPBAR_ICON_SIZE);
@@ -36,7 +36,7 @@ fn calendar_topbar_view(
             ui.data_mut(|data| data.insert_temp(id, state.clone()));
         }
 
-        let content_width = 142.0;
+        let content_width = 170.0;
         ui.add_space(((available_width - content_width) / 2.0 - today_width).max(0.0));
 
         let response = ui.add(egui::Button::new(prev_svg))

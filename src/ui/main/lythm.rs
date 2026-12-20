@@ -6,14 +6,12 @@ use crate::{state, event, solythm, ui};
 /// * `ui` - UI
 /// * `pending_actions` - 処理予約されたアクション
 /// * `solythm` - リズム
-/// * `date` - 日付
-/// * `score` - スコア
+/// * `lythm_state` - リズム登録画面の状態
 pub(crate) fn view(
     ui: &mut egui::Ui,
     pending_actions: &mut Vec<event::EventAction>,
     solythm: &solythm::Solythm,
-    date: &mut jiff::civil::Date,
-    score: &mut u32,
+    lythm_state: &mut state::LythmState,
 ) {
     let spacing = ui.style().spacing.clone();
 
@@ -34,7 +32,7 @@ pub(crate) fn view(
 
         // 日付ピッカーを描画する
         ui.add(
-            DatePicker::new(date)
+            DatePicker::new(&mut lythm_state.date)
                 .selected_color(BASE_COLOR)
                 .button_font_size(ui::MAIN_DATE_PICKER_SIZE)
                 .pupup_position(egui::Pos2::new(14.0, 90.0))
@@ -43,17 +41,17 @@ pub(crate) fn view(
         ui.add_space(8.0);
 
         // スコアを描画する
-        let label = egui::RichText::new(if *score == 0 {
+        let label = egui::RichText::new(if lythm_state.score == 0 {
             "No score".to_string()
         } else {
-            format!("Score: {}", score)
+            format!("Score: {}", lythm_state.score)
         }).size(ui::MAIN_SCORE_SIZE);
         ui.label(label);
 
         // スコアスライダーを描画する
         ui.add_sized(
             [spacing.slider_width, spacing.slider_rail_height],
-            egui::Slider::new(score, state::SCORE_RANGE).show_value(false)
+            egui::Slider::new(&mut lythm_state.score, state::SCORE_RANGE).show_value(false)
         );
 
         ui.add_space(16.0);
@@ -63,8 +61,8 @@ pub(crate) fn view(
             .size(ui::MAIN_SAVE_SIZE);
         if ui.button(label).clicked() {
             pending_actions.push(event::EventAction::Now {
-                date: date.to_string(),
-                score: *score,
+                date: lythm_state.date.to_string(),
+                score: lythm_state.score,
             });
         }
     });

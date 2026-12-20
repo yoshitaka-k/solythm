@@ -16,7 +16,6 @@ pub(crate) fn view(
         ui,
         &state.config,
         pending_actions,
-        &mut state.main_token,
     );
 
     // 下部メニューバーを描画
@@ -42,12 +41,16 @@ pub(crate) fn view(
 
     // エラーメッセージを描画
     if state.error_token.open {
-        modal::error(ui.ctx(), &mut state.error_token);
+        modal::error(
+            ui.ctx(),
+            &mut state.error_token,
+        );
     }
 
     // 削除確認モーダルを描画
     if state.remove_token.open {
-        modal::remove(ui.ctx(),
+        modal::remove(
+            ui.ctx(),
             &state.config,
             &mut state.remove_token,
             pending_actions,

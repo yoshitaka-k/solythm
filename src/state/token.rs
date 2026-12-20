@@ -1,9 +1,5 @@
 use crate::error;
-use crate::state::{
-    MainTab, SettingTab,
-    DEFAULT_SCORE,
-    SelectedState,
-};
+use crate::state::SettingTab;
 
 /// エラーモーダルを表示するためのトークン
 pub(crate) struct ErrorToken {
@@ -22,49 +18,6 @@ impl ErrorToken {
     pub fn reset(&mut self) {
         self.open = false;
         self.value = None;
-    }
-}
-
-/// メインウィンドウを表示するためのデータ
-pub(crate) struct MainToken {
-    pub tab: MainTab,
-}
-impl MainToken {
-    pub fn new() -> Self {
-        Self {
-            tab: MainTab::Lythm,
-        }
-    }
-}
-
-/// メイン画面で日付と指数を管理するためのデータ
-pub(crate) struct LythmToken {
-    pub score: u32,
-    pub date: jiff::civil::Date,
-}
-impl LythmToken {
-    pub fn new() -> Self {
-        Self {
-            score: DEFAULT_SCORE,
-            date: jiff::Zoned::now().date(),
-        }
-    }
-}
-
-/// 履歴画面で選択日付を管理するためのデータ
-pub(crate) struct HistoryToken {
-    pub selected_state: SelectedState,
-}
-impl HistoryToken {
-    pub fn new() -> Self {
-        Self {
-            selected_state: SelectedState {
-                year: 0,
-                month: 0,
-                day: 0,
-                setup: false,
-            },
-        }
     }
 }
 
