@@ -6,8 +6,6 @@ pub(crate) use token::RemoveToken;
 pub(crate) use token::SettingToken;
 
 pub(crate) use screen::MainState;
-pub(crate) use screen::LythmState;
-pub(crate) use screen::HistoryState;
 
 use crate::{config, lang, solythm, update};
 

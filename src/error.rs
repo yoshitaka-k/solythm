@@ -4,6 +4,7 @@ pub type Result<T> = std::result::Result<T, SolythmError>;
 
 #[derive(Debug)]
 pub enum SolythmError {
+    DateError(String, String, u32),
     DatabaseError(String, String, u32),
     InvalidVersion(String, u32),
     Io(io::Error, String, u32),
@@ -14,6 +15,7 @@ impl fmt::Display for SolythmError {
     fn fmt(&self, fmt: &mut fmt::Formatter<'_>) -> fmt::Result {
         let code = self.code();
         match self {
+            SolythmError::DateError(e, _, _) => write!(fmt, "[{}] Date error: {}", code, e),
             SolythmError::DatabaseError(e, _, _) => write!(fmt, "[{}] Database error: {}", code, e),
             SolythmError::InvalidVersion(_, _) => write!(fmt, "[{}] Invalid version", code),
             SolythmError::Io(e, _, _) => write!(fmt, "[{}] IO error: {}", code, e),
@@ -25,6 +27,7 @@ impl fmt::Display for SolythmError {
 impl error::Error for SolythmError {
     fn source(&self) -> Option<&(dyn error::Error + 'static)> {
         match *self {
+            SolythmError::DateError(_, _, _) => None,
             SolythmError::DatabaseError(_, _, _) => None,
             SolythmError::InvalidVersion(_, _) => None,
             SolythmError::Io(_, _, _) => None,
@@ -47,6 +50,15 @@ impl SolythmError {
     fn caller() -> (String, u32) {
         let location = std::panic::Location::caller();
         (location.file().to_string(), location.line())
+    }
+
+    /// 日付エラー
+    /// * `message` - エラーメッセージ
+    /// * `return` - 日付エラー
+    #[track_caller]
+    pub fn date_error(message: impl Into<String>) -> Self {
+        let (file, line) = Self::caller();
+        Self::DateError(message.into(), file, line)
     }
 
     /// データベースエラー
@@ -92,6 +104,7 @@ impl SolythmError {
     /// * `return` - エラーコード
     pub fn code(&self) -> String {
         match self {
+            Self::DateError(_, f, l) => format!("DT_{}_{}", Self::file_to_code(f), l),
             Self::DatabaseError(_, f, l) => format!("DB_{}_{}", Self::file_to_code(f), l),
             Self::InvalidVersion(f, l) => format!("IVE_{}_{}", Self::file_to_code(f), l),
             Self::Io(_, f, l) => format!("IO_{}_{}", Self::file_to_code(f), l),

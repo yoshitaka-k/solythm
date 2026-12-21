@@ -10,6 +10,20 @@ pub(crate) enum EventAction {
     SettingClose,
     CheckForUpdate,
     Now { date: String, score: u32 },
-    MoveMonth { id: egui::Id, direction: i8 },
+    MoveMonth { direction: MonthDirection },
     RemoveRecord(u32),
+}
+
+/// 月を移動する方向
+pub(crate) enum MonthDirection {
+    Prev,
+    Next,
+}
+impl MonthDirection {
+    fn offset(&self) -> i32 {
+        match self {
+            MonthDirection::Prev => -1,
+            MonthDirection::Next => 1,
+        }
+    }
 }

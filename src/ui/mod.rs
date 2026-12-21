@@ -24,8 +24,6 @@ const TAB_PANEL_NAME: &str = "tab_panel";
 const ERROR_MODAL_ID: &str = "error_modal";
 /// 更新モーダルのID
 const UPDATE_MODAL_ID: &str = "update_modal";
-/// メイン履歴のID
-const MAIN_HISTORY_ID: &str = "main_history";
 /// 履歴画面：詳細のID
 const HISTORY_DETAIL_ID: &str = "history_detail";
 /// 削除確認モーダルのID
@@ -230,14 +228,4 @@ fn panel_fill_color(ui: &egui::Ui) -> egui::Color32 {
 fn week_names() -> [&'static str; WEEK_DAYS] {
     let weeks = &lang::current().main_history;
     [weeks.sun, weeks.mon, weeks.tue, weeks.wed, weeks.thu, weeks.fri, weeks.sat]
-}
-
-/// 月の最後の日を取得する
-/// * `year` - 年
-/// * `month` - 月
-/// * `return` - 月の最後の日
-pub(crate) fn last_day_of_month(year: i16, month: i8) -> i8 {
-    jiff::civil::Date::new(year, month, 1)
-        .expect("Failed to create date")
-        .days_in_month()
 }

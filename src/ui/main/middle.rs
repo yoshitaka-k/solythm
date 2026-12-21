@@ -17,7 +17,7 @@ pub(crate) fn view(
                 &mut column[0],
                 pending_actions,
                 &state.solythm,
-                &mut state.main.lythm,
+                &mut state.main,
             );
 
             history::view(
@@ -25,8 +25,7 @@ pub(crate) fn view(
                 &state.config,
                 pending_actions,
                 &mut state.solythm,
-                &state.main.lythm.date,
-                &mut state.main.history,
+                &mut state.main,
                 &mut state.remove_token,
             );
         });

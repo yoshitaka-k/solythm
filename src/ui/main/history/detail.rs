@@ -4,19 +4,17 @@ use crate::ui::assets::{self, size, svg};
 /// 情報を表示
 /// * `ui` - UI
 /// * `solythm` - ソリズム
-/// * `state` - 選択している日付の状態
+/// * `date` - 選択している日付
 /// * `remove_token` - 削除確認モーダルを表示するためのトークン
 pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
     solythm: &mut solythm::Solythm,
-    state: &mut state::HistoryState,
+    date: &jiff::civil::Date,
     remove_token: &mut state::RemoveToken,
 ) {
     let lythms = solythm.lythms().clone();
-    let date = jiff::civil::Date::new(state.year, state.month, state.day)
-        .expect("Failed to create date");
-    let days = lythms.iter().filter(|lythm| lythm.reset_date == date).collect::<Vec<_>>();
+    let days = lythms.iter().filter(|lythm| lythm.reset_date == *date).collect::<Vec<_>>();
     if days.is_empty() { return; }
 
     // リスト行の高さと行数を取得
@@ -28,7 +26,7 @@ pub(crate) fn view(
 
     ui.allocate_ui(egui::vec2(available_width, ui::HISTORY_DETAIL_HEIGHT), |ui| {
         let scroll_area = egui::ScrollArea::vertical()
-            .id_salt((ui::HISTORY_DETAIL_ID, state.year, state.month, state.day))
+            .id_salt((ui::HISTORY_DETAIL_ID, date.year(), date.month(), date.day()))
             .auto_shrink([false; 2])
             .max_height(available_height);
 

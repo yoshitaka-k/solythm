@@ -6,12 +6,12 @@ use crate::{state, lang, event, solythm, ui};
 /// * `ui` - UI
 /// * `pending_actions` - 処理予約されたアクション
 /// * `solythm` - リズム
-/// * `lythm_state` - リズム登録画面の状態
+/// * `main_state` - メイン画面の状態
 pub(crate) fn view(
     ui: &mut egui::Ui,
     pending_actions: &mut Vec<event::EventAction>,
     solythm: &solythm::Solythm,
-    lythm_state: &mut state::LythmState,
+    main_state: &mut state::MainState,
 ) {
     let spacing = ui.style().spacing.clone();
     // 『今日で』を設定
@@ -65,7 +65,7 @@ pub(crate) fn view(
         // ui.add(DatePicker::new(&mut lythm_state.date));
         ui.add_sized(
             ui::MAIN_DATE_PICKER_BUTTON_SIZE,
-            DatePicker::new(&mut lythm_state.date)
+            DatePicker::new(&mut main_state.date)
                 .selected_color(BASE_COLOR)
                 .button_font_size(ui::MAIN_DATE_PICKER_TEXT_SIZE)
                 .pupup_position(egui::Pos2::new(14.0, 90.0))
@@ -74,17 +74,17 @@ pub(crate) fn view(
         ui.add_space(8.0);
 
         // スコアを描画する
-        let label = egui::RichText::new(if lythm_state.score == 0 {
+        let label = egui::RichText::new(if main_state.score == 0 {
             lang::current().main_lythm.no_score.to_string()
         } else {
-            format!("{}: {}", lang::current().main_lythm.score, lythm_state.score)
+            format!("{}: {}", lang::current().main_lythm.score, main_state.score)
         }).size(ui::MAIN_SCORE_SIZE);
         ui.label(label);
 
         // スコアスライダーを描画する
         ui.add_sized(
             [spacing.slider_width, spacing.slider_rail_height],
-            egui::Slider::new(&mut lythm_state.score, state::SCORE_RANGE).show_value(false)
+            egui::Slider::new(&mut main_state.score, state::SCORE_RANGE).show_value(false)
         );
 
         ui.add_space(16.0);
@@ -98,8 +98,8 @@ pub(crate) fn view(
 
         if ui.add_sized(ui::MAIN_SAVE_BUTTON_SIZE, button).clicked() {
             pending_actions.push(event::EventAction::Now {
-                date: lythm_state.date.to_string(),
-                score: lythm_state.score,
+                date: main_state.date.to_string(),
+                score: main_state.score,
             });
         }
     });

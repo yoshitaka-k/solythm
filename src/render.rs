@@ -130,7 +130,7 @@ impl Render {
 
         // 取り出されたアクションを処理
         for action in pending_actions.drain(..) {
-            if let Err(e) = event::handle(ui, &mut self.state, &mut self.jobs, action) {
+            if let Err(e) = event::handle(&mut self.state, &mut self.jobs, action) {
                 log::error!("Error processing action: {}", e);
                 self.state.error_token.open = true;
                 self.state.error_token.value = Some(e);
