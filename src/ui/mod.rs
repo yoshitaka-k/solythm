@@ -36,14 +36,28 @@ const REMOVE_MODAL_ID: &str = "remove_modal";
 /// メインウィンドウの中央のスペーシング
 const MAIN_WINDOW_CENTER_SPACING: f32 = 16.0;
 
-/// リズム日数のサイズ
-const MAIN_LYTHM_DAY_SIZE: f32 = 32.0;
+/// 『今日で』のサイズ
+const MAIN_LYTHM_ASOFDAY_SIZE: f32 = 20.0;
+/// 『日数』のサイズ
+const MAIN_LYTHM_DAY_SIZE: f32 = 60.0;
+/// 『xx 日目』のサイズ
+const MAIN_LYTHM_DAYS_SIZE: f32 = 32.0;
 /// 日付ピッカーボタンのサイズ
-const MAIN_DATE_PICKER_SIZE: f32 = 16.0;
+const MAIN_DATE_PICKER_TEXT_SIZE: f32 = 20.0;
+/// 日付ピッカーボタンのサイズ
+const MAIN_DATE_PICKER_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
+    158.0, // ボタンの幅
+    30.0, // ボタンの高さ
+);
 /// スコアラベルのサイズ
 const MAIN_SCORE_SIZE: f32 = 16.0;
+/// リズム保存ボタンのテキストのサイズ
+const MAIN_SAVE_TEXT_SIZE: f32 = 18.0;
 /// リズム保存ボタンのサイズ
-const MAIN_SAVE_SIZE: f32 = 16.0;
+const MAIN_SAVE_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
+    120.0, // ボタンの幅
+    30.0, // ボタンの高さ
+);
 
 // 履歴画面の const
 

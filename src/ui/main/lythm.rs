@@ -14,27 +14,60 @@ pub(crate) fn view(
     lythm_state: &mut state::LythmState,
 ) {
     let spacing = ui.style().spacing.clone();
+    // 『今日で』を設定
+    let lythm_label = egui::RichText::new(lang::current().main_lythm.lythm)
+        .size(ui::MAIN_LYTHM_ASOFDAY_SIZE);
+
+    // 『日数』と『日目』を描画するためのレイアウトジョブを作成
+    let mut job = egui::text::LayoutJob::default();
+
+    // 『日数』を設定
+    let lythm_days = match solythm.lythm_days() {
+        Ok(day) => day.to_string(),
+        Err(_) => "--".to_string(),
+    };
+    job.append(&lythm_days, 0.0, egui::TextFormat {
+        font_id: egui::FontId::proportional(ui::MAIN_LYTHM_DAY_SIZE),
+        color: if lythm_days == "--" {
+            ui.visuals().text_color()
+        } else {
+            BASE_COLOR
+        },
+        valign: egui::Align::BOTTOM,
+        ..Default::default()
+    });
+
+    // 『日目』を設定
+    job.append(lang::current().main_lythm.days, 4.0, egui::TextFormat {
+        font_id: egui::FontId::proportional(ui::MAIN_LYTHM_DAYS_SIZE),
+        valign: egui::Align::Center,
+        ..Default::default()
+    });
+
+    ui.add_space(10.0);
+
+    ui.vertical_centered(|ui| {
+        ui.spacing_mut().item_spacing.y = -4.0;
+
+        // 『今日で』を描画
+        ui.label(lythm_label);
+
+        // 『日数』と『日目』を描画
+        ui.label(job);
+    });
+
+    ui.add_space(10.0);
+    ui.separator();
+    ui.add_space(16.0);
 
     ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
-        ui.add_space(16.0);
-
-        let lythm = match solythm.lythm_days() {
-            Ok(lythm) => format!("{} {}", lythm, lang::current().main_lythm.days),
-            Err(_) => "--".to_string(),
-        };
-        let label = egui::RichText::new(format!("{}\n{}", lang::current().main_lythm.lythm, lythm))
-            .size(ui::MAIN_LYTHM_DAY_SIZE);
-        ui.label(label);
-
-        ui.add_space(16.0);
-        ui.separator();
-        ui.add_space(16.0);
-
         // 日付ピッカーを描画する
-        ui.add(
+        // ui.add(DatePicker::new(&mut lythm_state.date));
+        ui.add_sized(
+            ui::MAIN_DATE_PICKER_BUTTON_SIZE,
             DatePicker::new(&mut lythm_state.date)
                 .selected_color(BASE_COLOR)
-                .button_font_size(ui::MAIN_DATE_PICKER_SIZE)
+                .button_font_size(ui::MAIN_DATE_PICKER_TEXT_SIZE)
                 .pupup_position(egui::Pos2::new(14.0, 90.0))
         );
 
@@ -58,12 +91,12 @@ pub(crate) fn view(
 
         // リズムを保存するボタンを描画する
         let label = egui::RichText::new(lang::current().main_lythm.save)
-            .size(ui::MAIN_SAVE_SIZE)
+            .size(ui::MAIN_SAVE_TEXT_SIZE)
             .color(egui::Color32::WHITE);
         let button = egui::Button::new(label)
             .fill(BASE_COLOR);
 
-        if ui.add_sized([120.0, 30.0], button).clicked() {
+        if ui.add_sized(ui::MAIN_SAVE_BUTTON_SIZE, button).clicked() {
             pending_actions.push(event::EventAction::Now {
                 date: lythm_state.date.to_string(),
                 score: lythm_state.score,
