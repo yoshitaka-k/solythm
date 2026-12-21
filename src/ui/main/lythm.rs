@@ -58,8 +58,12 @@ pub(crate) fn view(
 
         // リズムを保存するボタンを描画する
         let label = egui::RichText::new(lang::current().main_lythm.save)
-            .size(ui::MAIN_SAVE_SIZE);
-        if ui.button(label).clicked() {
+            .size(ui::MAIN_SAVE_SIZE)
+            .color(egui::Color32::WHITE);
+        let button = egui::Button::new(label)
+            .fill(BASE_COLOR);
+
+        if ui.add_sized([120.0, 30.0], button).clicked() {
             pending_actions.push(event::EventAction::Now {
                 date: lythm_state.date.to_string(),
                 score: lythm_state.score,
