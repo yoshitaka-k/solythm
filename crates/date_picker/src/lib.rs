@@ -15,12 +15,6 @@ const DATE_DRAW_ID: &str = "date_draw";
 /// 日付ピッカーの表示フォーマット
 const DATE_FORMAT: &str = "%Y/%m/%d";
 
-/// ボタンアイコンのサイズ
-const PICKER_ICON_SIZE: Vec2 = Vec2::new(
-    16.0, // アイコンの幅
-    16.0, // アイコンの高さ
-);
-
 /// ボタンのテキストサイズ
 const TOPBAR_TEXT_SIZE: f32 = 14.0;
 

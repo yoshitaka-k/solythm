@@ -1,7 +1,6 @@
 use crate::{
     DRAW_WIDTH, DATE_FORMAT,
     DATE_PICKER_ID,
-    PICKER_ICON_SIZE,
     svg,
 };
 use crate::date_picker::{
@@ -75,9 +74,10 @@ impl egui::Widget for DatePicker<'_> {
         }).unwrap_or_default();
 
         // ボタンのラベルとアイコンを生成する
+        let font_size = button_font_size(ui, self.button_font_size);
         let label = egui::RichText::new(format!("{}", self.date.strftime(DATE_FORMAT)))
-            .size(button_font_size(ui, self.button_font_size));
-        let icon = egui::Image::new(svg::CALENDAR_TODAY).max_size(PICKER_ICON_SIZE);
+            .size(font_size);
+        let icon = egui::Image::new(svg::CALENDAR_TODAY).max_size([font_size, font_size].into());
 
         // 日付ピッカーの表示ボタンを生成する
         let button = egui::Button::new((icon, label))
