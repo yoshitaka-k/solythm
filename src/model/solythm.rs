@@ -30,6 +30,16 @@ impl Solythms {
         }
     }
 
+    /// レコード一覧を取得
+    /// * `return`: Solythm のリセット日と気持ちよさ指数
+    pub fn get_all(&self) -> error::Result<Vec<model::Solythm>> {
+        let query = "SELECT `id`, `reset_date`, `score`
+                FROM `solythm`
+                ORDER BY `reset_date` DESC, `id` DESC";
+
+        self.query(query)
+    }
+
     /// リセット日と気持ちよさ指数を追加
     /// * `date` - リセット日
     /// * `score` - 気持ちよさ指数
@@ -50,16 +60,6 @@ impl Solythms {
     /// * `return` - 成功したかどうか
     pub fn delete_by_id(&mut self, id: u32) -> error::Result<bool> {
         self.delete_record_by_id(id)
-    }
-
-    /// レコード一覧を取得
-    /// * `return`: Solythm のリセット日と気持ちよさ指数
-    pub fn get_all(&self) -> error::Result<Vec<model::Solythm>> {
-        let query = "SELECT `id`, `reset_date`, `score`
-                FROM `solythm`
-                ORDER BY `reset_date` DESC, `id` DESC";
-
-        self.query(query)
     }
 }
 
