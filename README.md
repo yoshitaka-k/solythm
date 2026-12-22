@@ -16,7 +16,7 @@
   <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/yoshitaka-k/solythm">
 </p>
 
-自分用に オナ禁日数記録（Solony Lythm Tracker）ってことで、Solythm（Solony Lythm）でも作ってみようと思って作成なぅ。
+自分用に、日数記録（Solony Lythm Tracker）ってことで、Solythm（Solony Lythm）でも作ってみようと思って作成なぅ。
 
 リセットした日（Lythm）とスコアを記録すると、直近のリセット日から今日までの経過日数を大きく表示します。記録はカレンダーで見返せて、データはローカルの SQLite に保存されます。
 
