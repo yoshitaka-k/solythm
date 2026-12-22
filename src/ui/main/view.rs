@@ -21,6 +21,8 @@ pub(crate) fn view(
     // 下部メニューバーを描画
     bottom::view(
         ui,
+        &state.main,
+        &state.solythm,
     );
 
     // 中央パネルを描画

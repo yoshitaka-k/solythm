@@ -26,6 +26,19 @@ impl Solythm {
         &self.lythms
     }
 
+    /// リセット日の数を取得
+    /// * `return` - リセット日の数
+    pub fn len(&self) -> usize {
+        self.lythms.len()
+    }
+
+    /// 指定した月のリセット日の数を取得
+    /// * `month` - 月
+    /// * `return` - 指定した月のリセット日の数
+    pub fn month_len(&self, month: i8) -> usize {
+        self.lythms.iter().filter(|lythm| lythm.reset_date.month() == month).count()
+    }
+
     /// リセット日と気持ちよさ指数を保存
     /// * `date` - リセット日
     /// * `score` - 気持ちよさ指数

@@ -201,6 +201,30 @@ fn icon_color(ui: &egui::Ui) -> egui::Color32 {
     ui.visuals().text_color()
 }
 
+/// リッチテキストを作成する
+/// * `text` - テキスト
+/// * `color` - テキストの色
+/// * `return` - リッチテキスト
+pub(crate) fn rich_text(
+    text: &str,
+    color: egui::Color32,
+) -> egui::RichText {
+    egui::RichText::new(text).color(color)
+}
+
+/// テキストカラーを設定する
+/// * `ui` - UI
+/// * `text` - テキスト
+/// * `color` - カラー
+/// * `return` - ラベルのレスポンス
+pub(crate) fn rich_label(
+    ui: &mut egui::Ui,
+    text: &str,
+    color: egui::Color32
+) -> egui::Response {
+    ui.label(rich_text(text, color))
+}
+
 /// パネルのスタイルを設定
 /// * `ui` - UI
 /// * `inner_margin` - パネルの内側のマージン
