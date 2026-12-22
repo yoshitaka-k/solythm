@@ -42,13 +42,13 @@ pub(crate) fn view(
 
                 // 削除ボタン
                 let del_icon = egui::Image::new(svg::DELETE)
+                    .tint(assets::remove_button_color(config))
                     .max_height(size::HISTORY_DETAIL_ICON_SIZE);
                 let del_button = egui::Button::image(del_icon)
-                    .fill(assets::remove_button_color(config));
-
-                // スコア
-                let mut value = String::new();
-                for _ in 0..day.score { value.push_str("■"); }
+                    .fill(egui::Color32::TRANSPARENT);
+                let score_icon = egui::Image::new(svg::BEDTIME)
+                    .tint(ui.visuals().text_color())
+                    .max_height(size::HISTORY_DETAIL_ICON_SIZE);
 
                 // コンテンツの描画
                 ui.scope_builder(
@@ -56,16 +56,23 @@ pub(crate) fn view(
                         .max_rect(row_rect)
                         .layout(egui::Layout::left_to_right(egui::Align::Center)),
                 |ui| {
-                    ui.label(day.id.to_string());
-                    ui.separator();
+                    let spacing = ui.spacing().item_spacing.x;
+
+                    // 番号
+                    ui.label(format!("No.{:02}", day.id));
+
+                    // 日付
                     ui.label(format!("{}", day.reset_date.strftime("%Y/%m/%d")));
-                    ui.separator();
-                    ui.label(value);
+
+                    // スコア
+                    ui.spacing_mut().item_spacing.x = 1.0;
+                    for _ in 0..day.score { ui.add(score_icon.clone()); }
+                    ui.spacing_mut().item_spacing.x = spacing;
 
                     // 右から左に配置
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         // スクロールバーとかぶるので、スペースを追加
-                        ui.add_space(8.0);
+                        ui.add_space(size::HISTORY_DETAIL_RIGHT_SPACING);
 
                         // 削除ボタン
                         if ui.add(del_button).clicked() {

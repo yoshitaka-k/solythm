@@ -216,36 +216,23 @@ pub(crate) fn icon_button<'a>(
     egui::Button::new(icon)
 }
 
-/// リッチテキストを作成する
-/// * `text` - テキスト
-/// * `color` - テキストの色
-/// * `return` - リッチテキスト
-pub(crate) fn rich_text(
-    text: &str,
-    color: egui::Color32,
-) -> egui::RichText {
-    egui::RichText::new(text).color(color)
-}
-
-/// テキストカラーを設定する
+/// パネルのスタイルを設定
 /// * `ui` - UI
-/// * `text` - テキスト
-/// * `color` - カラー
-/// * `return` - ラベルのレスポンス
-pub(crate) fn rich_label(
-    ui: &mut egui::Ui,
-    text: &str,
-    color: egui::Color32
-) -> egui::Response {
-    ui.label(rich_text(text, color))
+/// * `inner_margin` - パネルの内側のマージン
+/// * `return` - パネルのスタイル
+fn panel_style(ui: &mut egui::Ui, inner_margin: egui::Margin) -> egui::Frame {
+    let panel_fill_color = panel_fill_color(ui, false);
+    egui::Frame::default()
+        .fill(panel_fill_color)
+        .inner_margin(inner_margin)
 }
 
 /// パネルのスタイルを設定
 /// * `ui` - UI
 /// * `inner_margin` - パネルの内側のマージン
 /// * `return` - パネルのスタイル
-fn panel_style(ui: &mut egui::Ui, inner_margin: egui::Margin) -> egui::Frame {
-    let panel_fill_color = panel_fill_color(ui);
+fn panel_bar_style(ui: &mut egui::Ui, inner_margin: egui::Margin) -> egui::Frame {
+    let panel_fill_color = panel_fill_color(ui, true);
     egui::Frame::default()
         .fill(panel_fill_color)
         .inner_margin(inner_margin)
@@ -253,12 +240,21 @@ fn panel_style(ui: &mut egui::Ui, inner_margin: egui::Margin) -> egui::Frame {
 
 /// パネルの背景色
 /// * `ui` - UI
+/// * `is_bar` - バーかどうか
 /// * `return` - パネルの背景色
-fn panel_fill_color(ui: &egui::Ui) -> egui::Color32 {
+fn panel_fill_color(ui: &egui::Ui, is_bar: bool) -> egui::Color32 {
     if ui.ctx().global_style().visuals.dark_mode {
-        color::DARK_MODE_PANEL_COLOR
+        if is_bar {
+            color::DARK_MODE_BAR_COLOR
+        } else {
+            color::DARK_MODE_PANEL_COLOR
+        }
     } else {
-        color::LIGHT_MODE_PANEL_COLOR
+        if is_bar {
+            color::LIGHT_MODE_BAR_COLOR
+        } else {
+            color::LIGHT_MODE_PANEL_COLOR
+        }
     }
 }
 

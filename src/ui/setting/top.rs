@@ -9,7 +9,7 @@ pub(crate) fn view(
     config: &config::Config,
     setting_token: &mut state::SettingToken,
 ) {
-    let style = ui::panel_style(ui, ui::TOP_PANEL_INNER_MARGIN);
+    let style = ui::panel_bar_style(ui, ui::TOP_PANEL_INNER_MARGIN);
     let color = ui::icon_color(ui);
 
     // タブの選択時の背景色を保存

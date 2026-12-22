@@ -24,3 +24,5 @@ pub(crate) const ICON_BUTTON_SIZE: Vec2 = Vec2::new(
 pub(crate) const HISTORY_TOPBAR_TEXT_SIZE: f32 = 16.0;
 /// 履歴画面：詳細：アイコンのサイズ
 pub(crate) const HISTORY_DETAIL_ICON_SIZE: f32 = 14.0;
+/// 履歴画面：詳細：右側のスペース
+pub(crate) const HISTORY_DETAIL_RIGHT_SPACING: f32 = 4.0;

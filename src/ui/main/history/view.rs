@@ -11,8 +11,12 @@ pub(crate) fn view(
     main_state: &mut state::MainState,
     remove_token: &mut state::RemoveToken,
 ) {
+    ui.add_space(4.0);
+
     // 上部バーを表示
     history::calendar_topbar_view(ui, pending_actions, &mut main_state.date);
+
+    ui.add_space(4.0);
 
     // カレンダーを表示
     history::calendar_view(ui, &config, &mut main_state.date, solythm.lythms());

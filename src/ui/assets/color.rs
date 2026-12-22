@@ -3,16 +3,14 @@ use egui::Color32;
 // パネルの背景色
 
 /// ダークモードのパネルの背景色
-pub(crate) const DARK_MODE_PANEL_COLOR: Color32 = Color32::from_rgb(35, 35, 35);
+pub(crate) const DARK_MODE_PANEL_COLOR: Color32 = Color32::from_rgb(25, 30, 35);
 /// ライトモードのパネルの背景色
-pub(crate) const LIGHT_MODE_PANEL_COLOR: Color32 = Color32::from_rgb(225, 225, 225);
+pub(crate) const LIGHT_MODE_PANEL_COLOR: Color32 = Color32::from_rgb(240, 245, 250);
 
-// UIアイコンの色
-
-/// ボタンアイコン：ダークモードのボタンアイコンの色
-pub(crate) const DARK_MODE_BUTTON_ICON_COLOR: Color32 = Color32::from_rgb(200, 200, 200);
-/// ボタンアイコン：ライトモードのボタンアイコンの色
-pub(crate) const LIGHT_MODE_BUTTON_ICON_COLOR: Color32 = Color32::from_rgb(130, 130, 130);
+/// ダークモードの上下のバーの背景色
+pub(crate) const DARK_MODE_BAR_COLOR: Color32 = Color32::from_rgb(23, 28, 32);
+/// ライトモードの上下のバーの背景色
+pub(crate) const LIGHT_MODE_BAR_COLOR: Color32 = Color32::from_rgb(220, 225, 230);
 
 // タブの選択時の背景色
 

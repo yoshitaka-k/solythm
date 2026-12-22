@@ -9,7 +9,9 @@ pub(crate) fn view(
     state: &mut state::State,
     pending_actions: &mut Vec<event::EventAction>,
 ) {
-    egui::CentralPanel::default().show(ui, |ui| {
+    let style = ui::panel_style(ui, ui::TOP_PANEL_INNER_MARGIN);
+
+    egui::CentralPanel::default().frame(style).show(ui, |ui| {
         ui.spacing_mut().item_spacing.x = ui::MAIN_WINDOW_CENTER_SPACING;
 
         ui.columns(2, |column| {

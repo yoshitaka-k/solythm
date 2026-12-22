@@ -14,7 +14,6 @@ pub(crate) fn view(
     // トップメニューバーを描画
     top::view(
         ui,
-        &state.config,
         pending_actions,
     );
 

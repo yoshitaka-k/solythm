@@ -34,8 +34,10 @@ pub(crate) fn view(
         // 設定ウィンドウの上部パネルを描画
         setting::top::view(ui, &state.config, &mut state.setting_token);
 
+        let style = ui::panel_style(ui, ui::TOP_PANEL_INNER_MARGIN);
+
         // 設定ウィンドウの中央パネルを描画
-        egui::CentralPanel::default().show(ui, |ui| {
+        egui::CentralPanel::default().frame(style).show(ui, |ui| {
             match state.setting_token.tab {
                 state::SettingTab::General => setting::general::view(ui, &mut state.config),
                 state::SettingTab::About => setting::about::view(ui, pending_actions),

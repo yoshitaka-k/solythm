@@ -13,30 +13,34 @@ pub(crate) fn view(
 ) {
     let days = solythm::make_calendar_days(date.year(), date.month());
 
-    egui::Grid::new(ui::CALENDAR_GRID_ID)
+    let grid = egui::Grid::new(ui::CALENDAR_GRID_ID)
         .num_columns(ui::WEEK_DAYS)
         .spacing(ui::GRID_SPACING)
-        .striped(true)
-        .show(ui, |ui| {
-            for week in ui::week_names().iter() {
-                ui.add_sized(ui::DAY_BUTTON_SIZE, egui::Label::new(*week));
+        .striped(true);
+
+    grid.show(ui, |ui| {
+        for week in ui::week_names().iter() {
+            ui.add_sized(
+                ui::DAY_BUTTON_SIZE,
+                egui::Label::new(*week)
+            );
+        }
+        ui.end_row();
+
+        for (index, day) in days.iter().enumerate() {
+            let response = day_button_style(ui, &config, day, date, lythms);
+
+            // 日付ボタンがクリックされた場合、日付を更新する
+            if response.clicked() {
+                *date = day.date;
             }
-            ui.end_row();
 
-            for (index, day) in days.iter().enumerate() {
-                let response = day_button_style(ui, &config, day, date, lythms);
-
-                // 日付ボタンがクリックされた場合、日付を更新する
-                if response.clicked() {
-                    *date = day.date;
-                }
-
-                // 週の終わりに行を終了する
-                if (index + 1) % ui::WEEK_DAYS == 0 {
-                    ui.end_row();
-                }
+            // 週の終わりに行を終了する
+            if (index + 1) % ui::WEEK_DAYS == 0 {
+                ui.end_row();
             }
-        });
+        }
+    });
 }
 
 /// 日付ボタンのスタイルを設定する

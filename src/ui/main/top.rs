@@ -1,5 +1,4 @@
-use crate::{lang, config, event, ui};
-use crate::ui::assets;
+use crate::{lang, event, ui};
 use crate::ui::assets::{size, svg};
 
 /// トップメニューバーを描画
@@ -8,11 +7,9 @@ use crate::ui::assets::{size, svg};
 /// * `pending_actions` - 待機中のアクション
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    config: &config::Config,
     pending_actions: &mut Vec<event::EventAction>,
 ) {
-    let style = ui::panel_style(ui, ui::TOP_PANEL_INNER_MARGIN);
-    let button_icon_color = assets::button_icon_color(config);
+    let style = ui::panel_bar_style(ui, ui::TOP_PANEL_INNER_MARGIN);
 
     // トップメニューバーを作成
     egui::Panel::top(ui::TOP_PANEL_NAME).frame(style).show(ui, |ui| {
@@ -23,8 +20,10 @@ pub(crate) fn view(
             |ui| {
                 // 設定ボタン
                 let hover_text = lang::current().main_top.settings;
-                let settings_button_image = egui::Image::new(svg::SETTINGS).tint(button_icon_color);
-                if ui.add_sized(size::ICON_BUTTON_SIZE, egui::Button::image(settings_button_image))
+                let button = ui::icon_button(ui, svg::SETTINGS);
+
+                // 設定ボタンを描画
+                if ui.add_sized(size::ICON_BUTTON_SIZE, button)
                     .on_hover_text(hover_text).clicked()
                 {
                     let pos = ui.ctx().input(|input| {

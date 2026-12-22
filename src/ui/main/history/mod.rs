@@ -23,11 +23,13 @@ fn calendar_topbar_view(
 
     ui.horizontal(|ui| {
         let available_width = ui.available_width();
+        let today_label = egui::RichText::new(lang::current().main_history.today)
+            .color(ui.visuals().text_color());
 
         // 今日ボタンを描画
         let response = ui.add_sized(
             size::ICON_BUTTON_SIZE,
-            egui::Button::new(lang::current().main_history.today)
+            egui::Button::new(today_label)
         );
         if response.clicked() {
             let today = jiff::Zoned::now().date();
