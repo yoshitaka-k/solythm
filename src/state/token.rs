@@ -1,5 +1,4 @@
-use crate::error;
-use crate::state::SettingTab;
+use crate::{state, error, update};
 
 /// エラーモーダルを表示するためのトークン
 pub(crate) struct ErrorToken {
@@ -39,14 +38,16 @@ impl RemoveToken {
 pub(crate) struct SettingToken {
     pub open: bool,
     pub pos: Option<egui::Pos2>,
-    pub tab: SettingTab,
+    pub tab: state::SettingTab,
+    pub update: update::UpdateToken,
 }
 impl SettingToken {
     pub fn new() -> Self {
         Self {
             open: false,
             pos: None,
-            tab: SettingTab::General,
+            tab: state::SettingTab::General,
+            update: update::UpdateToken::new(),
         }
     }
 }

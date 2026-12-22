@@ -27,8 +27,6 @@ pub(crate) struct State {
     pub remove_token: RemoveToken,
     /// 設定ウィンドウを表示するためのデータ
     pub setting_token: SettingToken,
-    /// 更新モーダルを表示するためのデータ
-    pub update_token: update::UpdateToken,
     /// エラーモーダルを表示するためのデータ
     pub error_token: ErrorToken,
 

@@ -47,7 +47,6 @@ impl Render {
             remove_token: state::RemoveToken::new(),
             setting_token: state::SettingToken::new(),
             error_token: state::ErrorToken::new(),
-            update_token: update::UpdateToken::new(),
 
             main: state::MainState::new(),
 
@@ -119,7 +118,7 @@ impl Render {
     /// ジョブの結果を反映
     fn jobs_result(&mut self) {
         // 更新結果を取得
-        self.jobs.update_job.result(&mut self.state.update_token);
+        self.jobs.update_job.result(&mut self.state.setting_token.update);
     }
 
     /// 処理予約されたアクションを処理

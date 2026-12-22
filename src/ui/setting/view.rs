@@ -53,8 +53,8 @@ pub(crate) fn view(
         }
 
         // 更新モーダルを表示
-        if state.update_token.open {
-            modal::update(ui, &mut state.update_token);
+        if state.setting_token.update.open {
+            modal::update(ui, &mut state.setting_token.update);
         }
     });
 }
