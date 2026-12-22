@@ -8,7 +8,7 @@ pub(crate) use main::view as draw;
 
 use serde::{Deserialize, Serialize};
 use crate::lang;
-use crate::ui::assets::{color, font, svg};
+use crate::ui::assets::{color, font, size, svg};
 
 // UI ID
 
@@ -199,6 +199,21 @@ fn layout_label(
 /// * `return` - アイコンの色
 fn icon_color(ui: &egui::Ui) -> egui::Color32 {
     ui.visuals().text_color()
+}
+
+/// アイコンボタンを作成する
+/// * `ui` - UI
+/// * `icon` - アイコンのパス
+/// * `return` - アイコンボタン
+pub(crate) fn icon_button<'a>(
+    ui: &mut egui::Ui,
+    image: egui::ImageSource<'static>,
+) -> egui::Button<'a> {
+    let icon = egui::Image::new(image)
+        .tint(ui.visuals().text_color())
+        .max_size(size::ICON_BUTTON_SIZE);
+
+    egui::Button::new(icon)
 }
 
 /// リッチテキストを作成する
