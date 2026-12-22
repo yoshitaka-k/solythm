@@ -1,6 +1,6 @@
 [package]
 name = "solythm"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 description = "Solony Lythm"
 authors = ["yoshitaka-k"]
@@ -23,7 +23,7 @@ identifier = "jp.ktgwya.Solythm"
 name = "Solythm"
 icon = ["target/bundle-icons/*.png"]
 category = "Utility"
-short_description = "Lightweight image optimizer"
+short_description = "Solony Lythm"
 deb_depends = [
     "libgtk-3-0",
     "libxcb-render0",
@@ -36,7 +36,7 @@ deb_depends = [
 
 [package.metadata.winresource]
 ProductName = "Solythm"
-FileDescription = "Lightweight image optimizer"
+FileDescription = "Solony Lythm"
 OriginalFilename = "Solythm.exe"
 
 [build-dependencies]
