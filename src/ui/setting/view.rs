@@ -40,6 +40,7 @@ pub(crate) fn view(
         egui::CentralPanel::default().frame(style).show(ui, |ui| {
             match state.setting_token.tab {
                 state::SettingTab::General => setting::general::view(ui, &mut state.config),
+                state::SettingTab::Data => setting::data::view(ui, &state.config, &mut state.setting_token.remove_all),
                 state::SettingTab::About => setting::about::view(ui, pending_actions),
             }
         });
@@ -50,6 +51,16 @@ pub(crate) fn view(
         // ウィンドウの閉じるボタンが押されたら閉じる
         if ui.input(|input| input.viewport().close_requested()) {
             pending_actions.push(event::EventAction::SettingClose);
+        }
+
+        // すべての登録日付を削除モーダルを表示
+        if state.setting_token.remove_all.open {
+            modal::remove_all(
+                ctx,
+                &state.config,
+                &mut state.setting_token.remove_all,
+                pending_actions,
+            );
         }
 
         // 更新モーダルを表示

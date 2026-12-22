@@ -65,6 +65,16 @@ impl Solythm {
         Ok(result)
     }
 
+    /// すべてのデータを削除
+    /// * `return` - 成功したかどうか
+    pub fn remove_all(&mut self) -> error::Result<bool> {
+        let result = self.db.delete_all().map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+        if result { self.reload()?; }
+        Ok(result)
+    }
+
     /// リセット日と気持ちよさ指数を再読み込み
     /// * `return` - 成功したかどうか
     pub fn reload(&mut self) -> error::Result<bool> {

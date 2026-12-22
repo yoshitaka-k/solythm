@@ -3,6 +3,7 @@ mod screen;
 
 pub(crate) use token::ErrorToken;
 pub(crate) use token::RemoveToken;
+pub(crate) use token::RemoveAllToken;
 pub(crate) use token::SettingToken;
 
 pub(crate) use screen::MainState;
@@ -44,16 +45,19 @@ pub(crate) struct Jobs {
 
 /// 設定ウィンドウのタブ
 /// * `General` - 一般
+/// * `Data` - データ
 /// * `About` - アバウト
 #[derive(PartialEq)]
 pub(crate) enum SettingTab {
     General,
+    Data,
     About,
 }
 impl std::fmt::Display for SettingTab {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             SettingTab::General => write!(f, "{}", lang::current().setting.general),
+            SettingTab::Data => write!(f, "{}", lang::current().setting.data),
             SettingTab::About => write!(f, "{}", lang::current().setting.about),
         }
     }

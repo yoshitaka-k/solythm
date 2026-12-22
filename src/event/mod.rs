@@ -12,6 +12,7 @@ pub(crate) enum EventAction {
     Now { date: String, score: u32 },
     MoveMonth { direction: MonthDirection },
     RemoveRecord(u32),
+    RemoveAll,
 }
 
 /// 月を移動する方向

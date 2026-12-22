@@ -30,6 +30,7 @@
     "setting": {
       "heading": "設定",
       "general": "一般",
+      "data": "データ",
       "about": "情報"
     },
     "setting_general": {
@@ -37,6 +38,10 @@
       "theme": "テーマ",
       "dark": "Dark",
       "light": "Light"
+    },
+    "setting_data": {
+      "data": "データ",
+      "remove_all": "すべての登録日付を削除"
     },
     "setting_about": {
       "about": "情報",
@@ -46,6 +51,11 @@
       "heading": "削除",
       "message": "この日付のソリズムを削除してもよろしいですか？",
       "button": "削除"
+    },
+    "modal_remove_all": {
+      "heading": "すべての登録日付を削除",
+      "message": "すべての登録日付を削除してもよろしいですか？",
+      "button": "すべて削除"
     },
     "modal_error": {
       "heading": "エラーが発生しました"

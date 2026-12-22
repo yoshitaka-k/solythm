@@ -55,5 +55,13 @@ pub(crate) fn handle(
             }
             Ok(())
         }
+        // すべてのデータを削除
+        event::EventAction::RemoveAll => {
+            if let Err(e) = state.solythm.remove_all() {
+                log::error!("Failed to remove all solythm: {}", e);
+                return Err(e);
+            }
+            Ok(())
+        }
     }
 }

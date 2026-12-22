@@ -1,4 +1,4 @@
-use rusqlite::{Connection};
+use rusqlite::{Connection, types::ToSql};
 use crate::{error, model};
 
 /// Solythm のモデル
@@ -52,14 +52,24 @@ impl Solythms {
         let date = date.to_string();
         if date.is_empty() { return Ok(false); }
 
-        self.insert_score(&date, &score.to_string())
+        self.insert(&date, &score.to_string())
     }
 
     /// リセット日と気持ちよさ指数を削除
     /// * `id` - リセット日と気持ちよさ指数の ID
     /// * `return` - 成功したかどうか
     pub fn delete_by_id(&mut self, id: u32) -> error::Result<bool> {
-        self.delete_record_by_id(id)
+        let query = "DELETE FROM `solythm` WHERE `id` = ?";
+
+        self.execute_query(&query, &[&id])
+    }
+
+    /// すべてのデータを削除
+    /// * `return` - 成功したかどうか
+    pub fn delete_all(&mut self) -> error::Result<bool> {
+        let query = "DELETE FROM `solythm`";
+
+        self.execute_query(&query, &[])
     }
 }
 
@@ -99,11 +109,29 @@ impl Solythms {
         Ok(results)
     }
 
+    /// クエリを実行
+    /// * `query` - 実行するクエリ
+    /// * `params` - 実行するパラメータ
+    /// * `return` - 成功したかどうか
+    fn execute_query(&mut self, query: &str, params: &[&dyn ToSql]) -> error::Result<bool> {
+        let mut stmt = self.conn.prepare(query).map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+
+        stmt.execute(params).map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
+
+        // log::info!("{}", stmt.expanded_sql().unwrap_or_default());
+
+        Ok(true)
+    }
+
     /// Solythm を保存
     /// * `reset_date`: Solythm のリセット日
     /// * `score`: Solythm の気持ちよさ指数
     /// * `return`: 成功したかどうか
-    fn insert_score(&mut self,
+    fn insert(&mut self,
         reset_date: &String,
         score: &String,
     ) -> error::Result<bool> {
@@ -129,23 +157,6 @@ impl Solythms {
             &created_at,
             &updated_at
         ]).map_err(|e| {
-            error::SolythmError::database_error(e.to_string())
-        })?;
-
-        // log::info!("{}", stmt.expanded_sql().unwrap_or_default());
-
-        Ok(true)
-    }
-
-    /// リセット日と気持ちよさ指数を削除
-    /// * `id` - リセット日と気持ちよさ指数の ID
-    /// * `return` - 成功したかどうか
-    fn delete_record_by_id(&mut self, id: u32) -> error::Result<bool> {
-        let mut stmt = self.conn.prepare(
-            "DELETE FROM `solythm` WHERE `id` = ?"
-        ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
-
-        stmt.execute([&id]).map_err(|e| {
             error::SolythmError::database_error(e.to_string())
         })?;
 

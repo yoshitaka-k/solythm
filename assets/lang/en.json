@@ -30,6 +30,7 @@
     "setting": {
       "heading": "Settings",
       "general": "General",
+      "data": "Data",
       "about": "About"
     },
     "setting_general": {
@@ -37,6 +38,10 @@
       "theme": "Theme",
       "dark": "Dark",
       "light": "Light"
+    },
+    "setting_data": {
+      "data": "Data",
+      "remove_all": "Remove All Records"
     },
     "setting_about": {
       "about": "About",
@@ -46,6 +51,11 @@
       "heading": "Remove",
       "message": "Are you sure you want to remove this date's solythm?",
       "button": "Remove"
+    },
+    "modal_remove_all": {
+      "heading": "Remove All Records",
+      "message": "Are you sure you want to remove all registered dates?",
+      "button": "Remove All"
     },
     "modal_error": {
       "heading": "An error occurred"
