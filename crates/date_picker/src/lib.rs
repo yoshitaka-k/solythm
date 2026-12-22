@@ -59,6 +59,14 @@ enum YearRange {
 
 /// 月の移動方向
 enum MonthDirection {
-    Prev = -1,
-    Next = 1,
+    Prev,
+    Next,
+}
+impl MonthDirection {
+    fn offset(&self) -> i32 {
+        match self {
+            MonthDirection::Prev => -1,
+            MonthDirection::Next => 1,
+        }
+    }
 }

@@ -275,7 +275,7 @@ impl Calendar<'_> {
         }
 
         // 月を移動する
-        let month = state.month + direction as i8;
+        let month = state.month + direction.offset() as i8;
 
         // 月が1未満の場合、年を1減らして月を12にする
         if month < 1 {
