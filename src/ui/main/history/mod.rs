@@ -18,8 +18,12 @@ fn calendar_topbar_view(
     pending_actions: &mut Vec<event::EventAction>,
     date: &mut jiff::civil::Date,
 ) {
-    let prev_svg = egui::Image::new(svg::KEYBOARD_ARROW_LEFT).max_size(size::HISTORY_TOPBAR_ICON_SIZE);
-    let next_svg = egui::Image::new(svg::KEYBOARD_ARROW_RIGHT).max_size(size::HISTORY_TOPBAR_ICON_SIZE);
+    let prev_svg = egui::Image::new(svg::KEYBOARD_ARROW_LEFT)
+        .tint(ui.visuals().text_color())
+        .max_size(size::HISTORY_TOPBAR_ICON_SIZE);
+    let next_svg = egui::Image::new(svg::KEYBOARD_ARROW_RIGHT)
+        .tint(ui.visuals().text_color())
+        .max_size(size::HISTORY_TOPBAR_ICON_SIZE);
 
     ui.horizontal(|ui| {
         let available_width = ui.available_width();

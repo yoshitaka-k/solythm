@@ -52,7 +52,13 @@ fn day_button_style(
     lythms: &Vec<model::Solythm>,
 ) -> egui::Response {
     let label = if day.current_month {
-        egui::RichText::new(format!("{}", day.number))
+        if day.date == *date {
+            egui::RichText::new(format!("{}", day.number))
+                .color(egui::Color32::WHITE)
+        } else {
+            egui::RichText::new(format!("{}", day.number))
+                .color(ui.visuals().text_color())
+        }
     } else {
         egui::RichText::new(format!("{}", day.number))
             .color(ui.visuals().weak_text_color())
