@@ -55,20 +55,23 @@ impl Solythms {
     /// レコード一覧を取得
     /// * `return`: Solythm のリセット日と気持ちよさ指数
     pub fn get_all(&self) -> error::Result<Vec<model::Solythm>> {
-        self.get_all_record()
+        let query = "SELECT `id`, `reset_date`, `score`
+                FROM `solythm`
+                ORDER BY `reset_date` DESC, `id` DESC";
+
+        self.query(query)
     }
 }
 
 /// private methods
 impl Solythms {
-    /// Solythm のレコード一覧を取得
-    /// * `return`: Solythm のリセット日と気持ちよさ指数
-    fn get_all_record(&self) -> error::Result<Vec<model::Solythm>> {
-        let mut stmt = self.conn.prepare(
-            "SELECT `id`, `reset_date`, `score`
-                FROM `solythm`
-                ORDER BY `reset_date` DESC, `id` DESC"
-            ).map_err(|e| error::SolythmError::database_error(e.to_string()))?;
+    /// クエリを実行
+    /// * `query` - クエリ
+    /// * `return` - 成功したかどうか
+    fn query(&self, query: &str) -> error::Result<Vec<model::Solythm>> {
+        let mut stmt = self.conn.prepare(query).map_err(|e| {
+            error::SolythmError::database_error(e.to_string())
+        })?;
 
         let rows = stmt.query_map([], |row| {
             let id: u32 = row.get(0)?;
@@ -90,6 +93,8 @@ impl Solythms {
                 score,
             });
         }
+
+        // log::info!("query: {}", stmt.expanded_sql().unwrap_or_default());
 
         Ok(results)
     }
@@ -127,7 +132,7 @@ impl Solythms {
             error::SolythmError::database_error(e.to_string())
         })?;
 
-        // println!("{}", stmt.expanded_sql().unwrap_or_default());
+        // log::info!("{}", stmt.expanded_sql().unwrap_or_default());
 
         Ok(true)
     }
@@ -144,7 +149,7 @@ impl Solythms {
             error::SolythmError::database_error(e.to_string())
         })?;
 
-        // println!("{}", stmt.expanded_sql().unwrap_or_default());
+        // log::info!("{}", stmt.expanded_sql().unwrap_or_default());
 
         Ok(true)
     }
