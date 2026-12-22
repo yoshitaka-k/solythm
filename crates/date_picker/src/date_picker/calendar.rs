@@ -143,8 +143,12 @@ impl Calendar<'_> {
         id: egui::Id,
         state: &mut SelectedState,
     ) {
-        let prev_svg = egui::Image::new(svg::ARROW_LEFT).max_size(TOPBAR_ICON_SIZE);
-        let next_svg = egui::Image::new(svg::ARROW_RIGHT).max_size(TOPBAR_ICON_SIZE);
+        let prev_svg = egui::Image::new(svg::ARROW_LEFT)
+            .tint(ui.visuals().text_color())
+            .max_size(TOPBAR_ICON_SIZE);
+        let next_svg = egui::Image::new(svg::ARROW_RIGHT)
+            .tint(ui.visuals().text_color())
+            .max_size(TOPBAR_ICON_SIZE);
 
         ui.horizontal(|ui| {
             let available_width = ui.available_width();
@@ -233,7 +237,13 @@ impl Calendar<'_> {
         day: &Day,
     ) -> egui::Response {
         let label = if day.current_month {
-            egui::RichText::new(format!("{}", day.number))
+            if self.is_selected(state, day) {
+                egui::RichText::new(format!("{}", day.number))
+                    .color(egui::Color32::WHITE)
+            } else {
+                egui::RichText::new(format!("{}", day.number))
+                    .color(ui.visuals().text_color())
+            }
         } else {
             egui::RichText::new(format!("{}", day.number))
                 .color(ui.visuals().weak_text_color())
