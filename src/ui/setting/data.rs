@@ -1,4 +1,4 @@
-use crate::{state,config, lang};
+use crate::{state, config, lang, solythm};
 use crate::ui::setting;
 use crate::ui::assets::{self, svg};
 
@@ -6,7 +6,8 @@ use crate::ui::assets::{self, svg};
 pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
-    remove_all_token: &mut state::RemoveAllToken,
+    solythm: &solythm::Solythm,
+    remove_all_step: &mut state::RemoveAllStep,
 ) {
     setting::header_panel(ui, svg::DATA_TABLE, lang::current().setting_data.data);
 
@@ -19,8 +20,11 @@ pub(crate) fn view(
             let button = egui::Button::new(lang::current().setting_data.remove_all)
                 .fill(assets::remove_button_color(config));
 
-            if ui.add(button).clicked() {
-                remove_all_token.open = true;
+            if ui.add_enabled(solythm.len() > 0, button)
+                .on_disabled_hover_text(lang::current().setting_data.remove_all_disabled)
+                .clicked()
+            {
+                *remove_all_step = state::RemoveAllStep::Confirm;
             }
         });
     });

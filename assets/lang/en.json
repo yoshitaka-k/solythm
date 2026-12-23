@@ -41,7 +41,8 @@
     },
     "setting_data": {
       "data": "Data",
-      "remove_all": "Remove All Records"
+      "remove_all": "Remove All Records",
+      "remove_all_disabled": "No records to remove"
     },
     "setting_about": {
       "about": "About",
@@ -53,9 +54,12 @@
       "button": "Remove"
     },
     "modal_remove_all": {
-      "heading": "Remove All Records",
-      "message": "Are you sure you want to remove all registered dates?",
-      "button": "Remove All"
+      "confirm_heading": "Remove All Records",
+      "confirm_message": "Are you sure you want to remove all registered dates?",
+      "confirm_button": "Remove All",
+      "completed_heading": "Remove All Records",
+      "completed_message": "All registered dates have been removed.",
+      "completed_button": "Close"
     },
     "modal_error": {
       "heading": "An error occurred"

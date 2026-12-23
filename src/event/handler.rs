@@ -59,8 +59,10 @@ pub(crate) fn handle(
         event::EventAction::RemoveAll => {
             if let Err(e) = state.solythm.remove_all() {
                 log::error!("Failed to remove all solythm: {}", e);
+                state.setting_token.remove_all = state::RemoveAllStep::Close;
                 return Err(e);
             }
+            state.setting_token.remove_all = state::RemoveAllStep::Completed;
             Ok(())
         }
     }

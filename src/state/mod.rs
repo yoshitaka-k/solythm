@@ -3,7 +3,7 @@ mod screen;
 
 pub(crate) use token::ErrorToken;
 pub(crate) use token::RemoveToken;
-pub(crate) use token::RemoveAllToken;
+pub(crate) use screen::RemoveAllStep;
 pub(crate) use token::SettingToken;
 
 pub(crate) use screen::MainState;

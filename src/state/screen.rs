@@ -15,3 +15,10 @@ impl MainState {
         }
     }
 }
+
+/// 削除確認モーダルを表示するための状態
+pub(crate) enum RemoveAllStep {
+    Close,
+    Confirm,
+    Completed,
+}

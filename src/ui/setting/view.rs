@@ -39,9 +39,19 @@ pub(crate) fn view(
         // 設定ウィンドウの中央パネルを描画
         egui::CentralPanel::default().frame(style).show(ui, |ui| {
             match state.setting_token.tab {
-                state::SettingTab::General => setting::general::view(ui, &mut state.config),
-                state::SettingTab::Data => setting::data::view(ui, &state.config, &mut state.setting_token.remove_all),
-                state::SettingTab::About => setting::about::view(ui, pending_actions),
+                state::SettingTab::General => {
+                    setting::general::view(ui, &mut state.config)
+                }
+                state::SettingTab::Data => {
+                    setting::data::view(ui,
+                        &state.config,
+                        &state.solythm,
+                        &mut state.setting_token.remove_all
+                    )
+                }
+                state::SettingTab::About => {
+                    setting::about::view(ui, pending_actions)
+                }
             }
         });
 
@@ -54,7 +64,10 @@ pub(crate) fn view(
         }
 
         // すべての登録日付を削除モーダルを表示
-        if state.setting_token.remove_all.open {
+        if matches!(
+            state.setting_token.remove_all,
+            state::RemoveAllStep::Confirm | state::RemoveAllStep::Completed
+        ) {
             modal::remove_all(
                 ctx,
                 &state.config,
