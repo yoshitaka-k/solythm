@@ -7,8 +7,10 @@ pub(crate) use solythm::Solythms;
 use rusqlite::Connection;
 use crate::APP_NAME;
 
+/// データベースファイル名
 const DB_NAME: &str = "data.db";
 
+/// モデル構造体
 pub(crate) struct Model;
 impl Model {
     /// 新しいモデルを作成
