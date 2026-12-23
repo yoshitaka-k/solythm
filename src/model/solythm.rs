@@ -67,9 +67,19 @@ impl Solythms {
     /// すべてのデータを削除
     /// * `return` - 成功したかどうか
     pub fn delete_all(&mut self) -> error::Result<bool> {
+        // データを削除
         let query = "DELETE FROM `solythm`";
-
-        self.execute_query(&query, &[])
+        match self.execute_query(&query, &[]) {
+            Ok(_) => {
+                // Auto Increment をリセット
+                let query = "DELETE FROM sqlite_sequence WHERE name = 'solythm'";
+                self.execute_query(&query, &[])
+            },
+            Err(e) => {
+                log::error!("delete_all error: {}", e);
+                Err(e)
+            }
+        }
     }
 }
 
