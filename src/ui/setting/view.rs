@@ -45,6 +45,7 @@ pub(crate) fn view(
                 state::SettingTab::Data => {
                     setting::data::view(ui,
                         &state.config,
+                        pending_actions,
                         &state.solythm,
                         &mut state.setting_token.remove_all,
                     )

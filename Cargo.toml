@@ -57,5 +57,7 @@ ehttp = { version = "0.7.1", features = ["json"] }
 jiff = "0.2"
 rusqlite = { version = "0.43.0", features = ["bundled"] }
 rusqlite_migration = "2.9.0"
+rfd = "0.18.0"
 
 date_picker = { path = "./crates/date_picker" }
+icalendar = { path = "./crates/icalendar" }

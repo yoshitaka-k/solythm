@@ -3,6 +3,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::ui;
 
+/// 取り込み対象のタイトル
+const DEFAULT_SUMMARY: &str = "オナ禁0日目";
+
 /// アプリケーションを管理する構造体
 #[derive(Clone, Getters, MutGetters)]
 #[derive(Serialize, Deserialize)]
@@ -14,6 +17,9 @@ pub struct Config {
 
     /// テーマ
     theme: ui::Theme,
+
+    /// 取り込み対象のタイトル
+    summary: String,
 }
 
 /// Config のデフォルト値
@@ -22,6 +28,7 @@ impl Default for Config {
         Self {
             language: "en".to_string(),
             theme: ui::Theme::Dark,
+            summary: DEFAULT_SUMMARY.to_string(),
         }
     }
 }

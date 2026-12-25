@@ -4,6 +4,8 @@ pub(crate) mod input;
 
 pub(crate) use handler::handle;
 
+use std::path::PathBuf;
+
 /// イベントアクション
 pub(crate) enum EventAction {
     SettingOpen(Option<egui::Pos2>),
@@ -13,6 +15,7 @@ pub(crate) enum EventAction {
     MoveMonth { direction: MonthDirection },
     RemoveRecord(u32),
     RemoveAll,
+    Import(PathBuf),
 }
 
 /// 月を移動する方向

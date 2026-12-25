@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use crate::{error, model};
 
 /// Solythm を管理する構造体
@@ -95,5 +96,13 @@ impl Solythm {
         let lythm_days = (self.today - solythm.reset_date).get_days().max(0) as u32;
 
         Ok(lythm_days)
+    }
+
+    /// インポートを行う
+    /// * `path` - インポートパス
+    /// * `return` - 成功したかどうか
+    pub fn import(&mut self, path: PathBuf) -> error::Result<bool> {
+        log::info!("Importing solythm from: {}", path.display());
+        Ok(true)
     }
 }

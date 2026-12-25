@@ -40,7 +40,8 @@
       "light": "Light"
     },
     "setting_data": {
-      "data": "Data",
+      "import": "Import",
+      "data": "Data Remove",
       "remove_all": "Remove All Records",
       "remove_all_disabled": "No records to remove"
     },

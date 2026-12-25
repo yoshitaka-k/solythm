@@ -40,7 +40,8 @@
       "light": "Light"
     },
     "setting_data": {
-      "data": "データ",
+      "import": "インポート",
+      "data": "データ削除",
       "remove_all": "すべての登録日付を削除",
       "remove_all_disabled": "削除する日付がありません"
     },
