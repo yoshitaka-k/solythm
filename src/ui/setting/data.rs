@@ -9,8 +9,10 @@ pub(crate) fn view(
     solythm: &solythm::Solythm,
     remove_all_step: &mut state::RemoveAllStep,
 ) {
+    // ヘッダーパネルを表示
     setting::header_panel(ui, svg::DATA_TABLE, lang::current().setting_data.data);
 
+    // データ削除ボタン
     egui::Frame::group(ui.style()).show(ui, |ui| {
         ui.take_available_width();
 
