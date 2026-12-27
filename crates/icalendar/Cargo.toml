@@ -1,6 +1,10 @@
 [package]
 name = "icalendar"
-version = "0.1.0"
+version = "0.2.3"
 edition = "2024"
+description = "iCalendar reader"
+authors = ["yoshitaka-k"]
+repository = "yoshitaka-k/icalendar"
+license = "Apache-2.0"
 
 [dependencies]
