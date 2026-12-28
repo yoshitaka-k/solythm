@@ -27,14 +27,6 @@ pub(crate) fn handle(
             jobs.update_job.run();
             Ok(())
         }
-        // インポートボタンが押されたらインポートを行う
-        event::EventAction::Import(path) => {
-            if let Err(e) = state.solythm.import(path) {
-                log::error!("Failed to import solythm: {}", e);
-                return Err(e);
-            }
-            Ok(())
-        }
         // 現在の気持ちよさ指数を取得
         event::EventAction::Now { date, score } => {
             if let Err(e) = state.solythm.save(&date, score) {
@@ -59,6 +51,14 @@ pub(crate) fn handle(
         event::EventAction::RemoveRecord(record_id) => {
             if let Err(e) = state.solythm.remove(record_id) {
                 log::error!("Failed to remove solythm: {}", e);
+                return Err(e);
+            }
+            Ok(())
+        }
+        // インポートボタンが押されたらインポートを行う
+        event::EventAction::Import { path, mode } => {
+            if let Err(e) = state.solythm.import(&state.config, path, mode) {
+                log::error!("Failed to import solythm: {}", e);
                 return Err(e);
             }
             Ok(())
