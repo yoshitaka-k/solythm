@@ -7,7 +7,7 @@ use crate::ui::{setting, modal};
 pub(crate) fn view(
     ctx: &egui::Context,
     state: &mut state::State,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::SettingAction>,
 ) {
     let window_id = egui::ViewportId::from_hash_of(ui::SETTING_WINDOW_ID);
 
@@ -62,7 +62,7 @@ pub(crate) fn view(
 
         // ウィンドウの閉じるボタンが押されたら閉じる
         if ui.input(|input| input.viewport().close_requested()) {
-            pending_actions.push(event::EventAction::SettingClose);
+            pending_actions.push(event::SettingAction::SettingClose);
         }
 
         // すべての登録日付を削除モーダルを表示
@@ -79,10 +79,10 @@ pub(crate) fn view(
         }
 
         // エラーメッセージを描画
-        if state.error_token.open {
+        if state.setting_token.error.open {
             modal::error(
                 ui.ctx(),
-                &mut state.error_token,
+                &mut state.setting_token.error,
             );
         }
 

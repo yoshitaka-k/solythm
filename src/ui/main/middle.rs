@@ -7,7 +7,7 @@ use crate::ui::main::{lythm, history};
 pub(crate) fn view(
     ui: &mut egui::Ui,
     state: &mut state::State,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::MainAction>,
 ) {
     let style = ui::panel_style(ui, ui::TOP_PANEL_INNER_MARGIN);
 

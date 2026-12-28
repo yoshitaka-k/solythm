@@ -9,7 +9,7 @@ use crate::{state, lang, event, solythm, ui};
 /// * `main_state` - メイン画面の状態
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::MainAction>,
     solythm: &solythm::Solythm,
     main_state: &mut state::MainState,
 ) {
@@ -97,7 +97,7 @@ pub(crate) fn view(
             .fill(BASE_COLOR);
 
         if ui.add_sized(ui::MAIN_SAVE_BUTTON_SIZE, button).clicked() {
-            pending_actions.push(event::EventAction::Now {
+            pending_actions.push(event::MainAction::Now {
                 date: main_state.date.to_string(),
                 score: main_state.score,
             });

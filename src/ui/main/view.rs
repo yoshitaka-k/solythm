@@ -9,12 +9,13 @@ use crate::ui::main::{top, bottom, middle};
 pub(crate) fn view(
     ui: &mut egui::Ui,
     state: &mut state::State,
-    pending_actions: &mut Vec<event::EventAction>,
+    main_actions: &mut Vec<event::MainAction>,
+    setting_actions: &mut Vec<event::SettingAction>,
 ) {
     // トップメニューバーを描画
     top::view(
         ui,
-        pending_actions,
+        main_actions,
     );
 
     // 下部メニューバーを描画
@@ -28,15 +29,16 @@ pub(crate) fn view(
     middle::view(
         ui,
         state,
-        pending_actions,
+        main_actions,
     );
 
-    // 設定ウィンドウを描画している場合は描画しない
-    if state.setting_token.open {
-        setting::view(
-            ui,
-            state,
-            pending_actions,
+    // 削除確認モーダルを描画
+    if state.remove_token.open {
+        modal::remove(
+            ui.ctx(),
+            &state.config,
+            &mut state.remove_token,
+            main_actions,
         );
     }
 
@@ -48,13 +50,12 @@ pub(crate) fn view(
         );
     }
 
-    // 削除確認モーダルを描画
-    if state.remove_token.open {
-        modal::remove(
-            ui.ctx(),
-            &state.config,
-            &mut state.remove_token,
-            pending_actions,
+    // 設定ウィンドウを描画している場合は描画しない
+    if state.setting_token.open {
+        setting::view(
+            ui,
+            state,
+            setting_actions,
         );
     }
 }

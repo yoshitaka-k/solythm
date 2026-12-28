@@ -6,7 +6,7 @@ use crate::ui::assets::{self, svg};
 pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &mut config::Config,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::SettingAction>,
     solythm: &solythm::Solythm,
     remove_all: &mut state::RemoveAllStep,
     import_mode: &mut state::ImportMode,
@@ -45,7 +45,7 @@ pub(crate) fn view(
                 .add_filter("ics file", &["ics"])
                 .pick_file()
         {
-            pending_actions.push(event::EventAction::Import {
+            pending_actions.push(event::SettingAction::Import {
                 path: path.to_path_buf(),
                 mode: import_mode.clone(),
             });

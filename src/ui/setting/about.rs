@@ -9,7 +9,7 @@ use crate::ui::assets::{size, svg};
 /// * `is_update_check` - アップデート確認ボタンを表示するかどうか
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::SettingAction>,
 ) {
     // アプリ情報のヘッダーパネルを表示
     setting::about_header_panel(

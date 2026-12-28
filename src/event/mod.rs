@@ -2,19 +2,22 @@ pub(crate) mod handler;
 pub(crate) mod button;
 pub(crate) mod input;
 
-pub(crate) use handler::handle;
+pub(crate) use handler::{main_handle, setting_handle};
 
 use crate::state;
 use std::path::PathBuf;
 
-/// イベントアクション
-pub(crate) enum EventAction {
+/// メインウィンドウのイベントアクション
+pub(crate) enum MainAction {
     SettingOpen(Option<egui::Pos2>),
-    SettingClose,
-    CheckForUpdate,
     Now { date: String, score: u32 },
     MoveMonth { direction: MonthDirection },
     RemoveRecord(u32),
+}
+/// 設定ウィンドウのイベントアクション
+pub(crate) enum SettingAction {
+    SettingClose,
+    CheckForUpdate,
     RemoveAll,
     Import { path: PathBuf, mode: state::ImportMode },
 }

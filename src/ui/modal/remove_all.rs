@@ -17,7 +17,7 @@ pub(crate) fn remove_all(
     ctx: &egui::Context,
     config: &config::Config,
     remove_all_step: &mut state::RemoveAllStep,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::SettingAction>,
 ) {
     // モーダルを表示
     let modal = egui::Modal::new(egui::Id::new(ui::REMOVE_MODAL_ID)).show(ctx, |ui| {
@@ -67,7 +67,7 @@ pub(crate) fn remove_all(
             if ui.add(button).clicked() {
                 match remove_all_step {
                     state::RemoveAllStep::Confirm => {
-                        pending_actions.push(event::EventAction::RemoveAll);
+                        pending_actions.push(event::SettingAction::RemoveAll);
                         *remove_all_step = state::RemoveAllStep::Completed;
                     }
                     state::RemoveAllStep::Completed => {

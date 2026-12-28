@@ -9,8 +9,11 @@ pub struct Render {
     /// ジョブ
     jobs: state::Jobs,
 
-    // 処理予約されたアクション
-    pending_actions: Vec<event::EventAction>,
+    /// 処理予約されたアクション
+    main_actions: Vec<event::MainAction>,
+
+    /// 設定ウィンドウの処理予約されたアクション
+    setting_actions: Vec<event::SettingAction>,
 }
 
 /// Render の実装
@@ -62,7 +65,8 @@ impl Render {
         Self {
             state,
             jobs,
-            pending_actions: Vec::new(),
+            main_actions: Vec::new(),
+            setting_actions: Vec::new(),
         }
     }
 }
@@ -101,7 +105,8 @@ impl eframe::App for Render {
         ui::draw(
             ui,
             &mut self.state,
-            &mut self.pending_actions,
+            &mut self.main_actions,
+            &mut self.setting_actions,
         );
     }
 }
@@ -112,7 +117,7 @@ impl Render {
     /// * `ui` - UI
     fn input_events(&mut self, ui: &mut egui::Ui) {
         // Command + Comma キーが押されたら設定ウィンドウを開く
-        input::command_comma(ui, &mut self.pending_actions);
+        input::command_comma(ui, &mut self.main_actions);
     }
 
     /// ジョブの結果を反映
@@ -125,17 +130,28 @@ impl Render {
     /// * `ui` - UI
     fn process_pending_actions(&mut self, ui: &egui::Ui) {
         // 処理予約されたアクションを取り出して空にする
-        let mut pending_actions = std::mem::take(&mut self.pending_actions);
+        let mut pending_actions = std::mem::take(&mut self.main_actions);
 
         // 取り出されたアクションを処理
         for action in pending_actions.drain(..) {
-            if let Err(e) = event::handle(&mut self.state, &mut self.jobs, action) {
+            if let Err(e) = event::main_handle(&mut self.state, &mut self.jobs, action) {
                 log::error!("Error processing action: {}", e);
                 self.state.error_token.open = true;
                 self.state.error_token.value = Some(e);
             }
 
             // 再描画を要求
+            ui.ctx().request_repaint();
+        }
+
+        // 設定ウィンドウの処理予約されたアクションを処理する
+        let mut pending_actions = std::mem::take(&mut self.setting_actions);
+        for action in pending_actions.drain(..) {
+            if let Err(e) = event::setting_handle(&mut self.state, &mut self.jobs, action) {
+                log::error!("Error processing action: {}", e);
+                self.state.setting_token.error.open = true;
+                self.state.setting_token.error.value = Some(e);
+            }
             ui.ctx().request_repaint();
         }
     }

@@ -7,7 +7,7 @@ use crate::ui::assets::{size, svg};
 /// * `pending_actions` - 待機中のアクション
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::MainAction>,
 ) {
     let style = ui::panel_bar_style(ui, ui::TOP_PANEL_INNER_MARGIN);
 
@@ -29,7 +29,7 @@ pub(crate) fn view(
                     let pos = ui.ctx().input(|input| {
                         input.viewport().outer_rect.map(|rect| rect.min)
                     });
-                    pending_actions.push(event::EventAction::SettingOpen(pos));
+                    pending_actions.push(event::MainAction::SettingOpen(pos));
                 }
             },
         );

@@ -2,33 +2,23 @@ use jiff::ToSpan;
 use crate::{error, event, state};
 use crate::event::button;
 
-/// イベントを処理
+/// メイン画面のイベントを処理
 /// * `state` - 状態
 /// * `jobs` - ジョブ
 /// * `action` - イベントアクション
-pub(crate) fn handle(
+pub(crate) fn main_handle(
     state: &mut state::State,
-    jobs: &mut state::Jobs,
-    action: event::EventAction,
+    _jobs: &mut state::Jobs,
+    action: event::MainAction,
 ) -> error::Result<()> {
     match action {
         // 設定ウィンドウを表示
-        event::EventAction::SettingOpen(pos) => {
+        event::MainAction::SettingOpen(pos) => {
             button::setting_open(&mut state.setting_token, pos);
             Ok(())
         },
-        // 設定ウィンドウを閉じる
-        event::EventAction::SettingClose => {
-            state.setting_token.open = false;
-            Ok(())
-        },
-        // アップデート確認ボタンが押されたらアップデート確認を行う
-        event::EventAction::CheckForUpdate => {
-            jobs.update_job.run();
-            Ok(())
-        }
         // 現在の気持ちよさ指数を取得
-        event::EventAction::Now { date, score } => {
+        event::MainAction::Now { date, score } => {
             if let Err(e) = state.solythm.save(&date, score) {
                 log::error!("Failed to save solythm: {}", e);
                 return Err(e);
@@ -36,7 +26,7 @@ pub(crate) fn handle(
             Ok(())
         }
         // 月を移動
-        event::EventAction::MoveMonth { direction } => {
+        event::MainAction::MoveMonth { direction } => {
             let date = &mut state.main.date;
 
             // 月を移動
@@ -48,15 +38,38 @@ pub(crate) fn handle(
             Ok(())
         }
         // 日付のソリズムを削除
-        event::EventAction::RemoveRecord(record_id) => {
+        event::MainAction::RemoveRecord(record_id) => {
             if let Err(e) = state.solythm.remove(record_id) {
                 log::error!("Failed to remove solythm: {}", e);
                 return Err(e);
             }
             Ok(())
         }
+    }
+}
+
+/// 設定ウィンドウのイベントを処理
+/// * `state` - 状態
+/// * `jobs` - ジョブ
+/// * `action` - イベントアクション
+pub(crate) fn setting_handle(
+    state: &mut state::State,
+    jobs: &mut state::Jobs,
+    action: event::SettingAction,
+) -> error::Result<()> {
+    match action {
+        // 設定ウィンドウを閉じる
+        event::SettingAction::SettingClose => {
+            state.setting_token.open = false;
+            Ok(())
+        },
+        // アップデート確認ボタンが押されたらアップデート確認を行う
+        event::SettingAction::CheckForUpdate => {
+            jobs.update_job.run();
+            Ok(())
+        }
         // インポートボタンが押されたらインポートを行う
-        event::EventAction::Import { path, mode } => {
+        event::SettingAction::Import { path, mode } => {
             if let Err(e) = state.solythm.import(&state.config, path, mode) {
                 log::error!("Failed to import solythm: {}", e);
                 return Err(e);
@@ -64,7 +77,7 @@ pub(crate) fn handle(
             Ok(())
         }
         // すべてのデータを削除
-        event::EventAction::RemoveAll => {
+        event::SettingAction::RemoveAll => {
             if let Err(e) = state.solythm.remove_all() {
                 log::error!("Failed to remove all solythm: {}", e);
                 state.setting_token.remove_all = state::RemoveAllStep::Close;

@@ -11,7 +11,7 @@ pub(crate) fn remove(
     ctx: &egui::Context,
     config: &config::Config,
     remove_token: &mut state::RemoveToken,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::MainAction>,
 ) {
     let Some(record_id) = remove_token.id else {
         return;
@@ -42,7 +42,7 @@ pub(crate) fn remove(
                 .fill(assets::remove_button_color(config));
 
             if ui.add(button).clicked() {
-                pending_actions.push(event::EventAction::RemoveRecord(record_id));
+                pending_actions.push(event::MainAction::RemoveRecord(record_id));
                 remove_token.open = false;
                 remove_token.id = None;
             }

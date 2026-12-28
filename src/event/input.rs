@@ -5,7 +5,7 @@ use crate::event;
 /// * `pending_actions` - 処理予約
 pub(crate) fn command_comma(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::MainAction>,
 ) {
     if ui.input(|input| {
         input.modifiers.matches_exact(egui::Modifiers::COMMAND)
@@ -14,7 +14,7 @@ pub(crate) fn command_comma(
         let pos = ui.ctx().input(|input| {
             input.viewport().outer_rect.map(|rect| rect.min)
         });
-        pending_actions.push(event::EventAction::SettingOpen(pos));
+        pending_actions.push(event::MainAction::SettingOpen(pos));
     }
 }
 
@@ -23,12 +23,12 @@ pub(crate) fn command_comma(
 /// * `pending_actions` - 処理予約
 pub(crate) fn command_w(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::SettingAction>,
 ) {
     if ui.input(|input| {
         input.modifiers.matches_exact(egui::Modifiers::COMMAND)
         && input.key_pressed(egui::Key::W)
     }) {
-        pending_actions.push(event::EventAction::SettingClose);
+        pending_actions.push(event::SettingAction::SettingClose);
     }
 }

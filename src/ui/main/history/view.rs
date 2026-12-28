@@ -6,7 +6,7 @@ use crate::ui::main::history;
 pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
-    pending_actions: &mut Vec<event::EventAction>,
+    pending_actions: &mut Vec<event::MainAction>,
     solythm: &mut solythm::Solythm,
     main_state: &mut state::MainState,
     remove_token: &mut state::RemoveToken,
