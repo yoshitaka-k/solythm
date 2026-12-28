@@ -24,7 +24,7 @@ pub(crate) fn view(
 
                 labeled_value(ui,
                     Some("Month days: "),
-                    &solythm.month_len(state.date.month()).to_string(),
+                    &solythm.month_len(state.date.year(), state.date.month()).to_string(),
                     BASE_COLOR,
                 );
             },

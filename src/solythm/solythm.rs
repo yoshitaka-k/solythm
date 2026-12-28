@@ -41,11 +41,15 @@ impl Solythm {
         self.lythms.len()
     }
 
-    /// 指定した月のリセット日の数を取得
+    /// 指定した年月のリセット日の数を取得
+    /// * `year` - 年
     /// * `month` - 月
-    /// * `return` - 指定した月のリセット日の数
-    pub fn month_len(&self, month: i8) -> usize {
-        self.lythms.iter().filter(|lythm| lythm.reset_date.month() == month).count()
+    /// * `return` - 指定した年月のリセット日の数
+    pub fn month_len(&self, year: i16, month: i8) -> usize {
+        self.lythms.iter().filter(|lythm| {
+            lythm.reset_date.year() == year
+            && lythm.reset_date.month() == month
+        }).count()
     }
 
     /// インポート対象の数を取得
