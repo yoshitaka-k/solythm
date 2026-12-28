@@ -43,7 +43,11 @@
       "import": "Import",
       "data": "Data Remove",
       "remove_all": "Remove All Records",
-      "remove_all_disabled": "No records to remove"
+      "remove_all_disabled": "No records to remove",
+      "import_summary": "Target Summary",
+      "import_mode": "Import Mode",
+      "append": "Append",
+      "replace": "Replace"
     },
     "setting_about": {
       "about": "About",

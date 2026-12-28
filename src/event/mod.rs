@@ -4,6 +4,7 @@ pub(crate) mod input;
 
 pub(crate) use handler::handle;
 
+use crate::state;
 use std::path::PathBuf;
 
 /// イベントアクション
@@ -15,7 +16,7 @@ pub(crate) enum EventAction {
     MoveMonth { direction: MonthDirection },
     RemoveRecord(u32),
     RemoveAll,
-    Import(PathBuf),
+    Import { path: PathBuf, mode: state::ImportMode },
 }
 
 /// 月を移動する方向

@@ -7,6 +7,7 @@ pub enum SolythmError {
     DateError(String, String, u32),
     DatabaseError(String, String, u32),
     InvalidVersion(String, u32),
+    ImportError(String, String, u32),
     Io(io::Error, String, u32),
 }
 
@@ -18,6 +19,7 @@ impl fmt::Display for SolythmError {
             SolythmError::DateError(e, _, _) => write!(fmt, "[{}] Date error: {}", code, e),
             SolythmError::DatabaseError(e, _, _) => write!(fmt, "[{}] Database error: {}", code, e),
             SolythmError::InvalidVersion(_, _) => write!(fmt, "[{}] Invalid version", code),
+            SolythmError::ImportError(e, _, _) => write!(fmt, "[{}] Import error: {}", code, e),
             SolythmError::Io(e, _, _) => write!(fmt, "[{}] IO error: {}", code, e),
         }
     }
@@ -30,6 +32,7 @@ impl error::Error for SolythmError {
             SolythmError::DateError(_, _, _) => None,
             SolythmError::DatabaseError(_, _, _) => None,
             SolythmError::InvalidVersion(_, _) => None,
+            SolythmError::ImportError(_, _, _) => None,
             SolythmError::Io(_, _, _) => None,
         }
     }
@@ -78,6 +81,15 @@ impl SolythmError {
         Self::InvalidVersion(file, line)
     }
 
+    /// インポートエラー
+    /// * `message` - エラーメッセージ
+    /// * `return` - インポートエラー
+    #[track_caller]
+    pub fn import_error(message: impl Into<String>) -> Self {
+        let (file, line) = Self::caller();
+        Self::ImportError(message.into(), file, line)
+    }
+
     /// IO エラー
     /// * `error` - IO エラー
     /// * `return` - IO エラー
@@ -94,6 +106,7 @@ impl SolythmError {
         match self {
             Self::DatabaseError(_, file, line)
             | Self::InvalidVersion(file, line)
+            | Self::ImportError(_, file, line)
             | Self::Io(_, file, line)
             => (file, *line),
         }
@@ -107,6 +120,7 @@ impl SolythmError {
             Self::DateError(_, f, l) => format!("DT_{}_{}", Self::file_to_code(f), l),
             Self::DatabaseError(_, f, l) => format!("DB_{}_{}", Self::file_to_code(f), l),
             Self::InvalidVersion(f, l) => format!("IVE_{}_{}", Self::file_to_code(f), l),
+            Self::ImportError(_, f, l) => format!("IMP_{}_{}", Self::file_to_code(f), l),
             Self::Io(_, f, l) => format!("IO_{}_{}", Self::file_to_code(f), l),
         }
     }

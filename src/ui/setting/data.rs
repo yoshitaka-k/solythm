@@ -5,10 +5,11 @@ use crate::ui::assets::{self, svg};
 /// データの設定を表示する
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    config: &config::Config,
+    config: &mut config::Config,
     pending_actions: &mut Vec<event::EventAction>,
     solythm: &solythm::Solythm,
-    remove_all_step: &mut state::RemoveAllStep,
+    remove_all: &mut state::RemoveAllStep,
+    import_mode: &mut state::ImportMode,
 ) {
     // ヘッダーパネルを表示
     setting::header_panel(ui, svg::FILE_OPEN, lang::current().setting_data.import);
@@ -17,17 +18,38 @@ pub(crate) fn view(
     egui::Frame::group(ui.style()).show(ui, |ui| {
         ui.take_available_width();
 
-        // インポートボタンを表示
+        // インポート対象のタイトルを表示
         ui.horizontal(|ui| {
-            // インポートボタンを表示
-            if ui.button(lang::current().setting_data.import).clicked()
-                && let Some(path) = rfd::FileDialog::new()
-                    .add_filter("ics file", &["ics"])
-                    .pick_file()
-            {
-                pending_actions.push(event::EventAction::Import(path.to_path_buf()));
-            }
+            ui.add_space(if config.language() == "ja" { 12.0 } else { 0.0 });
+            ui.label(format!("{}:", lang::current().setting_data.import_summary));
+            ui.text_edit_singleline(config.summary_mut());
         });
+
+        ui.add_space(ui::ADD_SPACING);
+
+        // 方式選択
+        ui.horizontal(|ui| {
+            ui.add_space(if config.language() == "ja" { 0.0 } else { 20.0 });
+            ui.label(format!("{}:", lang::current().setting_data.import_mode));
+            ui.radio_value(import_mode, state::ImportMode::Append, state::ImportMode::Append.to_string());
+            ui.radio_value(import_mode, state::ImportMode::Replace, state::ImportMode::Replace.to_string());
+        });
+
+        ui.add_space(ui::ADD_SPACING);
+        ui.separator();
+        ui.add_space(ui::ADD_SPACING);
+
+        // インポートボタンを表示
+        if ui.button(lang::current().setting_data.import).clicked()
+            && let Some(path) = rfd::FileDialog::new()
+                .add_filter("ics file", &["ics"])
+                .pick_file()
+        {
+            pending_actions.push(event::EventAction::Import {
+                path: path.to_path_buf(),
+                mode: import_mode.clone(),
+            });
+        }
     });
 
     ui.add_space(ui::ADD_SPACING);
@@ -49,7 +71,7 @@ pub(crate) fn view(
                 .on_disabled_hover_text(lang::current().setting_data.remove_all_disabled)
                 .clicked()
             {
-                *remove_all_step = state::RemoveAllStep::Confirm;
+                *remove_all = state::RemoveAllStep::Confirm;
             }
         });
     });

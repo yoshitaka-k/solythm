@@ -1,5 +1,5 @@
 use std::path::PathBuf;
-use crate::{error, model};
+use crate::{state, config, error, model};
 
 /// Solythm を管理する構造体
 pub(crate) struct Solythm {
@@ -100,9 +100,121 @@ impl Solythm {
 
     /// インポートを行う
     /// * `path` - インポートパス
+    /// * `mode` - インポート方式
     /// * `return` - 成功したかどうか
-    pub fn import(&mut self, path: PathBuf) -> error::Result<bool> {
+    pub fn import(&mut self,
+        config: &config::Config,
+        path: PathBuf,
+        mode: state::ImportMode,
+    ) -> error::Result<bool> {
         log::info!("Importing solythm from: {}", path.display());
+        let mut imports: Vec<(jiff::civil::Date, String)> = Vec::new();
+
+        let mut icalendar = icalendar::ICalendar::new(path);
+        let events = icalendar.parse();
+        for event in events {
+            // 取り込み対象のタイトルと一致しない場合はスキップ
+            if *config.summary() != event.summary() {
+                continue;
+            }
+
+            // 日付をパース
+            let date: jiff::civil::Date = match (
+                event.start().value().len(),
+                event.start().value().ends_with("Z"),
+            ) {
+                // 日付の形式が 8 桁（20261206）の場合は日付として取得
+                (8, false) => parse_date(event.start().value())?,
+                // 日付の形式が 15 桁（20261206T160000）の場合はローカル日時として取得
+                (15, false) => parse_datetime(event.start().value(), event.start().timezone())?,
+                // 日付の形式が 16 桁（20261206T160000Z）の場合はUTC日時として取得
+                (16, true) => parse_datetime_utc(event.start().value())?,
+                // 日付の形式が不正な場合はエラーを返す
+                _ => return Err(error::SolythmError::import_error(format!("Invalid date format: {}", event.start().value()))),
+            };
+
+            // インポート方式が追加の場合は日付がすでに存在するかどうかをチェック
+            if mode == state::ImportMode::Append
+                && self.lythms.iter().any(|lythm| lythm.reset_date == date)
+            {
+                continue;
+            }
+
+            // 取り込み対象を追加
+            imports.push((date, event.summary().to_string()));
+        }
+
+        // 取り込み対象がない場合はエラーを返す
+        if imports.is_empty() {
+            return Err(error::SolythmError::import_error("No import target found".to_string()));
+        }
+
+        // インポート方式が置換の場合はすべてのデータを削除
+        if mode == state::ImportMode::Replace {
+            log::info!("Replacing all data");
+            self.remove_all()?;
+        }
+
+        let imported_length = imports.len();
+
+        // 取り込み対象がある場合は保存を行う
+        for (date, summary) in imports {
+            log::info!("Date: {}, Summary: {}", date, summary);
+            self.save(&date.to_string(), state::DEFAULT_SCORE)?;
+        }
+
+        // 再読み込み
+        self.reload()?;
+
+        log::info!("Imported length: {}", imported_length);
+
         Ok(true)
     }
+}
+
+/// 日付をパースする
+/// * `date` - 日付
+/// * `return` - パースした日付
+fn parse_date(date: &str) -> error::Result<jiff::civil::Date> {
+    jiff::civil::Date::strptime("%Y%m%d", date).map_err(|e| {
+        error::SolythmError::import_error(format!("{}: {}", e.to_string(), date))
+    })
+}
+
+/// 日時をパースする
+/// * `datetime` - 日時
+/// * `tz` - タイムゾーン
+/// * `return` - パースした日時
+fn parse_datetime(dt: &str, tz: Option<&str>) -> error::Result<jiff::civil::Date> {
+    let datetime: jiff::civil::DateTime = jiff::civil::DateTime::strptime("%Y%m%dT%H%M%S", dt).map_err(|e| {
+        error::SolythmError::import_error(format!("{}: {}", e.to_string(), dt))
+    })?;
+
+    let date = if let Some(tz) = tz {
+        datetime.in_tz(tz).map_err(|e| {
+            error::SolythmError::import_error(format!("{}: {}", e.to_string(), datetime))
+        })?.with_time_zone(jiff::tz::TimeZone::system()).date()
+
+    } else {
+        datetime.date()
+    };
+
+    Ok(date)
+}
+
+/// UTC日時をパースする
+/// * `dt` - UTC日時
+/// * `return` - パースしたUTC日時
+fn parse_datetime_utc(dt: &str) -> error::Result<jiff::civil::Date> {
+    // 日時をパース
+    let datetime = jiff::civil::DateTime::strptime("%Y%m%dT%H%M%SZ", dt).map_err(|e| {
+        error::SolythmError::import_error(format!("{}: {}", e.to_string(), dt))
+    })?;
+
+    // UTC日時へ変換して、日付を取得
+    let date = datetime.to_zoned(jiff::tz::TimeZone::UTC).map_err(|e| {
+        error::SolythmError::import_error(format!("{}: {}", e.to_string(), datetime))
+    })?.with_time_zone(jiff::tz::TimeZone::system()).date();
+
+    Ok(date)
 }

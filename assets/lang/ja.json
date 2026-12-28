@@ -43,7 +43,11 @@
       "import": "インポート",
       "data": "データ削除",
       "remove_all": "すべての登録日付を削除",
-      "remove_all_disabled": "削除する日付がありません"
+      "remove_all_disabled": "削除する日付がありません",
+      "import_summary": "対象タイトル",
+      "import_mode": "インポート方式",
+      "append": "追記",
+      "replace": "置換"
     },
     "setting_about": {
       "about": "情報",

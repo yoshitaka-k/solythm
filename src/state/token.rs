@@ -41,6 +41,7 @@ pub(crate) struct SettingToken {
     pub tab: state::SettingTab,
     pub update: update::UpdateToken,
     pub remove_all: state::RemoveAllStep,
+    pub import_mode: state::ImportMode,
 }
 impl SettingToken {
     pub fn new() -> Self {
@@ -50,6 +51,7 @@ impl SettingToken {
             tab: state::SettingTab::General,
             update: update::UpdateToken::new(),
             remove_all: state::RemoveAllStep::Close,
+            import_mode: state::ImportMode::Append,
         }
     }
 }

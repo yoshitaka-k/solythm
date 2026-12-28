@@ -1,3 +1,5 @@
+use serde::{Deserialize, Serialize};
+use crate::lang;
 use crate::state::{
     DEFAULT_SCORE,
 };
@@ -21,4 +23,19 @@ pub(crate) enum RemoveAllStep {
     Close,
     Confirm,
     Completed,
+}
+
+/// インポート方式を選択するための状態
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) enum ImportMode {
+    Append,
+    Replace,
+}
+impl std::fmt::Display for ImportMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            ImportMode::Append => write!(f, "{}", lang::current().setting_data.append),
+            ImportMode::Replace => write!(f, "{}", lang::current().setting_data.replace),
+        }
+    }
 }

@@ -44,10 +44,11 @@ pub(crate) fn view(
                 }
                 state::SettingTab::Data => {
                     setting::data::view(ui,
-                        &state.config,
+                        &mut state.config,
                         pending_actions,
                         &state.solythm,
                         &mut state.setting_token.remove_all,
+                        &mut state.setting_token.import_mode,
                     )
                 }
                 state::SettingTab::About => {
@@ -74,6 +75,14 @@ pub(crate) fn view(
                 &state.config,
                 &mut state.setting_token.remove_all,
                 pending_actions,
+            );
+        }
+
+        // エラーメッセージを描画
+        if state.error_token.open {
+            modal::error(
+                ui.ctx(),
+                &mut state.error_token,
             );
         }
 

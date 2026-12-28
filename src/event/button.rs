@@ -9,6 +9,8 @@ pub(crate) fn setting_open(
 ) {
     // タブを初期化
     setting_token.tab = state::SettingTab::General;
+    // インポート方式を初期化
+    setting_token.import_mode = state::ImportMode::Append;
 
     // 設定ウィンドウの表示位置を設定
     setting_token.pos = pos;
