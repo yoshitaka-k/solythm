@@ -58,6 +58,13 @@ impl Solythm {
         self.import.length
     }
 
+    /// 指定した日付がリセット日かどうかを取得
+    /// * `date` - 日付
+    /// * `return` - リセット日かどうか
+    pub fn is_lythm_date(&self, date: &jiff::civil::Date) -> bool {
+        self.lythms.iter().any(|lythm| lythm.reset_date == *date)
+    }
+
     /// リセット日と気持ちよさ指数を保存
     /// * `date` - リセット日
     /// * `score` - 気持ちよさ指数

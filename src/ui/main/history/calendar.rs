@@ -1,5 +1,5 @@
 use crate::BASE_COLOR;
-use crate::{model, config, solythm, ui};
+use crate::{config, solythm, ui};
 use crate::ui::assets;
 
 /// カレンダーを表示
@@ -9,7 +9,7 @@ pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
     date: &mut jiff::civil::Date,
-    lythms: &Vec<model::Solythm>,
+    solythm: &solythm::Solythm,
 ) {
     let days = solythm::make_calendar_days(date.year(), date.month());
 
@@ -28,7 +28,7 @@ pub(crate) fn view(
         ui.end_row();
 
         for (index, day) in days.iter().enumerate() {
-            let response = day_button_style(ui, &config, day, date, lythms);
+            let response = day_button_style(ui, &config, day, date, &solythm);
 
             // 日付ボタンがクリックされた場合、日付を更新する
             if response.clicked() {
@@ -47,13 +47,15 @@ pub(crate) fn view(
 /// * `ui` - UI
 /// * `state` - 選択している日付の状態
 /// * `day` - 日付
+/// * `date` - 選択している日付
+/// * `solythm` - リセット日の一覧
 /// * `return` - 日付ボタンのレスポンス
 fn day_button_style(
     ui: &mut egui::Ui,
     config: &config::Config,
     day: &solythm::DayState,
     date: &mut jiff::civil::Date,
-    lythms: &Vec<model::Solythm>,
+    solythm: &solythm::Solythm,
 ) -> egui::Response {
     let label = if day.current_month {
         if day.date == *date {
@@ -68,13 +70,34 @@ fn day_button_style(
             .color(ui.visuals().weak_text_color())
     };
 
+    let fill_color = assets::history_day_button_color(config);
+
     let button = if day.date == *date {
-        egui::Button::new(label)
-            .fill(BASE_COLOR)
-    } else if let Some(_lythm) = lythms.iter().find(|lythm| lythm.reset_date == day.date) {
-        egui::Button::new(label)
-            .fill(assets::history_day_button_color(config))
+        // 選択された日付の背景色を設定
+        if solythm.is_lythm_date(&day.date) {
+            // 選択された日付で、リセット日の場合は枠線と背景色を表示
+            egui::Button::new(label)
+                .stroke(egui::Stroke::new(1.0, BASE_COLOR))
+                .fill(fill_color)
+        } else {
+            // 選択された日付で、リセット日でない場合は枠線だけを表示
+            egui::Button::new(label)
+                .stroke(egui::Stroke::new(1.0, BASE_COLOR))
+                .fill(egui::Color32::TRANSPARENT)
+        }
+    } else if solythm.is_lythm_date(&day.date) {
+        // リセット日の背景色を設定
+        if day.current_month {
+            // 選択されている年月の背景色を設定
+            egui::Button::new(label)
+                .fill(fill_color)
+        } else {
+            // 選択されている年月でない背景色を設定
+            egui::Button::new(label)
+                .fill(fill_color.lerp_to_gamma(assets::panel_color(config), 0.5))
+        }
     } else {
+        // それ以外の場合は背景色を透明にする
         egui::Button::new(label)
             .fill(egui::Color32::TRANSPARENT)
     };

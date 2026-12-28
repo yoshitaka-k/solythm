@@ -24,7 +24,7 @@ pub(crate) fn view(
     ui.add_space(4.0);
 
     // カレンダーを表示
-    history::calendar_view(ui, &config, &mut main_state.date, solythm.lythms());
+    history::calendar_view(ui, &config, &mut main_state.date, solythm);
 
     ui.separator();
 

@@ -22,6 +22,17 @@ pub(crate) fn tab_selected_color(config: &config::Config) -> egui::Color32 {
     }
 }
 
+/// パネルの背景色を取得
+/// * `config` - 設定
+/// * `return` - パネルの背景色
+pub(crate) fn panel_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_MODE_PANEL_COLOR
+    } else {
+        color::LIGHT_MODE_PANEL_COLOR
+    }
+}
+
 /// 履歴画面の日付ボタンの背景色を取得
 /// * `ui` - UI
 /// * `return` - 履歴画面の日付ボタンの背景色
