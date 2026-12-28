@@ -107,7 +107,6 @@ impl Solythm {
         path: PathBuf,
         mode: state::ImportMode,
     ) -> error::Result<bool> {
-        log::info!("Importing solythm from: {}", path.display());
         let mut imports: Vec<(jiff::civil::Date, String)> = Vec::new();
 
         let mut icalendar = icalendar::ICalendar::new(path);
@@ -151,22 +150,16 @@ impl Solythm {
 
         // インポート方式が置換の場合はすべてのデータを削除
         if mode == state::ImportMode::Replace {
-            log::info!("Replacing all data");
             self.remove_all()?;
         }
 
-        let imported_length = imports.len();
-
         // 取り込み対象がある場合は保存を行う
-        for (date, summary) in imports {
-            log::info!("Date: {}, Summary: {}", date, summary);
+        for (date, _) in imports {
             self.save(&date.to_string(), state::DEFAULT_SCORE)?;
         }
 
         // 再読み込み
         self.reload()?;
-
-        log::info!("Imported length: {}", imported_length);
 
         Ok(true)
     }
