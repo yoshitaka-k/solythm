@@ -99,7 +99,7 @@ impl eframe::App for Render {
         self.input_events(ui);
 
         // ファイル一覧のアクションを処理
-        self.process_pending_actions(ui);
+        self.process_actions(ui);
 
         // メインウィンドウを表示
         ui::draw(
@@ -128,12 +128,12 @@ impl Render {
 
     /// 処理予約されたアクションを処理
     /// * `ui` - UI
-    fn process_pending_actions(&mut self, ui: &egui::Ui) {
+    fn process_actions(&mut self, ui: &egui::Ui) {
         // 処理予約されたアクションを取り出して空にする
-        let mut pending_actions = std::mem::take(&mut self.main_actions);
+        let mut actions = std::mem::take(&mut self.main_actions);
 
         // 取り出されたアクションを処理
-        for action in pending_actions.drain(..) {
+        for action in actions.drain(..) {
             if let Err(e) = event::main_handle(&mut self.state, &mut self.jobs, action) {
                 log::error!("Error processing action: {}", e);
                 self.state.error_token.open = true;
@@ -145,8 +145,8 @@ impl Render {
         }
 
         // 設定ウィンドウの処理予約されたアクションを処理する
-        let mut pending_actions = std::mem::take(&mut self.setting_actions);
-        for action in pending_actions.drain(..) {
+        let mut actions = std::mem::take(&mut self.setting_actions);
+        for action in actions.drain(..) {
             if let Err(e) = event::setting_handle(&mut self.state, &mut self.jobs, action) {
                 log::error!("Error processing action: {}", e);
                 self.state.setting_token.error.open = true;

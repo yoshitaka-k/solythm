@@ -6,12 +6,12 @@ use crate::ui::assets::{self, size, svg};
 /// * `ctx` - コンテキスト
 /// * `config` - 設定
 /// * `remove_token` - 削除確認モーダルを表示するためのトークン
-/// * `pending_actions` - 処理予約されたアクション
+/// * `main_actions` - 処理予約されたアクション
 pub(crate) fn remove(
     ctx: &egui::Context,
     config: &config::Config,
     remove_token: &mut state::RemoveToken,
-    pending_actions: &mut Vec<event::MainAction>,
+    main_actions: &mut Vec<event::MainAction>,
 ) {
     let Some(record_id) = remove_token.id else {
         return;
@@ -42,7 +42,7 @@ pub(crate) fn remove(
                 .fill(assets::remove_button_color(config));
 
             if ui.add(button).clicked() {
-                pending_actions.push(event::MainAction::RemoveRecord(record_id));
+                main_actions.push(event::MainAction::RemoveRecord(record_id));
                 remove_token.open = false;
                 remove_token.id = None;
             }

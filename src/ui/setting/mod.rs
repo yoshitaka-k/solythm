@@ -37,12 +37,12 @@ fn header_panel(
 /// * `ui` - UI
 /// * `icon` - アイコン
 /// * `label` - ラベル
-/// * `pending_actions` - 未処理のアクション
+/// * `setting_actions` - 処理予約されたアクション
 fn about_header_panel(
     ui: &mut egui::Ui,
     icon: egui::ImageSource<'static>,
     label: &str,
-    pending_actions: &mut Vec<event::SettingAction>,
+    setting_actions: &mut Vec<event::SettingAction>,
 ) {
     ui.horizontal(|ui| {
         header_panel(ui, icon, label);
@@ -50,7 +50,7 @@ fn about_header_panel(
         // アップデート確認ボタン
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             if ui.button(lang::current().setting_about.check_for_updates).clicked() {
-                pending_actions.push(event::SettingAction::CheckForUpdate);
+                setting_actions.push(event::SettingAction::CheckForUpdate);
             }
         });
     });

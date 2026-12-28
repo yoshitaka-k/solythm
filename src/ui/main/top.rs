@@ -4,10 +4,10 @@ use crate::ui::assets::{size, svg};
 /// トップメニューバーを描画
 /// * `ui` - UI
 /// * `state` - アプリケーションの状態
-/// * `pending_actions` - 待機中のアクション
+/// * `main_actions` - 処理予約されたアクション
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::MainAction>,
+    main_actions: &mut Vec<event::MainAction>,
 ) {
     let style = ui::panel_bar_style(ui, ui::TOP_PANEL_INNER_MARGIN);
 
@@ -29,7 +29,7 @@ pub(crate) fn view(
                     let pos = ui.ctx().input(|input| {
                         input.viewport().outer_rect.map(|rect| rect.min)
                     });
-                    pending_actions.push(event::MainAction::SettingOpen(pos));
+                    main_actions.push(event::MainAction::SettingOpen(pos));
                 }
             },
         );

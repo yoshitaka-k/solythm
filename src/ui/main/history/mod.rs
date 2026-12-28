@@ -11,11 +11,11 @@ use crate::ui::assets::{size, svg};
 
 /// 上部バーを描画する
 /// * `ui` - ウィジェットのUI
-/// * `pending_actions` - 処理予約されたアクション
+/// * `main_actions` - 処理予約されたアクション
 /// * `date` - 選択している日付
 fn calendar_topbar_view(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::MainAction>,
+    main_actions: &mut Vec<event::MainAction>,
     date: &mut jiff::civil::Date,
 ) {
     let prev_button = ui::icon_button(ui, svg::KEYBOARD_ARROW_LEFT);
@@ -45,7 +45,7 @@ fn calendar_topbar_view(
         let response = ui.add(prev_button)
             .on_hover_text("Previous month");
         if response.clicked() {
-            pending_actions.push(event::MainAction::MoveMonth {
+            main_actions.push(event::MainAction::MoveMonth {
                 direction: event::MonthDirection::Prev
             });
         }
@@ -58,7 +58,7 @@ fn calendar_topbar_view(
         let response = ui.add(next_button)
             .on_hover_text("Next month");
         if response.clicked() {
-            pending_actions.push(event::MainAction::MoveMonth {
+            main_actions.push(event::MainAction::MoveMonth {
                 direction: event::MonthDirection::Next
             });
         }

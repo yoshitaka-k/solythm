@@ -4,14 +4,14 @@ use crate::ui::main::history;
 /// 履歴画面を表示
 /// * `ui` - UI
 /// * `config` - 設定
-/// * `pending_actions` - 処理予約されたアクション
+/// * `main_actions` - 処理予約されたアクション
 /// * `solythm` - リズム
 /// * `main_state` - メイン画面の状態
 /// * `remove_token` - 削除モーダルの状態
 pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,
-    pending_actions: &mut Vec<event::MainAction>,
+    main_actions: &mut Vec<event::MainAction>,
     solythm: &mut solythm::Solythm,
     main_state: &mut state::MainState,
     remove_token: &mut state::RemoveToken,
@@ -19,7 +19,7 @@ pub(crate) fn view(
     ui.add_space(4.0);
 
     // 上部バーを表示
-    history::calendar_topbar_view(ui, pending_actions, &mut main_state.date);
+    history::calendar_topbar_view(ui, main_actions, &mut main_state.date);
 
     ui.add_space(4.0);
 

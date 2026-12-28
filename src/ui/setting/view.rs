@@ -7,7 +7,7 @@ use crate::ui::{setting, modal};
 pub(crate) fn view(
     ctx: &egui::Context,
     state: &mut state::State,
-    pending_actions: &mut Vec<event::SettingAction>,
+    setting_actions: &mut Vec<event::SettingAction>,
 ) {
     let window_id = egui::ViewportId::from_hash_of(ui::SETTING_WINDOW_ID);
 
@@ -45,24 +45,24 @@ pub(crate) fn view(
                 state::SettingTab::Data => {
                     setting::data::view(ui,
                         &mut state.config,
-                        pending_actions,
+                        setting_actions,
                         &state.solythm,
                         &mut state.setting_token.remove_all,
                         &mut state.setting_token.import_mode,
                     )
                 }
                 state::SettingTab::About => {
-                    setting::about::view(ui, pending_actions)
+                    setting::about::view(ui, setting_actions)
                 }
             }
         });
 
         // Command + W キーが押されたら閉じる
-        input::command_w(ui, pending_actions);
+        input::command_w(ui, setting_actions);
 
         // ウィンドウの閉じるボタンが押されたら閉じる
         if ui.input(|input| input.viewport().close_requested()) {
-            pending_actions.push(event::SettingAction::SettingClose);
+            setting_actions.push(event::SettingAction::SettingClose);
         }
 
         // すべての登録日付を削除モーダルを表示
@@ -74,7 +74,7 @@ pub(crate) fn view(
                 ctx,
                 &state.config,
                 &mut state.setting_token.remove_all,
-                pending_actions,
+                setting_actions,
             );
         }
 

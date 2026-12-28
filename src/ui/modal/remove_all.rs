@@ -12,12 +12,12 @@ use crate::ui::assets::{self, size, svg};
 /// * `ctx` - コンテキスト
 /// * `config` - 設定
 /// * `remove_all_step` - 削除モーダルのステップ
-/// * `pending_actions` - 処理予約されたアクション
+/// * `setting_actions` - 処理予約されたアクション
 pub(crate) fn remove_all(
     ctx: &egui::Context,
     config: &config::Config,
     remove_all_step: &mut state::RemoveAllStep,
-    pending_actions: &mut Vec<event::SettingAction>,
+    setting_actions: &mut Vec<event::SettingAction>,
 ) {
     // モーダルを表示
     let modal = egui::Modal::new(egui::Id::new(ui::REMOVE_MODAL_ID)).show(ctx, |ui| {
@@ -67,7 +67,7 @@ pub(crate) fn remove_all(
             if ui.add(button).clicked() {
                 match remove_all_step {
                     state::RemoveAllStep::Confirm => {
-                        pending_actions.push(event::SettingAction::RemoveAll);
+                        setting_actions.push(event::SettingAction::RemoveAll);
                         *remove_all_step = state::RemoveAllStep::Completed;
                     }
                     state::RemoveAllStep::Completed => {

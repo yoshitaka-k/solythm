@@ -5,18 +5,18 @@ use crate::ui::assets::{size, svg};
 
 /// バージョンを表示
 /// * `ui` - UI
-/// * `pending_actions` - 処理予約
+/// * `setting_actions` - 処理予約されたアクション
 /// * `is_update_check` - アップデート確認ボタンを表示するかどうか
 pub(crate) fn view(
     ui: &mut egui::Ui,
-    pending_actions: &mut Vec<event::SettingAction>,
+    setting_actions: &mut Vec<event::SettingAction>,
 ) {
     // アプリ情報のヘッダーパネルを表示
     setting::about_header_panel(
         ui,
         svg::INFO,
         lang::current().setting_about.about,
-        pending_actions,
+        setting_actions,
     );
 
     ui.separator();

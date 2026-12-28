@@ -3,11 +3,11 @@ use crate::ui::main::{lythm, history};
 
 /// 中央パネルを表示
 /// * `ui` - UI
-/// * `pending_actions` - 処理予約されたアクション
+/// * `main_actions` - 処理予約されたアクション
 pub(crate) fn view(
     ui: &mut egui::Ui,
     state: &mut state::State,
-    pending_actions: &mut Vec<event::MainAction>,
+    main_actions: &mut Vec<event::MainAction>,
 ) {
     let style = ui::panel_style(ui, ui::TOP_PANEL_INNER_MARGIN);
 
@@ -17,7 +17,7 @@ pub(crate) fn view(
         ui.columns(2, |column| {
             lythm::view(
                 &mut column[0],
-                pending_actions,
+                main_actions,
                 &state.solythm,
                 &mut state.main,
             );
@@ -25,7 +25,7 @@ pub(crate) fn view(
             history::view(
                 &mut column[1],
                 &state.config,
-                pending_actions,
+                main_actions,
                 &mut state.solythm,
                 &mut state.main,
                 &mut state.remove_token,
