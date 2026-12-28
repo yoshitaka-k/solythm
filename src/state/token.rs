@@ -41,7 +41,8 @@ pub(crate) struct SettingToken {
     pub tab: state::SettingTab,
     pub error: ErrorToken,
     pub update: update::UpdateToken,
-    pub remove_all: state::RemoveAllStep,
+    pub remove_step: state::RemoveAllStep,
+    pub import_step: state::ImportStep,
     pub import_mode: state::ImportMode,
 }
 impl SettingToken {
@@ -52,7 +53,8 @@ impl SettingToken {
             tab: state::SettingTab::General,
             error: ErrorToken::new(),
             update: update::UpdateToken::new(),
-            remove_all: state::RemoveAllStep::Close,
+            remove_step: state::RemoveAllStep::Close,
+            import_step: state::ImportStep::Close,
             import_mode: state::ImportMode::Append,
         }
     }

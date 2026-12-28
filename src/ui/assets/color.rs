@@ -26,6 +26,13 @@ pub(crate) const DARK_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(92, 
 /// 履歴画面の日付ボタンの背景色：ライトモードの履歴画面の日付ボタンの背景色
 pub(crate) const LIGHT_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(252, 162, 180);
 
+// インポートボタンの色
+
+/// インポートボタンの色：ダークモードのインポートボタンの色
+pub(crate) const DARK_IMPORT_BUTTON_COLOR: Color32 = Color32::from_rgb(80, 70, 180);
+/// インポートボタンの色：ライトモードのインポートボタンの色
+pub(crate) const LIGHT_IMPORT_BUTTON_COLOR: Color32 = Color32::from_rgb(80, 70, 180);
+
 // 削除ボタンの色
 
 /// 削除確認モーダルのボタンの色：ダークモードの削除確認モーダルのボタンの色

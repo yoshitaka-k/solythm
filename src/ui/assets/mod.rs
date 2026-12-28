@@ -33,6 +33,17 @@ pub(crate) fn history_day_button_color(config: &config::Config) -> egui::Color32
     }
 }
 
+/// インポートボタンの色を取得
+/// * `ui` - UI
+/// * `return` - インポートボタンの色
+pub(crate) fn import_button_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_IMPORT_BUTTON_COLOR
+    } else {
+        color::LIGHT_IMPORT_BUTTON_COLOR
+    }
+}
+
 /// 削除ボタンの色を取得
 /// * `ui` - UI
 /// * `return` - 削除ボタンの色

@@ -1,11 +1,18 @@
-use std::path::PathBuf;
+use std::path::Path;
 use crate::{state, config, error, model};
+
+#[derive(Default)]
+pub(crate) struct Import {
+    dates: Vec<jiff::civil::Date>,
+    length: usize,
+}
 
 /// Solythm を管理する構造体
 pub(crate) struct Solythm {
     db: model::Solythms,
     today: jiff::civil::Date,
     lythms: Vec<model::Solythm>,
+    import: Import,
 }
 
 impl Solythm {
@@ -18,6 +25,7 @@ impl Solythm {
             db,
             today: jiff::Zoned::now().date(),
             lythms,
+            import: Import::default(),
         }
     }
 
@@ -38,6 +46,12 @@ impl Solythm {
     /// * `return` - 指定した月のリセット日の数
     pub fn month_len(&self, month: i8) -> usize {
         self.lythms.iter().filter(|lythm| lythm.reset_date.month() == month).count()
+    }
+
+    /// インポート対象の数を取得
+    /// * `return` - インポート対象の数
+    pub fn imports_len(&self) -> usize {
+        self.import.length
     }
 
     /// リセット日と気持ちよさ指数を保存
@@ -102,14 +116,14 @@ impl Solythm {
     /// * `path` - インポートパス
     /// * `mode` - インポート方式
     /// * `return` - 成功したかどうか
-    pub fn import(&mut self,
+    pub fn import_confirm(&mut self,
         config: &config::Config,
-        path: PathBuf,
-        mode: state::ImportMode,
-    ) -> error::Result<bool> {
-        let mut imports: Vec<(jiff::civil::Date, String)> = Vec::new();
+        path: &Path,
+        mode: &state::ImportMode,
+    ) -> error::Result<()> {
+        self.import = Import::default();
 
-        let mut icalendar = icalendar::ICalendar::new(path);
+        let mut icalendar = icalendar::ICalendar::new(path.to_path_buf());
         let events = icalendar.parse();
         for event in events {
             // 取り込み対象のタイトルと一致しない場合はスキップ
@@ -128,34 +142,52 @@ impl Solythm {
                 (15, false) => parse_datetime(event.start().value(), event.start().timezone())?,
                 // 日付の形式が 16 桁（20261206T160000Z）の場合はUTC日時として取得
                 (16, true) => parse_datetime_utc(event.start().value())?,
-                // 日付の形式が不正な場合はエラーを返す
-                _ => return Err(error::SolythmError::import_error(format!("Invalid date format: {}", event.start().value()))),
+                // 日付の形式が不正な場合はスキップ
+                _ => continue,
             };
 
             // インポート方式が追加の場合は日付がすでに存在するかどうかをチェック
-            if mode == state::ImportMode::Append
+            if *mode == state::ImportMode::Append
                 && self.lythms.iter().any(|lythm| lythm.reset_date == date)
             {
                 continue;
             }
 
             // 取り込み対象を追加
-            imports.push((date, event.summary().to_string()));
+            self.import.dates.push(date);
         }
 
-        // 取り込み対象がない場合はエラーを返す
-        if imports.is_empty() {
-            return Err(error::SolythmError::import_error("No import target found".to_string()));
+        self.import.length = self.import.dates.len();
+
+        Ok(())
+    }
+
+    /// インポートを実行する
+    /// * `mode` - インポート方式
+    /// * `return` - 成功したかどうか
+    pub fn import_execute(&mut self,
+        mode: &state::ImportMode,
+    ) -> error::Result<bool> {
+        // 取り込み対象がない場合は何もしない
+        if self.import.dates.is_empty() {
+            return Ok(false);
         }
 
         // インポート方式が置換の場合はすべてのデータを削除
-        if mode == state::ImportMode::Replace {
+        if *mode == state::ImportMode::Replace {
             self.remove_all()?;
         }
 
         // 取り込み対象がある場合は保存を行う
-        for (date, _) in imports {
-            self.save(&date.to_string(), state::DEFAULT_SCORE)?;
+        let imports = std::mem::take(&mut self.import.dates);
+        for date in imports {
+            self.db.save(&date.to_string(), state::DEFAULT_SCORE).map_err(|e| {
+                if let Err(e) = self.reload() {
+                    log::error!("Failed to reload solythm: {}", e);
+                }
+                log::error!("Failed to save solythm: {}", e);
+                error::SolythmError::database_error(e.to_string())
+            })?;
         }
 
         // 再読み込み

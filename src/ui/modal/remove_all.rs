@@ -2,7 +2,7 @@ use crate::{state, lang, ui, event, config};
 use crate::ui::modal;
 use crate::ui::assets::{self, size, svg};
 
-/// 削除モーダルを表示
+/// 全ての登録日付の削除モーダルを表示
 ///
 /// 削除モーダルは以下のステップを持つ:
 /// * `Confirm` - 削除確認メッセージを表示
@@ -11,12 +11,12 @@ use crate::ui::assets::{self, size, svg};
 ///
 /// * `ctx` - コンテキスト
 /// * `config` - 設定
-/// * `remove_all_step` - 削除モーダルのステップ
+/// * `remove_step` - 削除モーダルのステップ
 /// * `setting_actions` - 処理予約されたアクション
 pub(crate) fn remove_all(
     ctx: &egui::Context,
     config: &config::Config,
-    remove_all_step: &mut state::RemoveAllStep,
+    remove_step: &mut state::RemoveAllStep,
     setting_actions: &mut Vec<event::SettingAction>,
 ) {
     // モーダルを表示
@@ -26,7 +26,7 @@ pub(crate) fn remove_all(
         // 見出し部分
         ui.horizontal(|ui| {
             ui.add(modal::heading_icon(svg::CLEAR_ALL, size::MODAL_ICON_SIZE, egui::Color32::RED));
-            ui.heading(match remove_all_step {
+            ui.heading(match remove_step {
                 state::RemoveAllStep::Confirm => lang::current().modal_remove_all.confirm_heading,
                 state::RemoveAllStep::Completed => lang::current().modal_remove_all.completed_heading,
                 state::RemoveAllStep::Close => return,
@@ -38,13 +38,12 @@ pub(crate) fn remove_all(
         ui.add_space(ui::MODAL_SPACING);
 
         // 削除確認メッセージを表示
-        match remove_all_step {
+        match remove_step {
             state::RemoveAllStep::Confirm => {
                 ui.label(lang::current().modal_remove_all.confirm_message)
             }
             state::RemoveAllStep::Completed => {
-                // 確認メッセージと完了メッセージで行数が違うから改行を追加
-                ui.label(format!("{}\n", lang::current().modal_remove_all.completed_message))
+                ui.label(lang::current().modal_remove_all.completed_message)
             }
             state::RemoveAllStep::Close => return,
         };
@@ -53,7 +52,7 @@ pub(crate) fn remove_all(
 
         // 削除ボタンを表示
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            let button = match remove_all_step {
+            let button = match remove_step {
                 state::RemoveAllStep::Confirm => {
                     egui::Button::new(lang::current().modal_remove_all.confirm_button)
                         .fill(assets::remove_button_color(config))
@@ -65,13 +64,13 @@ pub(crate) fn remove_all(
             };
 
             if ui.add(button).clicked() {
-                match remove_all_step {
+                match remove_step {
                     state::RemoveAllStep::Confirm => {
                         setting_actions.push(event::SettingAction::RemoveAll);
-                        *remove_all_step = state::RemoveAllStep::Completed;
+                        *remove_step = state::RemoveAllStep::Completed;
                     }
                     state::RemoveAllStep::Completed => {
-                        *remove_all_step = state::RemoveAllStep::Close;
+                        *remove_step = state::RemoveAllStep::Close;
                     }
                     state::RemoveAllStep::Close => unreachable!(),
                 }
@@ -81,6 +80,6 @@ pub(crate) fn remove_all(
 
     // モーダルを閉じたらモーダルを非表示にする
     if modal.should_close() {
-        *remove_all_step = state::RemoveAllStep::Close;
+        *remove_step = state::RemoveAllStep::Close;
     }
 }

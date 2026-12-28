@@ -45,9 +45,9 @@ pub(crate) fn view(
                 .add_filter("ics file", &["ics"])
                 .pick_file()
         {
-            setting_actions.push(event::SettingAction::Import {
+            setting_actions.push(event::SettingAction::ImportConfirm {
                 path: path.to_path_buf(),
-                mode: import_mode.clone(),
+                mode: *import_mode,
             });
         }
     });

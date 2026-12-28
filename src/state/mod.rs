@@ -7,6 +7,7 @@ pub(crate) use token::SettingToken;
 pub(crate) use screen::MainState;
 pub(crate) use screen::RemoveAllStep;
 pub(crate) use screen::ImportMode;
+pub(crate) use screen::ImportStep;
 
 use crate::{config, lang, solythm, update};
 

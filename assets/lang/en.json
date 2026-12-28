@@ -58,12 +58,24 @@
       "message": "Are you sure you want to remove this date's solythm?",
       "button": "Remove"
     },
+    "modal_import": {
+      "confirm_heading": "Import",
+      "append_message": "{length} dates found.\nAppend these dates to your existing records?",
+      "replace_message": "{length} dates found.\nThis will remove all existing records and replace them. Continue?",
+      "append_button": "Append",
+      "replace_button": "Replace",
+      "completed_heading": "Import",
+      "completed_message": "Imported {length} dates.\n",
+      "not_found_heading": "Import",
+      "not_found_message": "No new dates found.",
+      "close_button": "Close"
+    },
     "modal_remove_all": {
       "confirm_heading": "Remove All Records",
       "confirm_message": "Are you sure you want to remove all registered dates?",
       "confirm_button": "Remove All",
       "completed_heading": "Remove All Records",
-      "completed_message": "All registered dates have been removed.",
+      "completed_message": "All registered dates have been removed.\n",
       "completed_button": "Close"
     },
     "modal_error": {

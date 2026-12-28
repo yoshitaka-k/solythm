@@ -47,7 +47,7 @@ pub(crate) fn view(
                         &mut state.config,
                         setting_actions,
                         &state.solythm,
-                        &mut state.setting_token.remove_all,
+                        &mut state.setting_token.remove_step,
                         &mut state.setting_token.import_mode,
                     )
                 }
@@ -65,15 +65,31 @@ pub(crate) fn view(
             setting_actions.push(event::SettingAction::SettingClose);
         }
 
+        // インポートモーダルを表示
+        if matches!(
+            state.setting_token.import_step,
+            state::ImportStep::Confirm { mode: _ }
+            | state::ImportStep::Completed
+            | state::ImportStep::NotFound
+        ) {
+            modal::import(
+                ctx,
+                &state.config,
+                &state.solythm,
+                &mut state.setting_token.import_step,
+                setting_actions,
+            );
+        }
+
         // すべての登録日付を削除モーダルを表示
         if matches!(
-            state.setting_token.remove_all,
+            state.setting_token.remove_step,
             state::RemoveAllStep::Confirm | state::RemoveAllStep::Completed
         ) {
             modal::remove_all(
                 ctx,
                 &state.config,
-                &mut state.setting_token.remove_all,
+                &mut state.setting_token.remove_step,
                 setting_actions,
             );
         }

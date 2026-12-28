@@ -58,12 +58,24 @@
       "message": "この日付のソリズムを削除してもよろしいですか？",
       "button": "削除"
     },
+    "modal_import": {
+      "confirm_heading": "インポート",
+      "append_message": "{length}件の日付が見つかりました。\n新しい日付を追記しますか？",
+      "replace_message": "{length}件の日付が見つかりました。\nすべての登録日付を削除して置き換えますか？",
+      "append_button": "追記する",
+      "replace_button": "置換する",
+      "completed_heading": "インポート",
+      "completed_message": "{length}件の日付をインポートしました。\n",
+      "not_found_heading": "インポート",
+      "not_found_message": "新しく追加する日付が見つかりませんでした。",
+      "close_button": "閉じる"
+    },
     "modal_remove_all": {
       "confirm_heading": "すべての登録日付を削除",
       "confirm_message": "すべての登録日付を削除してもよろしいですか？",
       "confirm_button": "すべて削除",
       "completed_heading": "すべての登録日付を削除",
-      "completed_message": "すべての登録日付を削除しました。",
+      "completed_message": "すべての登録日付を削除しました。\n",
       "completed_button": "閉じる"
     },
     "modal_error": {

@@ -4,8 +4,8 @@ pub(crate) mod input;
 
 pub(crate) use handler::{main_handle, setting_handle};
 
-use crate::state;
 use std::path::PathBuf;
+use crate::state;
 
 /// メインウィンドウのイベントアクション
 pub(crate) enum MainAction {
@@ -19,7 +19,8 @@ pub(crate) enum SettingAction {
     SettingClose,
     CheckForUpdate,
     RemoveAll,
-    Import { path: PathBuf, mode: state::ImportMode },
+    ImportConfirm { path: PathBuf, mode: state::ImportMode },
+    ImportExecute { mode: state::ImportMode },
 }
 
 /// 月を移動する方向

@@ -25,8 +25,17 @@ pub(crate) enum RemoveAllStep {
     Completed,
 }
 
+/// インポート確認モーダルを表示するための状態
+#[derive(Debug)]
+pub(crate) enum ImportStep {
+    Close,
+    Confirm { mode: ImportMode },
+    Completed,
+    NotFound,
+}
+
 /// インポート方式を選択するための状態
-#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) enum ImportMode {
     Append,
     Replace,

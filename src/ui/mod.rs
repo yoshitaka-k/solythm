@@ -28,6 +28,8 @@ const UPDATE_MODAL_ID: &str = "update_modal";
 const HISTORY_DETAIL_ID: &str = "history_detail";
 /// 削除確認モーダルのID
 const REMOVE_MODAL_ID: &str = "remove_modal";
+/// インポートモーダルのID
+const IMPORT_MODAL_ID: &str = "import_modal";
 
 // メインウィンドウの const
 
@@ -102,6 +104,11 @@ const MODAL_WIDTH: f32 = 300.0;
 const MODAL_SPACING: f32 = 8.0;
 /// モーダルラベルの幅
 const MODAL_LABEL_WIDTH: f32 = 130.0;
+
+// インポートモーダルの const
+
+/// インポートモーダルの幅
+const IMPORT_MODAL_WIDTH: f32 = 260.0;
 
 // 削除確認モーダルの const
 

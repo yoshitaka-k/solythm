@@ -60,6 +60,9 @@ pub(crate) fn setting_handle(
     match action {
         // 設定ウィンドウを閉じる
         event::SettingAction::SettingClose => {
+            state.setting_token.import_step = state::ImportStep::Close;
+            state.setting_token.remove_step = state::RemoveAllStep::Close;
+
             state.setting_token.open = false;
             Ok(())
         },
@@ -69,21 +72,41 @@ pub(crate) fn setting_handle(
             Ok(())
         }
         // インポートボタンが押されたらインポートを行う
-        event::SettingAction::Import { path, mode } => {
-            if let Err(e) = state.solythm.import(&state.config, path, mode) {
+        event::SettingAction::ImportConfirm { path, mode } => {
+            // インポートの準備を行う
+            if let Err(e) = state.solythm.import_confirm(&state.config, &path, &mode) {
                 log::error!("Failed to import solythm: {}", e);
+                state.setting_token.import_step = state::ImportStep::Close;
                 return Err(e);
             }
+            // インポート確認モーダルを表示
+            if state.solythm.imports_len() == 0 {
+                state.setting_token.import_step = state::ImportStep::NotFound;
+            } else {
+                state.setting_token.import_step = state::ImportStep::Confirm { mode: mode };
+            }
+
+            Ok(())
+        }
+        // インポートを実行
+        event::SettingAction::ImportExecute { mode } => {
+            if let Err(e) = state.solythm.import_execute(&mode) {
+                log::error!("Failed to import solythm: {}", e);
+                state.setting_token.import_step = state::ImportStep::Close;
+                return Err(e);
+            }
+            // インポート完了モーダルを表示
+            state.setting_token.import_step = state::ImportStep::Completed;
             Ok(())
         }
         // すべてのデータを削除
         event::SettingAction::RemoveAll => {
             if let Err(e) = state.solythm.remove_all() {
                 log::error!("Failed to remove all solythm: {}", e);
-                state.setting_token.remove_all = state::RemoveAllStep::Close;
+                state.setting_token.remove_step = state::RemoveAllStep::Close;
                 return Err(e);
             }
-            state.setting_token.remove_all = state::RemoveAllStep::Completed;
+            state.setting_token.remove_step = state::RemoveAllStep::Completed;
             Ok(())
         }
     }
