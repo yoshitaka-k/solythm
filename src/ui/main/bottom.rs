@@ -44,7 +44,7 @@ pub(crate) fn view(
 
                 // 選択されている月のリセット日の数を描画
                 labeled_value(ui,
-                    &month_label(state.date.month()),
+                    &format!("{}{}", lang::month(state.date.month()), lang::current().main_bottom.month),
                     &solythm.month_len(state.date.year(), state.date.month()).to_string(),
                     BASE_COLOR,
                     None,
@@ -55,17 +55,6 @@ pub(crate) fn view(
             }
         );
     });
-}
-
-/// 月のラベルを取得
-/// * `month` - 月
-/// * `return` - 月のラベル
-fn month_label(month: i8) -> String {
-    if lang::current().code == "ja" {
-        format!("{}{}", month, lang::current().main_bottom.month)
-    } else {
-        solythm::month_name(month).to_string()
-    }
 }
 
 /// ラベル付き値を描画

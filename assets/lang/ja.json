@@ -2,6 +2,29 @@
   "code": "ja",
   "name": "日本語",
   "labels": {
+    "week": {
+      "sun": "日",
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土"
+    },
+    "month": {
+      "jan": "01",
+      "feb": "02",
+      "mar": "03",
+      "apr": "04",
+      "may": "05",
+      "jun": "06",
+      "jul": "07",
+      "aug": "08",
+      "sep": "09",
+      "oct": "10",
+      "nov": "11",
+      "dec": "12"
+    },
     "main": {
       "lythm": "Lythm",
       "history": "History"
@@ -23,13 +46,6 @@
     },
     "main_history": {
       "today": "今日",
-      "sun": "日",
-      "mon": "月",
-      "tue": "火",
-      "wed": "水",
-      "thu": "木",
-      "fri": "金",
-      "sat": "土",
       "remove": "削除"
     },
     "setting": {

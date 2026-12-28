@@ -1,5 +1,5 @@
 use crate::BASE_COLOR;
-use crate::{config, solythm, ui};
+use crate::{config, lang, solythm, ui};
 use crate::ui::assets;
 
 /// カレンダーを表示
@@ -19,7 +19,7 @@ pub(crate) fn view(
         .striped(true);
 
     grid.show(ui, |ui| {
-        for week in ui::week_names().iter() {
+        for week in lang::week_names().iter() {
             ui.add_sized(
                 ui::DAY_BUTTON_SIZE,
                 egui::Label::new(*week)

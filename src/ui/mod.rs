@@ -264,10 +264,3 @@ fn panel_fill_color(ui: &egui::Ui, is_bar: bool) -> egui::Color32 {
         }
     }
 }
-
-/// 曜日の名前を返す
-/// * `return` - 日曜始まりの曜日の名前ベクタ
-fn week_names() -> [&'static str; WEEK_DAYS] {
-    let weeks = &lang::current().main_history;
-    [weeks.sun, weeks.mon, weeks.tue, weeks.wed, weeks.thu, weeks.fri, weeks.sat]
-}

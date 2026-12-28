@@ -56,24 +56,3 @@ pub(crate) fn make_calendar_days(
 
     days
 }
-
-/// 月の略称を取得
-/// * `month` - 月 (1-12)
-/// * `return` - 月の略称
-pub(crate) fn month_name(month: i8) -> &'static str {
-    match month {
-        1 => "Jan",
-        2 => "Feb",
-        3 => "Mar",
-        4 => "Apr",
-        5 => "May",
-        6 => "Jun",
-        7 => "Jul",
-        8 => "Aug",
-        9 => "Sep",
-        10 => "Oct",
-        11 => "Nov",
-        12 => "Dec",
-        _ => panic!("Invalid month: {}", month),
-    }
-}

@@ -51,7 +51,7 @@ fn calendar_topbar_view(
         }
 
         // 月を表示
-        let label = format!("{:04}/{:02}", date.year(), date.month());
+        let label = format!("{:04}/{}", date.year(), lang::month(date.month()));
         ui.label(egui::RichText::new(label).size(size::HISTORY_TOPBAR_TEXT_SIZE));
 
         // 次月ボタンを描画
