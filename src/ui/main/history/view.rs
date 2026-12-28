@@ -3,6 +3,11 @@ use crate::ui::main::history;
 
 /// 履歴画面を表示
 /// * `ui` - UI
+/// * `config` - 設定
+/// * `pending_actions` - 処理予約されたアクション
+/// * `solythm` - リズム
+/// * `main_state` - メイン画面の状態
+/// * `remove_token` - 削除モーダルの状態
 pub(crate) fn view(
     ui: &mut egui::Ui,
     config: &config::Config,

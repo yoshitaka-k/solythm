@@ -5,7 +5,8 @@ use crate::ui::main::{top, bottom, middle};
 /// メイン画面を描画
 /// * `ui` - UI
 /// * `state` - アプリケーションの状態
-/// * `pending_actions` - 待機中のアクション
+/// * `main_actions` - 処理予約されたアクション
+/// * `setting_actions` - 処理予約されたアクション
 pub(crate) fn view(
     ui: &mut egui::Ui,
     state: &mut state::State,
