@@ -3,7 +3,12 @@ use egui::Vec2;
 /// アプリアイコンのサイズ
 pub(crate) const APP_ICON_SIZE: f32 = 64.0;
 
-// 設定アイコンのサイズ
+// メイン画面のサイズ
+
+/// 下部バーのアイコンのサイズ
+pub(crate) const BOTTOM_ICON_SIZE: Vec2 = Vec2::new(16.0, 16.0);
+
+/// 設定アイコンのサイズ
 pub(crate) const SETTINGS_ICON_SIZE: f32 = 14.0;
 /// 設定ウィンドウ：トップアイコンのサイズ
 pub(crate) const SETTINGS_TOP_ICON_SIZE: f32 = 16.0;
@@ -12,11 +17,7 @@ pub(crate) const SETTINGS_TOP_ICON_SIZE: f32 = 16.0;
 pub(crate) const MODAL_ICON_SIZE: f32 = 20.0;
 
 /// ボタンアイコンのサイズ
-/// * `ICON_BUTTON_SIZE` - ボタンアイコンのサイズ
-pub(crate) const ICON_BUTTON_SIZE: Vec2 = Vec2::new(
-    24.0,
-    18.0,
-);
+pub(crate) const ICON_BUTTON_SIZE: Vec2 = Vec2::new(24.0, 18.0);
 
 // 履歴画面のサイズ
 

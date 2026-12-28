@@ -9,6 +9,11 @@
     "main_top": {
       "settings": "Settings"
     },
+    "main_bottom": {
+      "total": "Total",
+      "year": "",
+      "month": ""
+    },
     "main_lythm": {
       "lythm": "Lythm",
       "days": "days",

@@ -52,6 +52,15 @@ impl Solythm {
         }).count()
     }
 
+    /// 指定した年のリセット日の数を取得
+    /// * `year` - 年
+    /// * `return` - 指定した年のリセット日の数
+    pub fn year_len(&self, year: i16) -> usize {
+        self.lythms.iter().filter(|lythm| {
+            lythm.reset_date.year() == year
+        }).count()
+    }
+
     /// インポート対象の数を取得
     /// * `return` - インポート対象の数
     pub fn imports_len(&self) -> usize {

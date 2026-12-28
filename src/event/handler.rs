@@ -23,6 +23,8 @@ pub(crate) fn main_handle(
                 log::error!("Failed to save solythm: {}", e);
                 return Err(e);
             }
+            // 気持ちよさ指数をリセット
+            state.main.score = state::DEFAULT_SCORE;
             Ok(())
         }
         // 月を移動

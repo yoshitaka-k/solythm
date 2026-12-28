@@ -9,6 +9,11 @@
     "main_top": {
       "settings": "設定"
     },
+    "main_bottom": {
+      "total": "合計",
+      "year": "年",
+      "month": "月"
+    },
     "main_lythm": {
       "lythm": "今日で",
       "days": "日目",
