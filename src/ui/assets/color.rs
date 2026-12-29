@@ -14,10 +14,10 @@ pub(crate) const LIGHT_MODE_BAR_COLOR: Color32 = Color32::from_rgb(220, 225, 230
 
 // テキストの色
 
-/// ボタンのテキストの色：ダークモードのボタンのテキストの色
-pub(crate) const DARK_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(180);
-/// ボタンのテキストの色：ライトモードのボタンのテキストの色
-pub(crate) const LIGHT_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(230);
+/// 削除ボタンのテキストの色：ダークモードの削除ボタンのテキストの色
+pub(crate) const DARK_REMOVE_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(190);
+/// 削除ボタンのテキストの色：ライトモードの削除ボタンのテキストの色
+pub(crate) const LIGHT_REMOVE_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(240);
 
 // タブの選択時の背景色
 

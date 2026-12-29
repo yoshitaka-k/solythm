@@ -55,7 +55,7 @@ pub(crate) fn remove_all(
             let button = match remove_step {
                 state::RemoveAllStep::Confirm => {
                     let label = egui::RichText::new(lang::current().modal_remove_all.confirm_button)
-                        .color(assets::button_text_color(config));
+                        .color(assets::remove_button_text_color(config));
                     egui::Button::new(label)
                         .fill(assets::remove_button_color(config))
                 }

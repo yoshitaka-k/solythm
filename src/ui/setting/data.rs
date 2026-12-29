@@ -75,7 +75,7 @@ pub(crate) fn view(
             ui.add_space(if config.language() == "ja" { 200.0 } else { 220.0 });
 
             let label = egui::RichText::new(lang::current().setting_data.remove_all)
-                .color(assets::button_text_color(config));
+                .color(assets::remove_button_text_color(config));
             let button = egui::Button::new(label)
                 .fill(assets::remove_button_color(config));
 

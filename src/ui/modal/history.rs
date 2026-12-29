@@ -39,7 +39,7 @@ pub(crate) fn remove(
         // 削除ボタンを表示
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let label = egui::RichText::new(lang::current().modal_remove.button)
-                .color(assets::button_text_color(config));
+                .color(assets::remove_button_text_color(config));
             let button = egui::Button::new(label)
                 .fill(assets::remove_button_color(config));
 
