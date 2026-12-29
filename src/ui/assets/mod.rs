@@ -12,7 +12,7 @@ pub(crate) const APP_ICON: egui::ImageSource<'static> = svg::bytes_source(
 );
 
 /// タブの選択時の背景色を取得
-/// * `ui` - UI
+/// * `config` - 設定
 /// * `return` - タブの選択時の背景色
 pub(crate) fn tab_selected_color(config: &config::Config) -> egui::Color32 {
     if *config.theme() == ui::Theme::Dark {
@@ -34,7 +34,7 @@ pub(crate) fn panel_color(config: &config::Config) -> egui::Color32 {
 }
 
 /// 履歴画面の日付ボタンの背景色を取得
-/// * `ui` - UI
+/// * `config` - 設定
 /// * `return` - 履歴画面の日付ボタンの背景色
 pub(crate) fn history_day_button_color(config: &config::Config) -> egui::Color32 {
     if *config.theme() == ui::Theme::Dark {
@@ -45,7 +45,7 @@ pub(crate) fn history_day_button_color(config: &config::Config) -> egui::Color32
 }
 
 /// インポートボタンの色を取得
-/// * `ui` - UI
+/// * `config` - 設定
 /// * `return` - インポートボタンの色
 pub(crate) fn import_button_color(config: &config::Config) -> egui::Color32 {
     if *config.theme() == ui::Theme::Dark {
@@ -56,7 +56,7 @@ pub(crate) fn import_button_color(config: &config::Config) -> egui::Color32 {
 }
 
 /// 削除ボタンの色を取得
-/// * `ui` - UI
+/// * `config` - 設定
 /// * `return` - 削除ボタンの色
 pub(crate) fn remove_button_color(config: &config::Config) -> egui::Color32 {
     if *config.theme() == ui::Theme::Dark {
