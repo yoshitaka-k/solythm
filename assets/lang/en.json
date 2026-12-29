@@ -67,6 +67,8 @@
       "remove_all_disabled": "No records to remove",
       "import_summary": "Target Summary",
       "import_mode": "Import Mode",
+      "append_warning": "Keeps existing records and adds new dates.",
+      "replace_warning": "Replaces all existing records with imported dates.",
       "append": "Append",
       "replace": "Replace"
     },

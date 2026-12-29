@@ -65,3 +65,25 @@ pub(crate) fn remove_button_color(config: &config::Config) -> egui::Color32 {
         color::LIGHT_REMOVE_BUTTON_COLOR
     }
 }
+
+/// 情報アイコンの色
+/// * `config` - 設定
+/// * `return` - 情報アイコンの色
+pub(crate) fn info_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_INFO_COLOR
+    } else {
+        color::LIGHT_INFO_COLOR
+    }
+}
+
+/// 警告アイコンの色
+/// * `config` - 設定
+/// * `return` - 警告アイコンの色
+pub(crate) fn warning_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_WARNING_COLOR
+    } else {
+        color::LIGHT_WARNING_COLOR
+    }
+}

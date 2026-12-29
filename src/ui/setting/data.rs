@@ -35,6 +35,16 @@ pub(crate) fn view(
             ui.radio_value(import_mode, state::ImportMode::Replace, state::ImportMode::Replace.to_string());
         });
 
+        // 方式についての情報ノートまたは警告ノートを表示
+        match *import_mode {
+            state::ImportMode::Append => {
+                setting::info_note(ui, config, lang::current().setting_data.append_warning);
+            }
+            state::ImportMode::Replace => {
+                setting::warning_note(ui, config, lang::current().setting_data.replace_warning);
+            }
+        }
+
         ui.add_space(ui::ADD_SPACING);
         ui.separator();
         ui.add_space(ui::ADD_SPACING);

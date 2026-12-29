@@ -12,6 +12,10 @@ pub(crate) const BOTTOM_ICON_SIZE: Vec2 = Vec2::new(16.0, 16.0);
 pub(crate) const SETTINGS_ICON_SIZE: f32 = 14.0;
 /// 設定ウィンドウ：トップアイコンのサイズ
 pub(crate) const SETTINGS_TOP_ICON_SIZE: f32 = 16.0;
+/// 情報ノートアイコンのサイズ
+pub(crate) const INFO_ICON_SIZE: f32 = 14.0;
+/// 警告ノートアイコンのサイズ
+pub(crate) const WARNING_ICON_SIZE: f32 = 14.0;
 
 /// モーダルアイコンのサイズ
 pub(crate) const MODAL_ICON_SIZE: f32 = 20.0;

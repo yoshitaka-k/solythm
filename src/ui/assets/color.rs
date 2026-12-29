@@ -39,3 +39,17 @@ pub(crate) const LIGHT_IMPORT_BUTTON_COLOR: Color32 = Color32::from_rgb(80, 70, 
 pub(crate) const DARK_REMOVE_BUTTON_COLOR: Color32 = Color32::from_rgb(160, 50, 50);
 /// 削除確認モーダルのボタンの色：ライトモードの削除確認モーダルのボタンの色
 pub(crate) const LIGHT_REMOVE_BUTTON_COLOR: Color32 = Color32::from_rgb(160, 50, 50);
+
+// 情報アイコンの色
+
+/// 情報アイコンの色：ダークモードの情報アイコンの色
+pub(crate) const DARK_INFO_COLOR: Color32 = Color32::from_rgb(120, 170, 230);
+/// 情報アイコンの色：ライトモードの情報アイコンの色
+pub(crate) const LIGHT_INFO_COLOR: Color32 = Color32::from_rgb(50, 110, 190);
+
+// 警告アイコンの色
+
+/// 警告アイコンの色：ダークモードの警告アイコンの色
+pub(crate) const DARK_WARNING_COLOR: Color32 = Color32::from_rgb(210, 90, 90);
+/// 警告アイコンの色：ライトモードの警告アイコンの色
+pub(crate) const LIGHT_WARNING_COLOR: Color32 = Color32::from_rgb(190, 70, 70);

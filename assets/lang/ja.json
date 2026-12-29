@@ -67,6 +67,8 @@
       "remove_all_disabled": "削除する日付がありません",
       "import_summary": "対象タイトル",
       "import_mode": "インポート方式",
+      "append_warning": "既存の記録を残し、未登録の日付を追記します。",
+      "replace_warning": "すべての記録を削除し、取り込む日付で置き換えます。",
       "append": "追記",
       "replace": "置換"
     },
