@@ -26,12 +26,26 @@ pub(crate) const DARK_TAB_SELECTED_COLOR: Color32 = Color32::from_rgb(80, 70, 18
 /// タブの選択時の背景色：ライトモードのタブの選択時の背景色
 pub(crate) const LIGHT_TAB_SELECTED_COLOR: Color32 = Color32::from_rgb(180, 180, 255);
 
-// 履歴画面の日付ボタンの背景色
+// 日付ボタンのテキストの色
 
-/// 履歴画面の日付ボタンの背景色：ダークモードの履歴画面の日付ボタンの背景色
-pub(crate) const DARK_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(92, 35, 56);
-/// 履歴画面の日付ボタンの背景色：ライトモードの履歴画面の日付ボタンの背景色
-pub(crate) const LIGHT_HISTORY_DAY_BUTTON_COLOR: Color32 = Color32::from_rgb(252, 162, 180);
+/// 日付ボタンのテキストの色：ダークモードの日付ボタンのテキストの色
+pub(crate) const DARK_DAY_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(230);
+/// 日付ボタンのテキストの色：ライトモードの日付ボタンのテキストの色
+pub(crate) const LIGHT_DAY_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(20);
+
+// 日付ボタンの背景色
+
+/// 日付ボタンの背景色：ダークモードの日付ボタンの背景色
+pub(crate) const DARK_DAY_BUTTON_FILL_COLOR: Color32 = Color32::from_rgb(92, 35, 56);
+/// 日付ボタンの背景色：ライトモードの日付ボタンの背景色
+pub(crate) const LIGHT_DAY_BUTTON_FILL_COLOR: Color32 = Color32::from_rgb(252, 162, 180);
+
+// 日付ボタンのストロークの色
+
+/// 日付ボタンのストロークの色：ダークモードの日付ボタンのストロークの色
+pub(crate) const DARK_DAY_BUTTON_STROKE_COLOR: Color32 = Color32::from_gray(200);
+/// 日付ボタンのストロークの色：ライトモードの日付ボタンのストロークの色
+pub(crate) const LIGHT_DAY_BUTTON_STROKE_COLOR: Color32 = Color32::from_gray(80);
 
 // インポートボタンの色
 

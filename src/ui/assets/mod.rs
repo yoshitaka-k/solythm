@@ -33,14 +33,33 @@ pub(crate) fn panel_color(config: &config::Config) -> egui::Color32 {
     }
 }
 
+/// 日付ボタンの背景色を取得
+/// * `config` - 設定
+/// * `return` - 日付ボタンの背景色
+pub(crate) fn day_button_text_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_DAY_BUTTON_TEXT_COLOR
+    } else {
+        color::LIGHT_DAY_BUTTON_TEXT_COLOR
+    }
+}
+
 /// 履歴画面の日付ボタンの背景色を取得
 /// * `config` - 設定
 /// * `return` - 履歴画面の日付ボタンの背景色
-pub(crate) fn history_day_button_color(config: &config::Config) -> egui::Color32 {
+pub(crate) fn day_button_fill_color(config: &config::Config) -> egui::Color32 {
     if *config.theme() == ui::Theme::Dark {
-        color::DARK_HISTORY_DAY_BUTTON_COLOR
+        color::DARK_DAY_BUTTON_FILL_COLOR
     } else {
-        color::LIGHT_HISTORY_DAY_BUTTON_COLOR
+        color::LIGHT_DAY_BUTTON_FILL_COLOR
+    }
+}
+
+pub(crate) fn day_button_stroke_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_DAY_BUTTON_STROKE_COLOR
+    } else {
+        color::LIGHT_DAY_BUTTON_STROKE_COLOR
     }
 }
 

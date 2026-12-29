@@ -76,7 +76,7 @@ const GRID_SPACING: egui::Vec2 = egui::Vec2::new(
 /// 日付ボタンのサイズ
 const DAY_BUTTON_SIZE: egui::Vec2 = egui::Vec2::new(
     42.5, // ボタンの幅
-    20.0, // ボタンの高さ
+    22.0, // ボタンの高さ
 );
 
 /// 履歴画面：詳細の高さ

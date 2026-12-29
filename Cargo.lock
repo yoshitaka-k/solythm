@@ -3591,7 +3591,7 @@ dependencies = [
 
 [[package]]
 name = "solythm"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "date_picker",
  "eframe",
