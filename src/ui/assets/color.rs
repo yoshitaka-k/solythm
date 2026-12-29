@@ -12,6 +12,13 @@ pub(crate) const DARK_MODE_BAR_COLOR: Color32 = Color32::from_rgb(23, 28, 32);
 /// ライトモードの上下のバーの背景色
 pub(crate) const LIGHT_MODE_BAR_COLOR: Color32 = Color32::from_rgb(220, 225, 230);
 
+// テキストの色
+
+/// ボタンのテキストの色：ダークモードのボタンのテキストの色
+pub(crate) const DARK_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(180);
+/// ボタンのテキストの色：ライトモードのボタンのテキストの色
+pub(crate) const LIGHT_BUTTON_TEXT_COLOR: Color32 = Color32::from_gray(230);
+
 // タブの選択時の背景色
 
 /// タブの選択時の背景色：ダークモードのタブの選択時の背景色

@@ -74,7 +74,9 @@ pub(crate) fn view(
         ui.horizontal(|ui| {
             ui.add_space(if config.language() == "ja" { 200.0 } else { 220.0 });
 
-            let button = egui::Button::new(lang::current().setting_data.remove_all)
+            let label = egui::RichText::new(lang::current().setting_data.remove_all)
+                .color(assets::button_text_color(config));
+            let button = egui::Button::new(label)
                 .fill(assets::remove_button_color(config));
 
             if ui.add_enabled(solythm.len() > 0, button)

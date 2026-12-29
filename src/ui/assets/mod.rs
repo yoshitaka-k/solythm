@@ -55,6 +55,17 @@ pub(crate) fn import_button_color(config: &config::Config) -> egui::Color32 {
     }
 }
 
+/// ボタンのテキストの色を取得
+/// * `config` - 設定
+/// * `return` - ボタンのテキストの色
+pub(crate) fn button_text_color(config: &config::Config) -> egui::Color32 {
+    if *config.theme() == ui::Theme::Dark {
+        color::DARK_BUTTON_TEXT_COLOR
+    } else {
+        color::LIGHT_BUTTON_TEXT_COLOR
+    }
+}
+
 /// 削除ボタンの色を取得
 /// * `config` - 設定
 /// * `return` - 削除ボタンの色

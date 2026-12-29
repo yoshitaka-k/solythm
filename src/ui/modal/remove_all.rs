@@ -54,7 +54,9 @@ pub(crate) fn remove_all(
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             let button = match remove_step {
                 state::RemoveAllStep::Confirm => {
-                    egui::Button::new(lang::current().modal_remove_all.confirm_button)
+                    let label = egui::RichText::new(lang::current().modal_remove_all.confirm_button)
+                        .color(assets::button_text_color(config));
+                    egui::Button::new(label)
                         .fill(assets::remove_button_color(config))
                 }
                 state::RemoveAllStep::Completed => {
