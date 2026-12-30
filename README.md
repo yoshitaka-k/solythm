@@ -89,13 +89,44 @@ macOS は <kbd>⌘</kbd>、その他は <kbd>Ctrl</kbd> です。
 
 ### Data
 
+iCalendar（`.ics`）から日付を取り込めます。Target Summary が一致するイベントだけが対象で、取り込んだ記録のスコアは 0 になります。
+
 | Setting | Behavior |
 | --- | --- |
+| Target Summary | 取り込むイベントのタイトル |
+| Import Mode | Append / Replace（既定 Append） |
+| Import | `.ics` を選んで取り込む（確認モーダルあり） |
 | Remove All Records | 登録済みの記録をすべて削除（確認モーダルあり。元に戻せない） |
+
+| Import Mode | Behavior |
+| --- | --- |
+| Append | 既存の記録を残し、未登録の日付だけ追加する |
+| Replace | すべての記録を削除して、取り込んだ日付で置き換える |
+
+一致する新しい日付が無いときは、取り込む対象が無いと表示されます。
 
 ### About
 
 バージョン・ライセンス・リポジトリと、GitHub Releases へのアップデート確認があります。
+
+## Development
+
+日付ピッカーは [date_picker](https://github.com/yoshitaka-k/date_picker)、インポートの読み込みは [icalendar](https://github.com/yoshitaka-k/icalendar) を使います。ソースから動かすときは、この2つを `solythm` と同じ階層に置きます。
+
+```
+Rust/
+  solythm/
+  date_picker/
+  icalendar/
+```
+
+```sh
+git clone https://github.com/yoshitaka-k/solythm.git
+git clone https://github.com/yoshitaka-k/date_picker.git
+git clone https://github.com/yoshitaka-k/icalendar.git
+cd solythm
+cargo run
+```
 
 ## License
 
