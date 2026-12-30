@@ -69,6 +69,7 @@ pub(crate) fn view(
                 .selected_color(BASE_COLOR)
                 .button_font_size(ui::MAIN_DATE_PICKER_TEXT_SIZE)
                 .pupup_position(egui::Pos2::new(14.0, 90.0))
+                .language(lang::current().code)
         );
 
         ui.add_space(8.0);
