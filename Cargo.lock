@@ -809,6 +809,7 @@ checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
 [[package]]
 name = "date_picker"
 version = "0.7.1"
+source = "git+https://github.com/yoshitaka-k/date_picker?tag=v0.7.1#fbf8f6f584b5f9d3911d24d17484789ffa35c2a7"
 dependencies = [
  "eframe",
  "egui",
@@ -1654,6 +1655,7 @@ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 [[package]]
 name = "icalendar"
 version = "0.2.5"
+source = "git+https://github.com/yoshitaka-k/icalendar?tag=v0.2.5#88801331b011401fbe1bb75697b34570ac264628"
 dependencies = [
  "env_logger",
  "log",
@@ -3599,7 +3601,7 @@ dependencies = [
 
 [[package]]
 name = "solythm"
-version = "0.6.11"
+version = "0.6.12"
 dependencies = [
  "date_picker",
  "eframe",
