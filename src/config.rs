@@ -18,7 +18,7 @@ pub struct Config {
     /// テーマ
     theme: ui::Theme,
 
-    /// 取り込み対象のタイトル
+    /// 取り込み対象・出力時のタイトル
     summary: String,
 }
 

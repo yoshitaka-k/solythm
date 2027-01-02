@@ -63,6 +63,7 @@ pub(crate) fn setting_handle(
         // 設定ウィンドウを閉じる
         event::SettingAction::SettingClose => {
             state.setting_token.import_step = state::ImportStep::Close;
+            state.setting_token.export_step = state::ExportStep::Close;
             state.setting_token.remove_step = state::RemoveAllStep::Close;
 
             state.setting_token.open = false;
@@ -99,6 +100,16 @@ pub(crate) fn setting_handle(
             }
             // インポート完了モーダルを表示
             state.setting_token.import_step = state::ImportStep::Completed;
+            Ok(())
+        }
+        // エクスポートを実行
+        event::SettingAction::ExportExecute { path } => {
+            if let Err(e) = state.solythm.export_execute(&state.config, &path) {
+                log::error!("Failed to export solythm: {}", e);
+                state.setting_token.export_step = state::ExportStep::Close;
+                return Err(e);
+            }
+            state.setting_token.export_step = state::ExportStep::Completed;
             Ok(())
         }
         // すべてのデータを削除

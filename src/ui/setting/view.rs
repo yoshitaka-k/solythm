@@ -86,6 +86,18 @@ pub(crate) fn view(
             );
         }
 
+        // エクスポートモーダルを表示
+        if matches!(
+            state.setting_token.export_step,
+            state::ExportStep::Completed
+        ) {
+            modal::export(
+                ctx,
+                &state.solythm,
+                &mut state.setting_token.export_step,
+            );
+        }
+
         // すべての登録日付を削除モーダルを表示
         if matches!(
             state.setting_token.remove_step,

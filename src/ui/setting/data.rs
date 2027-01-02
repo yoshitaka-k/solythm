@@ -16,7 +16,7 @@ pub(crate) fn view(
     // ヘッダーパネルを表示
     setting::header_panel(ui, svg::FILE_OPEN, lang::current().setting_data.target_summary);
 
-    // 取り込み対象のタイトルを表示
+    // 取り込み対象・出力時のタイトルを表示（共通）
     egui::Frame::group(ui.style()).show(ui, |ui| {
         ui.take_available_width();
 
@@ -56,17 +56,34 @@ pub(crate) fn view(
 
     ui.add_space(ui::ADD_SPACING);
 
-    // インポートボタンを表示
+    // インポート/エクスポートボタンを表示
     ui.horizontal(|ui| {
         // インポートボタンを表示
-        if ui.button(lang::current().setting_data.import).clicked()
-            && let Some(path) = rfd::FileDialog::new()
+        if ui.button(lang::current().setting_data.import).clicked() {
+            let Some(path) = rfd::FileDialog::new()
                 .add_filter("ics file", &["ics"])
-                .pick_file()
-        {
+                .pick_file() else {
+                    return;
+                };
+
+            // インポート確認モーダルを表示
             setting_actions.push(event::SettingAction::ImportConfirm {
                 path: path.to_path_buf(),
                 mode: *import_mode,
+            });
+        }
+
+        // エクスポートボタンを表示
+        if ui.button(lang::current().setting_data.export).clicked() {
+            let Some(path) = rfd::FileDialog::new()
+                .add_filter("ics file", &["ics"])
+                .save_file() else {
+                    return;
+                };
+
+            // エクスポートを実行
+            setting_actions.push(event::SettingAction::ExportExecute {
+                path: path.to_path_buf(),
             });
         }
     });

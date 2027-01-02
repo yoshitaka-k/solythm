@@ -30,6 +30,8 @@ const HISTORY_DETAIL_ID: &str = "history_detail";
 const REMOVE_MODAL_ID: &str = "remove_modal";
 /// インポートモーダルのID
 const IMPORT_MODAL_ID: &str = "import_modal";
+/// エクスポートモーダルのID
+const EXPORT_MODAL_ID: &str = "export_modal";
 
 // メインウィンドウの const
 
@@ -109,6 +111,11 @@ const MODAL_LABEL_WIDTH: f32 = 130.0;
 
 /// インポートモーダルの幅
 const IMPORT_MODAL_WIDTH: f32 = 260.0;
+
+// エクスポートモーダルの const
+
+/// エクスポートモーダルの幅
+const EXPORT_MODAL_WIDTH: f32 = 260.0;
 
 // 削除確認モーダルの const
 

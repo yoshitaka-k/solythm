@@ -11,6 +11,7 @@ pub(crate) use screen::{
     RemoveAllStep,
     ImportMode,
     ImportStep,
+    ExportStep,
 };
 
 use crate::{config, lang, solythm, update};

@@ -20,6 +20,7 @@ pub(crate) enum SettingAction {
     CheckForUpdate,
     ImportConfirm { path: PathBuf, mode: state::ImportMode },
     ImportExecute { mode: state::ImportMode },
+    ExportExecute { path: PathBuf },
     RemoveAll,
 }
 

@@ -63,9 +63,10 @@
     },
     "setting_data": {
       "import": "インポート",
+      "export": "エクスポート",
       "target_summary": "対象予定名",
       "summary": "予定名",
-      "summary_note": "取り込み対象の予定名を指定してください。",
+      "summary_note": "取り込み対象・出力時の予定名を指定してください。",
       "import_mode": "インポート方式",
       "append_warning": "既存の記録を残し、未登録の日付を追記します。",
       "replace_warning": "すべての記録を削除し、取り込む日付で置き換えます。",
@@ -94,6 +95,11 @@
       "completed_message": "{length}件の日付をインポートしました。\n",
       "not_found_heading": "インポート",
       "not_found_message": "新しく追加する日付が見つかりませんでした。",
+      "close_button": "閉じる"
+    },
+    "modal_export": {
+      "heading": "エクスポート",
+      "message": "{length}件の日付をエクスポートしました。\n",
       "close_button": "閉じる"
     },
     "modal_remove_all": {

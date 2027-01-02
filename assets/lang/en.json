@@ -63,9 +63,10 @@
     },
     "setting_data": {
       "import": "Import",
+      "export": "Export",
       "target_summary": "Target Summary",
       "summary": "Summary",
-      "summary_note": "Specify the summary of the data to be imported.",
+      "summary_note": "Specify the summary of the data to be imported/exported.",
       "import_mode": "Import Mode",
       "append_warning": "Keeps existing records and adds new dates.",
       "replace_warning": "Replaces all existing records with imported dates.",
@@ -94,6 +95,11 @@
       "completed_message": "Imported {length} dates.\n",
       "not_found_heading": "Import",
       "not_found_message": "No new dates found.",
+      "close_button": "Close"
+    },
+    "modal_export": {
+      "heading": "Export",
+      "message": "Exported {length} dates.\n",
       "close_button": "Close"
     },
     "modal_remove_all": {

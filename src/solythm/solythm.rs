@@ -7,12 +7,19 @@ pub(crate) struct Import {
     length: usize,
 }
 
+/// エクスポート
+#[derive(Default)]
+pub(crate) struct Export {
+    length: usize,
+}
+
 /// Solythm を管理する構造体
 pub(crate) struct Solythm {
     db: model::Solythms,
     today: jiff::civil::Date,
     lythms: Vec<model::Solythm>,
     import: Import,
+    export: Export,
 }
 
 impl Solythm {
@@ -26,6 +33,7 @@ impl Solythm {
             today: jiff::Zoned::now().date(),
             lythms,
             import: Import::default(),
+            export: Export::default(),
         }
     }
 
@@ -65,6 +73,12 @@ impl Solythm {
     /// * `return` - インポート対象の数
     pub fn imports_len(&self) -> usize {
         self.import.length
+    }
+
+    /// エクスポート対象の数を取得
+    /// * `return` - エクスポート対象の数
+    pub fn exports_len(&self) -> usize {
+        self.export.length
     }
 
     /// 指定した日付がリセット日かどうかを取得
@@ -143,7 +157,7 @@ impl Solythm {
     ) -> error::Result<()> {
         self.import = Import::default();
 
-        let mut icalendar = icalendar::ICalendar::new(path.to_path_buf());
+        let mut icalendar = icalendar::ICalendar::from_path(path.to_path_buf());
         let events = icalendar.parse();
         for event in events {
             // 取り込み対象のタイトルと一致しない場合はスキップ
@@ -212,6 +226,54 @@ impl Solythm {
 
         // 再読み込み
         self.reload()?;
+
+        Ok(true)
+    }
+
+    /// エクスポートを実行する
+    /// * `config` - 設定
+    /// * `path` - エクスポートパス
+    /// * `return` - 成功したかどうか
+    pub fn export_execute(&mut self,
+        config: &config::Config,
+        path: &Path,
+    ) -> error::Result<bool> {
+        self.export = Export::default();
+
+        let author = env!("CARGO_PKG_AUTHORS");
+        let app_name = env!("CARGO_PKG_NAME");
+
+        let now = jiff::Timestamp::now();
+        let dtstamp = now.strftime("%Y%m%dT%H%M%SZ").to_string();
+
+        // イベントリストを作成
+        let mut events = Vec::new();
+        for lythm in self.lythms.iter() {
+            let uid = format!("{}@{}", lythm.id, app_name);
+            let start = &lythm.reset_date.strftime("%Y%m%d").to_string();
+            let score = format!("score:[{}]", lythm.score);
+
+            let mut event = icalendar::Event::default();
+            event.set_uid(&uid);
+            event.set_dtstamp(&dtstamp);
+            event.set_start(&start, None);
+            event.set_summary(config.summary());
+            event.set_description(&score);
+
+            events.push(event);
+        }
+
+        self.export.length = events.len();
+
+        // メタデータを作成
+        let metadata = icalendar::Metadata::new(&author, &app_name);
+
+        // icsフォーマットのデータを作成
+        let icalendar = icalendar::ICalendar::new();
+        let value = icalendar.serialize(&events, &metadata);
+        std::fs::write(path, value).map_err(|e| {
+            error::SolythmError::export_error(e.to_string())
+        })?;
 
         Ok(true)
     }

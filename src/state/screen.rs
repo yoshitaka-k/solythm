@@ -34,6 +34,13 @@ pub(crate) enum ImportStep {
     NotFound,
 }
 
+/// エクスポート完了モーダルを表示するための状態
+#[derive(Debug)]
+pub(crate) enum ExportStep {
+    Close,
+    Completed,
+}
+
 /// インポート方式を選択するための状態
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) enum ImportMode {

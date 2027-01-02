@@ -44,6 +44,7 @@ pub(crate) struct SettingToken {
     pub remove_step: state::RemoveAllStep,
     pub import_step: state::ImportStep,
     pub import_mode: state::ImportMode,
+    pub export_step: state::ExportStep,
 }
 impl SettingToken {
     pub fn new() -> Self {
@@ -56,6 +57,7 @@ impl SettingToken {
             remove_step: state::RemoveAllStep::Close,
             import_step: state::ImportStep::Close,
             import_mode: state::ImportMode::Append,
+            export_step: state::ExportStep::Close,
         }
     }
 }
