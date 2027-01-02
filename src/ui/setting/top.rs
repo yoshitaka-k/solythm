@@ -24,6 +24,7 @@ pub(crate) fn view(
 
             ui.selectable_value(&mut setting_token.tab, state::SettingTab::General, state::SettingTab::General.to_string());
             ui.selectable_value(&mut setting_token.tab, state::SettingTab::Data, state::SettingTab::Data.to_string());
+            ui.selectable_value(&mut setting_token.tab, state::SettingTab::Remove, state::SettingTab::Remove.to_string());
             ui.selectable_value(&mut setting_token.tab, state::SettingTab::About, state::SettingTab::About.to_string());
         });
     });

@@ -2,6 +2,7 @@ mod view;
 mod top;
 mod general;
 mod data;
+mod remove;
 mod about;
 
 pub(crate) use view::view;

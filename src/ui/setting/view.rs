@@ -46,9 +46,14 @@ pub(crate) fn view(
                     setting::data::view(ui,
                         &mut state.config,
                         setting_actions,
+                        &mut state.setting_token.import_mode,
+                    )
+                }
+                state::SettingTab::Remove => {
+                    setting::remove::view(ui,
+                        &mut state.config,
                         &state.solythm,
                         &mut state.setting_token.remove_step,
-                        &mut state.setting_token.import_mode,
                     )
                 }
                 state::SettingTab::About => {

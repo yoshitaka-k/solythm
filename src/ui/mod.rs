@@ -86,11 +86,11 @@ const HISTORY_DETAIL_HEIGHT: f32 = 100.0;
 // 設定ウィンドウの const
 
 /// 設定ウィンドウの幅
-const SETTING_WIDTH: f32 = 380.0;
+const SETTING_WIDTH: f32 = 390.0;
 /// 設定ウィンドウの高さ
-const SETTING_HEIGHT: f32 = 260.0;
+const SETTING_HEIGHT: f32 = 232.0;
 /// 追加のスペース
-const ADD_SPACING: f32 = 4.0;
+const ADD_SPACING: f32 = 8.0;
 /// ヘッダーアイコンのスペース
 const HEADER_ICON_SPACING: f32 = 4.0;
 /// 設定インデントのスペース

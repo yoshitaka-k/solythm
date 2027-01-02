@@ -47,11 +47,13 @@ pub(crate) struct Jobs {
 /// 設定ウィンドウのタブ
 /// * `General` - 一般
 /// * `Data` - データ
+/// * `Remove` - 削除
 /// * `About` - アバウト
 #[derive(PartialEq)]
 pub(crate) enum SettingTab {
     General,
     Data,
+    Remove,
     About,
 }
 impl std::fmt::Display for SettingTab {
@@ -59,6 +61,7 @@ impl std::fmt::Display for SettingTab {
         match self {
             SettingTab::General => write!(f, "{}", lang::current().setting.general),
             SettingTab::Data => write!(f, "{}", lang::current().setting.data),
+            SettingTab::Remove => write!(f, "{}", lang::current().setting.remove),
             SettingTab::About => write!(f, "{}", lang::current().setting.about),
         }
     }

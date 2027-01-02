@@ -52,6 +52,7 @@
       "heading": "Settings",
       "general": "General",
       "data": "Data",
+      "remove": "Remove",
       "about": "About"
     },
     "setting_general": {
@@ -62,15 +63,17 @@
     },
     "setting_data": {
       "import": "Import",
-      "data": "Data Remove",
-      "remove_all": "Remove All Records",
-      "remove_all_disabled": "No records to remove",
-      "import_summary": "Target Summary",
+      "target_summary": "Target Summary",
+      "summary": "Summary",
+      "summary_note": "Specify the summary of the data to be imported.",
       "import_mode": "Import Mode",
       "append_warning": "Keeps existing records and adds new dates.",
       "replace_warning": "Replaces all existing records with imported dates.",
       "append": "Append",
-      "replace": "Replace"
+      "replace": "Replace",
+      "data_remove": "Data Remove",
+      "remove_all": "Remove All Records",
+      "remove_all_disabled": "No records to remove"
     },
     "setting_about": {
       "about": "About",
