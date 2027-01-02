@@ -1,13 +1,17 @@
 mod token;
 mod screen;
 
-pub(crate) use token::ErrorToken;
-pub(crate) use token::RemoveToken;
-pub(crate) use token::SettingToken;
-pub(crate) use screen::MainState;
-pub(crate) use screen::RemoveAllStep;
-pub(crate) use screen::ImportMode;
-pub(crate) use screen::ImportStep;
+pub(crate) use token::{
+    ErrorToken,
+    RemoveToken,
+    SettingToken,
+};
+pub(crate) use screen::{
+    MainState,
+    RemoveAllStep,
+    ImportMode,
+    ImportStep,
+};
 
 use crate::{config, lang, solythm, update};
 
