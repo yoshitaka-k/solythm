@@ -18,9 +18,9 @@ pub(crate) enum MainAction {
 pub(crate) enum SettingAction {
     SettingClose,
     CheckForUpdate,
-    RemoveAll,
     ImportConfirm { path: PathBuf, mode: state::ImportMode },
     ImportExecute { mode: state::ImportMode },
+    RemoveAll,
 }
 
 /// 月を移動する方向
